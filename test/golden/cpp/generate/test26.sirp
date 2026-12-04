@@ -4,18 +4,15 @@ Grammar: tree-sitter-cpp@0.23.4
 
 # match cpp
     ...
+    void Keep1() {
+    ...
     }
     >>>
     void Drop() {
       B();
     }
-    ...
     <<<
-    void Keep2() {
     ...
 # end
 # patch
-
-
-
 # end

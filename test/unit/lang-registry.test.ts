@@ -226,29 +226,35 @@ test('the whole registry is initialized: no broken paths to the .wasm', async ()
 });
 
 const GOLDEN = join(import.meta.dirname, '..', 'golden');
+// the languages whose blocks may have no closing sign: Python, and the units by indentation
+const IMPLICIT = new Set(['python', 'yaml', 'text']);
 for (const language of readdirSync(GOLDEN, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
-  test(`registry: ${language} declares closing by outdent exactly when its blocks have no closing token`, async () => {
+  test(`registry: ${language} — the map says of each block whether it has no closing token, and only ${[...IMPLICIT].join(', ')} have such blocks`, async () => {
     const adapter = adapterForLanguage(language);
     await adapter.init();
-    let declared: boolean | undefined;
     let implicit = false;
+    let read = 0;
     for (const kind of ['apply', 'generate']) {
       const dir = join(GOLDEN, language, kind);
       if (!existsSync(dir)) continue;
       for (const file of readdirSync(dir).filter((f) => !f.endsWith('.sirp'))) {
         const map = adapter.buildMap(readFileSync(join(dir, file), 'utf8'));
-        declared = map.closesByOutdent;
+        read++;
         const blocks = [...map.blocksWithin(0, map.eof), ...map.enclosing(map.eof)];
-        if (blocks.some((b) => b.closeEnd === undefined)) implicit = true;
+        for (const b of blocks) {
+          const none = blocks.some((x) => x.close === b.close && x.closeEnd === undefined);
+          assert.equal(map.endsImplicitBlock(b.close), none, `${language}/${kind}/${file}: block at ${b.open}`);
+          if (b.closeEnd === undefined) implicit = true;
+        }
       }
     }
-    assert.notEqual(declared, undefined, `no golden source for ${language}`);
-    assert.equal(
-      declared,
-      implicit,
-      implicit
-        ? `${language} has blocks with no closing token: declare closesByOutdent: true in its lang/<language>/index.ts`
-        : `${language} declares closesByOutdent, but none of its blocks closes by outdent`,
-    );
+    assert.ok(read > 0, `no golden source for ${language}`);
+    assert.equal(implicit, IMPLICIT.has(language), `${language}: blocks with no closing token — ${implicit}`);
+  });
+
+  test(`registry: ${language} declares that its canon keeps line ends exactly when it does`, () => {
+    const adapter = adapterForLanguage(language);
+    const kept = adapter.normalize('a(1)\n  b(2)\n').includes('\n');
+    assert.equal(adapter.canonKeepsLines === true, kept, `${language}: canonKeepsLines in its lang/<language>/index.ts`);
   });
 }

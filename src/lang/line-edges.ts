@@ -1,10 +1,25 @@
-export interface LineRules {
-  readonly comments: readonly string[];
-  readonly blockComments?: readonly (readonly [string, string])[];
+import { opensAt } from './syntax.ts';
+import type { Opener, Syntax } from './syntax.ts';
+
+// The signs of a language at the edges of a line, from its folder: what may stand after a
+// pattern's last literal on its line (`closers`), what a literal may end with and leave the
+// line open (`continues`), what a literal may start with and resume a line (`resumes`), the
+// sign that carries a line on to the next one (`continuation`).
+export interface LineEdges {
   readonly closers: string;
   readonly continues: string;
   readonly resumes: string;
   readonly continuation?: string;
+}
+
+// The edges together with the comments of the language's record.
+export interface LineRules extends LineEdges {
+  readonly comments: readonly Opener[];
+  readonly blockComments: readonly (readonly [string, string])[];
+}
+
+export function lineRules(syntax: Syntax, edges: LineEdges): LineRules {
+  return { ...edges, comments: syntax.lineComments, blockComments: syntax.blockComments };
 }
 
 export interface LineEdgeFault {
@@ -40,10 +55,9 @@ function tailOk(rest: string, rules: LineRules): boolean {
   for (;;) {
     while (i < rest.length && (rest[i] === ' ' || rest[i] === '\t')) i++;
     if (i === rest.length) return true;
-    const here = rest.slice(i);
-    if (rules.comments.some((c) => here.startsWith(c))) return true;
-    if (rules.blockComments?.some(([open]) => here.startsWith(open))) return true;
-    if (rules.continuation !== undefined && here === rules.continuation) return false;
+    if (rules.comments.some((c) => opensAt(rest, i, c))) return true;
+    if (rules.blockComments.some(([open]) => rest.startsWith(open, i))) return true;
+    if (rules.continuation !== undefined && rest.slice(i) === rules.continuation) return false;
     if (!rules.closers.includes(rest[i]!)) return false;
     i++;
   }

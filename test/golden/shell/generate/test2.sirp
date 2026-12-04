@@ -3,14 +3,15 @@ Target: test/golden/shell/generate/test2.new.sh
 
 # match shell
     ...
-      abort-upgrade)
-        ;;
+    case "$1" in
+    ...
     >>>
+    esac
     ...
 # end
 # patch
-
       remove)
         cleanup_brave
         ;;
+
 # end

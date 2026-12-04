@@ -56,13 +56,16 @@ test('outdent: blocks closed together leave the stack — a later closer is judg
 test('outdent: a map of a language that closes by its own token keeps the old rule — an escape', async () => {
   await pythonAdapter.init();
   const map = pythonAdapter.buildMap(QUEUE);
-  const braces: SourceMap = { ...map, closesByOutdent: false, endsImplicitBlock: () => false };
+  const braces: SourceMap = { ...map, endsImplicitBlock: () => false };
   await assert.rejects(landsAt(QUEUE, WITH_PARENT, braces), MatchError);
 });
 
-test('outdent: an overdue bracket in Python has its own closing token — the closer is still an escape', async () => {
+test('outdent: an overdue bracket inside the class the closer ends is of another kind — no escape, the pattern lands in its class', async () => {
+  // it was refused: every overdue block had to close by outdent. The `{` the pattern opened is
+  // a bracket inside `class A`, the block `class B:` ends; a closer by outdent could never close
+  // a `}`, so leaving it open is no way out of the class
   const source = 'class A:\n    x = {\n        1: 2,\n    }\n    y = 3\nclass B:\n    pass\n';
-  await assert.rejects(landsAt(source, pattern('...', 'class A:', '...', 'x = {', '...', '>>>', '1: 2,', '<<<', '...', 'class B:', '...')), MatchError);
+  assert.equal(await landsAt(source, pattern('...', 'class A:', '...', 'x = {', '...', '>>>', '1: 2,', '<<<', '...', 'class B:', '...')), '1: 2,');
 });
 
 test('outdent: an overdue block outside the block the closer ends is an escape', async () => {
@@ -73,11 +76,13 @@ test('outdent: an overdue block outside the block the closer ends is an escape',
   );
 });
 
-test('outdent: an overdue bracket beside an overdue method keeps the closer an escape — every overdue block must close by outdent', async () => {
+test('outdent: an overdue bracket beside an overdue method, both inside the class the closer ends — the pattern lands in its class', async () => {
+  // it was refused: every overdue block had to close by outdent. The `[` is a bracket inside
+  // `class A`, of another kind than the end `class B:` gives; the method closes by outdent
   const source = 'class A:\n    def f(self):\n        x = [\n            1,\n        ]\n        go()\n    def g(self):\n        pass\nclass B:\n    pass\n';
-  await assert.rejects(
-    landsAt(source, pattern('...', 'class A:', '...', '    def f(self):', '...', 'x = [', '...', '>>>', '1,', '<<<', '...', 'class B:', '...')),
-    MatchError,
+  assert.equal(
+    await landsAt(source, pattern('...', 'class A:', '...', '    def f(self):', '...', 'x = [', '...', '>>>', '1,', '<<<', '...', 'class B:', '...')),
+    '1,',
   );
 });
 
@@ -101,7 +106,7 @@ test('outdent: brace languages are untouched — a } past an overdue block is st
   await cppAdapter.init();
   const source = 'struct A {\n  void f() {\n    go();\n  }\n  int n;\n};\nstruct B {\n};\n';
   const map = cppAdapter.buildMap(source);
-  assert.equal(map.closesByOutdent, false);
+  assert.ok(map.blocksWithin(0, map.eof).every((b) => !map.endsImplicitBlock(b.close)));
   assert.throws(
     () => matchPattern(firstMatch(wrapMatch(['...', 'void f() {', '...', '>>>', 'go();', '<<<', '...', 'int n;', '...', '}', '...'].join('\n'))), map, cppAdapter.normalize),
     MatchError,

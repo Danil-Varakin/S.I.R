@@ -1,0 +1,26 @@
+Sir: 2
+Target: test/golden/objcpp/generate/test18.new.mm
+Grammar: tree-sitter-objcpp@0.1.0
+
+# match objcpp
+    ...
+    - (
+    ...
+    )startWithCode:(
+    ...
+    )code {
+    ...
+      std::string words = base::SysNSStringToUTF8(
+    ...
+    );
+    >>>
+    ...
+    }
+    ...
+# end
+# patch
+
+      if (words.empty()) {
+        return;
+      }
+# end

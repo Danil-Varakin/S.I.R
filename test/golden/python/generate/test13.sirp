@@ -24,7 +24,6 @@ Grammar: tree-sitter-python@0.25.0
     from pkg import other
     from pkg import mod
     >>>
-    ...
     from pkg import mod
     <<<
     ...

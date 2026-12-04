@@ -108,7 +108,7 @@ Grammar: tree-sitter-cpp@0.23.4
 | 2 | `Target` | the file the patch is for: a relative path with `/`, no `..`. Measured from the `upstream` root when the config sets one, else from the repository root | when the patch has a place; not with `--out -`, nor for a patch outside a repository | `apply` without `--in` and `sir-apply` find the file by it, and the editor extension jumps from the patch to the code. An absolute path or `..` is a parse error |
 | 3 | `Base-Blob` | the id of the git blob of the old version the patch was made against | when the old version came out of git (`--head`, `--branch`, `--commit`, `generate.base`) | not checked — for reference. `git cat-file -p <Base-Blob>` prints the base the patch is known to apply to |
 | 4 | `Sir-Version` | the version of sir that wrote the patch: `0.5.0` | always | not checked — for reference |
-| 5 | `Grammar` | the tree-sitter grammar the file was parsed with: `<package>@<version>` | always | not checked — for reference. Another version of a grammar may parse code differently, and this field shows which one the patch was made with |
+| 5 | `Grammar` | the tree-sitter grammar of the patch's language: `<package>@<version>`; a language read inside it (HTML: JavaScript in `<script>`, CSS in `<style>`) is not named | always | not checked — for reference. Another version of a grammar may parse code differently, and this field shows which one the patch was made with |
 
 Rules:
 
@@ -208,6 +208,266 @@ and is thrown away:
 Note the `...` **inside** the anchor: the balanced innards of a bracket pair can
 be skipped, so the anchor survives edits to the argument list. `generate` writes
 its anchors this way by default.
+
+## Writing a match: advice
+
+What a pattern names is what the hunk holds on to when upstream changes the file. Each
+piece of advice below comes with the case it is for.
+
+### 1. Put a change first or last in its block
+
+Where the new lines stand in their block decides what the hunk holds on to. When a
+change works equally well in more than one place, put it **first or last in its block** —
+a function, an `if`, a loop, a class — and not in the middle.
+
+| the new line is | the hunk `generate` writes | it holds on to |
+|---|---|---|
+| first in the block | `void f() { >>> ... }` | the header of the block |
+| last in the block | `void f() { ... >>> }` | the header and the closing token |
+| in the middle | `void f() { ... a(); >>> ... }` | the header, the closing token and the line `a();` |
+
+A line in the middle is tied to its neighbour, and it goes wherever upstream takes that
+neighbour. Upstream wraps `a(); b();` in a new block and the new line goes in with them:
+under an `#if` it is built for one platform only, under an `if` it runs on one branch
+only, inside a lambda it runs later. The pattern cannot say whether the line was meant to
+go in with `a();` or to stay where it was, so it lands, exit `0`. A line that is first or
+last is tied to the block itself and stays at its edge:
+
+| upstream | first | last | in the middle, after `a();` |
+|---|---|---|---|
+| wraps the body in `#if`, `if … else` or a lambda | first in `f`, outside the new block | last in `f`, outside the new block | inside the new block, after `a();` |
+| adds lines above and below | above them | below them | after `a();` |
+| rewrites the body, `a();` is gone | lands | lands | refused, exit `3` |
+
+- Last in the block means below everything upstream appends, a `return` included. First
+  has no such case.
+- In Python a block has no closing token, so a line that is last in a block is tied to
+  the line above it, as one in the middle is. Only first holds there.
+- A line whose place is next to another line — it uses what `a();` computed — belongs in
+  the middle, and the refusal when `a();` goes is the answer you want.
+
+### 2. Write the closing token of the block you mean
+
+An opening `{` in a pattern only says "the next anchor comes after it"; the search runs
+on to the end of the file (the third fixed rule). The closing token is what keeps the
+edit inside.
+
+```
+void f() {            void f() {
+...                   ...
+  b();                  b();
+>>>                   >>>
+...                   ...
+                      }
+                      ...
+```
+
+Upstream moves `b();` out of `f`, and another function `g` has a `b();` of its own:
+
+| pattern | result |
+|---|---|
+| left, no `}` | lands in `g`, after its `b();`, exit `0` |
+| right, with `}` | refused, exit `3`: there is no `b();` before the `}` of `f` |
+
+### 3. Name the text you replace or delete
+
+Everything between `>>>` and `<<<` is thrown away. Write that text out. A `...` there, with
+the range ended by the next line that stays, deletes whatever stands between — the lines
+upstream adds later included.
+
+```
+  a();                  a();
+>>>                   >>>
+  drop();               drop();
+...                   <<<
+<<<
+  b();
+```
+
+Upstream writes `keep();` under `drop();`:
+
+| pattern | result |
+|---|---|
+| left, `...` up to `b();` | `a(); b();` — `keep();` is deleted with `drop();`, exit `0` |
+| right, the text named | `a(); keep(); b();` |
+
+`generate` writes the right form: a range that names all it replaces, and a `...` inside
+the range only where no such form fits.
+
+### 4. Skip the inside of a bracket pair
+
+`...` inside an anchor skips the balanced contents of a pair of brackets, so the anchor
+outlives an edit to an argument list. `generate` writes its anchors this way.
+
+Upstream adds a parameter — `void Register(FeatureList* list, Options opts) {`:
+
+| anchor | result |
+|---|---|
+| `void Register(FeatureList* list) {` | refused, exit `3` |
+| `void Register( ... ) {` | lands |
+
+### 5. Two identical places: lean on what differs
+
+When two places match word for word, `apply` exits `4`. Add the code that tells them
+apart — often what comes *after* the edit.
+
+```cpp
+  case kA:
+    Init();
+    Run();
+    break;
+  case kB:
+    Init();
+    Run();
+    Stop();
+    break;
+```
+
+| pattern | result |
+|---|---|
+| `... Init(); >>> ...` | ambiguous, exit `4` |
+| `... Init(); >>> Run(); Stop(); ...` | lands in `case kB` |
+
+### 6. Anchor on whole lines
+
+An anchor is found anywhere in the text, in the middle of a line too. Cut anchors on line
+boundaries and keep the `;` of the line.
+
+Upstream turns `int v = base;` into `int v = base + extra;`:
+
+| anchor before `>>>` | result |
+|---|---|
+| `int v = base` | `int v = base  log(v); + extra;`, exit `0` with a warning; with `--strict` refused, exit `3` |
+| `int v = base;` | refused, exit `3` |
+
+### 7. Whitespace inside a string is part of the anchor
+
+Outside strings whitespace does not count; inside a string literal it does.
+
+The file has `Log("a  b");`:
+
+| anchor | result |
+|---|---|
+| `Log( "a  b" ) ;` | lands |
+| `Log("a b");` | refused, exit `3` |
+
+### 8. A number of your own: keep it out of upstream's sequence
+
+sir places text; it does not compare values. A new entry that takes the next free number
+lands beside an entry upstream gave the same number.
+
+Your patch adds `kMine = 57,` after `kLast = 56,`; upstream adds `kTheirs = 57,`:
+
+| your line | result |
+|---|---|
+| `kMine = 57,` | `kTheirs = 57, kMine = 57,` — two names, one value, exit `0`; C++ and Java compile it |
+| `kMine = 1000,` | `kTheirs = 57, kMine = 1000,` |
+
+Take numbers from a range upstream does not use, where the format allows it; where it does
+not (a field number that must be the next one), check such entries after every rebase.
+
+## Generating a patch: advice
+
+`generate` picks the shortest pattern that is unique in the file it is given. What it
+cannot see is what upstream will do next; the settings below are for that.
+
+### 1. A method name that repeats, or may: name the class
+
+By default a pattern carries one enclosing block. A method `Run()` that is the only one in
+its file is written as `void Run() { ... >>> }`, with no class. `--min-parents 2`
+(`generate.parents.min`) makes every pattern carry two: `class Foo { ... void Run() { ... >>> } ... }`.
+
+Upstream renames `Foo::Run` and adds a class `Bar` with a `Run()` of its own:
+
+| setting | result |
+|---|---|
+| `--min-parents 1` (built in) | lands in `Bar::Run`, exit `0` |
+| `--min-parents 2` | refused, exit `3` |
+
+The price: a renamed class is refused too. The setting counts blocks, not names — for a
+change inside an `if` in a method the second block is the method.
+
+### 2. Read a hunk that deletes or replaces
+
+For a deleted line `generate` names the line itself — `>>>`, `drop();`, `<<<` — and writes
+a `...` inside the range only where no form without one fits:
+
+```
+  a();
+>>>
+  drop();
+...
+<<<
+  b();
+```
+
+Such a hunk deletes whatever upstream writes at that place along with `drop();`, exit `0`
+("Writing a match: advice", 3): read it before you commit it.
+
+### How much context a hunk carries
+
+The anchoring options choose between two kinds of failure. More enclosing blocks and fewer
+neighbouring lines make the anchor **structural**: it survives neighbouring lines being
+edited by someone else's commit, because an unclosed `{` orders the search and its closer
+keeps the change inside the block. Fewer blocks and more neighbours give a shorter anchor
+that reads better but drifts with its neighbours.
+
+sir answers ambiguity with detail first: it spells out one bracket at a time — the one
+that actually cuts down the places the anchor can start — and stops when no bracket helps.
+There is no ceiling on this. Only then does it add neighbouring lines.
+
+`--parent-detail` and `--sibling-detail` set how many brackets are spelled out in every
+hunk at once. A longer anchor stays unique but breaks more often when the upstream edits
+arguments. That trade cannot be measured from one pair of versions, so it is a setting,
+not an automatic choice.
+
+### Settings by task and language
+
+The built-in values are the best general choice in every language of "Language
+support": the ladder itself takes as many parents and neighbours as uniqueness needs,
+usually one neighbour. Change them for a specific risk — what the upstream is going to
+do to the code around the patch.
+
+| task | in `sir.config.json` | what you gain | what you pay |
+|---|---|---|---|
+| the general case | nothing | the patch survives a new argument on a neighbour and on the function, reindenting, blocks inserted and moved (moved blocks are refused in Python, YAML and text — see below) | a renamed parent or a renamed line above the edit — refused |
+| the code has copies: generated code, the same method in several classes | `"parents": { "min": 99 }` | a copy of the function elsewhere is never taken for it | renaming any enclosing block (function, class, namespace) — refused |
+| the upstream often renames functions and classes | `"siblings": { "min": 2 }` | a renamed container survives twice as often | an edit to the line two above the change — refused |
+| shorter, more readable hunks | `"parents": { "detail": { "base": 1 } }` | parent headers with their arguments; in C++ a fifth shorter pattern | a new function parameter or a renamed condition — refused |
+| the upstream often changes arguments | nothing (`detail.base` 0) | `foo( ... )` survives a new argument | — |
+
+What not to do:
+
+- `"parents": { "max": 1 }` or `2` — on repeated code (identical function bodies)
+  `generate` fails as ambiguous;
+- `"siblings": { "max": 0 }` — a line added in the middle of a block has nothing to be
+  anchored to: without neighbours only an edit at the edge of a block is placed, where
+  the closing bracket stands in for the neighbour;
+- `"siblings": { "detail": { "base": 1 } }` — a new argument on a neighbouring line, the
+  most common upstream edit, is refused.
+
+`exact` does not change anchoring: it decides whether whitespace is compared, not where
+the anchor is.
+
+What depends on the language:
+
+| language | spelled verbatim in an anchor | recommendation |
+|---|---|---|
+| C++, Java, JavaScript, TypeScript | names; arguments and conditions are `( ... )` | built-in values |
+| Go, Rust, Kotlin, IDL | the condition of a block (`if ctx.ready {`, `group ready {`) | built-in values; a renamed condition is refused with any settings |
+| Python | the condition of a block (`if ctx.ready:`); the class or function the change is in, when the next one's first line would be all that tells it apart | built-in values; a renamed condition is refused with any settings; a block that changes its place among its neighbours (moved, swapped with one, a new block next to it) is refused, not laid in a neighbour — and so is one whose class or function upstream renamed |
+| YAML, text | the key, the item or the line a change is under (`deploy:`, `- name: …`, `BEGIN`): a line and the lines deeper than it are a block | built-in values; a block that changes its place among its neighbours is refused, not laid in a neighbour, as in Python — and so is one whose outer key upstream renamed |
+| HTML, XML | attribute values in headers and neighbouring lines | built-in values; an attribute edited next to the patch is refused at any detail |
+| JSON | keys | built-in values; a renamed neighbouring key is refused |
+| CSS | the selector; arguments are `( ... )` | built-in values |
+
+The keys of one config apply to every language of the project. A setting for one
+language is given by a flag on the run or by a separate config (`--config`).
+
+Numbers and the stand: `npm run bench -- --case tuning` (one model of code in 18
+languages, nesting depth 1–3, distinct / repeated / cloned bodies, the edit in the middle
+and at the end of a block, 22 kinds of upstream edit); the claims of this section are
+held by `test/upstream/tuning.test.ts`.
 
 ## Install
 
@@ -437,71 +697,6 @@ takes only a branch: a tag or a sha is asked about, with a pointer to `--commit`
 
 `--in-old` is a path on disk, completed by your shell; `--repo-path` is a path in the
 repository, looked up by git.
-
-### How much context a hunk carries
-
-The anchoring options choose between two kinds of failure. More enclosing blocks and fewer
-neighbouring lines make the anchor **structural**: it survives neighbouring lines being
-edited by someone else's commit, because an unclosed `{` orders the search and its closer
-keeps the change inside the block. Fewer blocks and more neighbours give a shorter anchor
-that reads better but drifts with its neighbours.
-
-sir answers ambiguity with detail first: it spells out one bracket at a time — the one
-that actually cuts down the places the anchor can start — and stops when no bracket helps.
-There is no ceiling on this. Only then does it add neighbouring lines.
-
-`--parent-detail` and `--sibling-detail` set how many brackets are spelled out in every
-hunk at once. A longer anchor stays unique but breaks more often when the upstream edits
-arguments. That trade cannot be measured from one pair of versions, so it is a setting,
-not an automatic choice.
-
-### Settings by task and language
-
-The built-in values are the best general choice in every language of "Language
-support": the ladder itself takes as many parents and neighbours as uniqueness needs,
-usually one neighbour. Change them for a specific risk — what the upstream is going to
-do to the code around the patch.
-
-| task | in `sir.config.json` | what you gain | what you pay |
-|---|---|---|---|
-| the general case | nothing | the patch survives a new argument on a neighbour and on the function, reindenting, blocks inserted and moved (not in YAML, and moved blocks are refused in Python — see below) | a renamed parent or a renamed line above the edit — refused |
-| the code has copies: generated code, the same method in several classes | `"parents": { "min": 99 }` | a copy of the function elsewhere is never taken for it | renaming any enclosing block (function, class, namespace) — refused |
-| the upstream often renames functions and classes | `"siblings": { "min": 2 }` | a renamed container survives twice as often | an edit to the line two above the change — refused |
-| shorter, more readable hunks | `"parents": { "detail": { "base": 1 } }` | parent headers with their arguments; in C++ a fifth shorter pattern | a new function parameter or a renamed condition — refused |
-| the upstream often changes arguments | nothing (`detail.base` 0) | `foo( ... )` survives a new argument | — |
-
-What not to do:
-
-- `"parents": { "max": 1 }` or `2` — on repeated code (identical function bodies)
-  `generate` fails as ambiguous;
-- `"siblings": { "max": 0 }` — a line added in the middle of a block has nothing to be
-  anchored to: without neighbours only an edit at the edge of a block is placed, where
-  the closing bracket stands in for the neighbour;
-- `"siblings": { "detail": { "base": 1 } }` — a new argument on a neighbouring line, the
-  most common upstream edit, is refused.
-
-`exact` does not change anchoring: it decides whether whitespace is compared, not where
-the anchor is.
-
-What depends on the language:
-
-| language | spelled verbatim in an anchor | recommendation |
-|---|---|---|
-| C++, Java, JavaScript, TypeScript | names; arguments and conditions are `( ... )` | built-in values |
-| Go, Rust, Kotlin, IDL | the condition of a block (`if ctx.ready {`, `group ready {`) | built-in values; a renamed condition is refused with any settings |
-| Python | the condition of a block (`if ctx.ready:`); the class or function the change is in, when the next one's first line would be all that tells it apart | built-in values; a renamed condition is refused with any settings; a block that changes its place among its neighbours (moved, swapped with one, a new block next to it) is refused, not laid in a neighbour — and so is one whose class or function upstream renamed |
-| YAML | lines as they are; read as text, its indentation makes no blocks | built-in values; a block that changes its place among its neighbours may land in the wrong place without an error |
-| HTML, XML | attribute values in headers and neighbouring lines | built-in values; an attribute edited next to the patch is refused at any detail |
-| JSON | keys | built-in values; a renamed neighbouring key is refused |
-| CSS | the selector; arguments are `( ... )` | built-in values |
-
-The keys of one config apply to every language of the project. A setting for one
-language is given by a flag on the run or by a separate config (`--config`).
-
-Numbers and the stand: `npm run bench -- --case tuning` (one model of code in 18
-languages, nesting depth 1–3, distinct / repeated / cloned bodies, the edit in the middle
-and at the end of a block, 22 kinds of upstream edit); the claims of this section are
-held by `test/unit/tuning.test.ts`.
 
 ### Writing a hunk by hand
 
@@ -895,7 +1090,8 @@ What sir does not do, on purpose or not yet — worth knowing before you rely on
 - **Identical code with identical context cannot be told apart.** The pattern
   language has no "the n-th occurrence": when two places match word for word, their
   neighbours included, `generate` reports ambiguity and `apply` exits `4`. Write that
-  anchor by hand, leaning on code that differs — often what comes *after* the edit.
+  anchor by hand, leaning on code that differs — often what comes *after* the edit
+  ("Writing a match: advice", 5).
 - **"Already applied" is told by the patch's base, and only by it.** A hunk that inserts
   text already standing at its place is checked against the blob the patch's header
   names in `Base-Blob`: more copies there than in that base — upstream took the change,
@@ -925,7 +1121,7 @@ What sir does not do, on purpose or not yet — worth knowing before you rely on
   owner, ACLs or extended attributes, and a hard link to it is split off — the write
   goes through a temp file and a rename, so that a run cut short never leaves half a file.
 - **Whitespace inside a multi-line string literal is not significant** (see "The
-  language"), and `.mm` is read with the Objective-C grammar (see "Language support").
+  language").
 
 ## Language support
 
@@ -935,7 +1131,8 @@ The languages Chromium is written in, and the markup of its resources:
 |----------|-----------|------------------------|
 | C++ | `.cc` `.cpp` `.cxx` `.h` `.hpp` `.inc` | `cpp`, `c++`, `cc`, `cxx`, `h`, `hpp` |
 | C | `.c` | `c` |
-| Objective-C | `.m` `.mm` | `objc`, `objective-c` |
+| Objective-C | `.m` | `objc`, `objective-c` |
+| Objective-C++ | `.mm` | `objcpp`, `objective-c++` |
 | Python | `.py` `.pyi` `.star`, `DEPS` | `python`, `py` |
 | JavaScript (incl. JSX) | `.js` `.mjs` `.cjs` `.jsx` | `javascript`, `js`, `jsx` |
 | TypeScript | `.ts` `.mts` `.cts` | `typescript`, `ts` |
@@ -963,14 +1160,15 @@ extension in the table, without its dot, is a name as well (`# match mm`), and s
 
 Structure comes from tree-sitter, so preprocessor branches, raw strings, macros
 and generics (`Map<K, V>` is a bracket pair, `a < b` is not) don't confuse the
-pairing. `.h` is C++ by Chromium convention. `.mm` is Objective-C++, which no
-tree-sitter grammar covers fully — the Objective-C grammar handles it best and
-degrades to plain text matching on the C++-only parts.
+pairing. `.h` is C++ by Chromium convention. `.mm` is Objective-C++: Objective-C over
+C++, read by its own grammar (`tree-sitter-objcpp`, a build kept in `vendor/`).
 
 In HTML and XML a block is an element with both tags: the start tag, attributes
 included, is its header, and the end tag closes it — `<div id="a">` … `</div>` as
 `{` … `}`. An element with no end tag (`<img>`, an open `<p>`) and `<br/>`, `<tag/>`
-are no block. `<script>` and `<style>` are blocks whose content is text. Inside a
+are no block. `<script>` and `<style>` are blocks; the text of `<script>` (with no `type`,
+or a type of script) is read as JavaScript and that of `<style>` as CSS — their blocks are
+blocks of the page; the spacing of that text is matched as the page's. Inside a
 quoted attribute value whitespace is data, as in a string literal; elsewhere it is
 free.
 
@@ -985,7 +1183,7 @@ Starlark (`.star`) are Python by syntax and read as such.
 IDL, Mojom, Protocol Buffers, shell, YAML, TOML and plain text have no grammar in sir:
 they are read as text. A block is a pair of `()`, `[]` or `{}` that balances outside the
 format's strings and comments, headed by what stands before its opener (`interface X {`,
-`message M {`, `f() {`); `if … fi` in shell and the indentation of YAML are no blocks. In
+`message M {`, `f() {`). In shell `if … fi`, `case … esac` and `do … done` are blocks too, closed by their word — a word only where a command starts, outside strings, comments and here-documents. In YAML and text a line and the lines deeper than it are a block too (in YAML the items `- …` of a sequence on the indentation of their key with it), one with no closing sign, as in Python. In
 shell, YAML and text the indentation of a line is kept, as in Python. A file of none of
 these extensions is picked by name: `--language shell`, `--language text`.
 

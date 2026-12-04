@@ -12,9 +12,7 @@ Grammar: @tree-sitter-grammars/tree-sitter-xml@0.7.0
             android:id="@+id/summary"
     >>>
             android:layout_width="wrap_content"
-    ...
     <<<
-            android:layout_height="wrap_content" />
     ...
     </LinearLayout>
     ...
@@ -22,5 +20,4 @@ Grammar: @tree-sitter-grammars/tree-sitter-xml@0.7.0
 # patch
 
             android:layout_width="match_parent"
-            
 # end

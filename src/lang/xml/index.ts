@@ -1,16 +1,25 @@
 import { makeAdapter } from '../make-adapter.ts';
 import { isWordChar } from '../word.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
-import type { StringRule } from '../zones.ts';
+import { literalZones } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
 import type { Node } from '../treesitter.ts';
 import type { BlockOf } from '../block-spans.ts';
 
-const STRINGS: readonly StringRule[] = [
-  { open: '<!--', close: '-->', multiline: true, opaque: false },
-  { open: '<![CDATA[', close: ']]>', multiline: true, opaque: true },
-  { open: /(?<==\s*)"/, close: '"', multiline: true },
-  { open: /(?<==\s*)'/, close: "'", multiline: true },
-];
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs.
+export const syntax: Syntax = {
+  lineComments: [],
+  blockComments: [['<!--', '-->']],
+  strings: [
+    { open: '<![CDATA[', close: ']]>', multiline: true, opaque: true },
+    { open: /(?<==\s*)"/, close: '"', multiline: true },
+    { open: /(?<==\s*)'/, close: "'", multiline: true },
+  ],
+  // an opening and a closing tag of one name: the strict reading locks them
+  pairs: [{ kind: 'tag' }],
+};
+
+const STRINGS = literalZones(syntax, 'canon');
 
 export function normalize(raw: string): string {
   return replaceWhitespaceOutsideStrings(raw, STRINGS, (ws, off) =>
@@ -40,5 +49,6 @@ export const xmlAdapter = makeAdapter({
   },
   extensions: ['.xml', '.plist'],
   normalize,
+  syntax,
   blockOf: xmlBlockOf,
 });

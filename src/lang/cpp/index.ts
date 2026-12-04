@@ -1,17 +1,30 @@
 import { makeAdapter } from '../make-adapter.ts';
 import { isWordChar } from '../word.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
-import type { StringRule } from '../zones.ts';
+import { literalZones, signPairs } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
+import type { PreprocRules } from '../preproc-variants.ts';
 import type { Node } from '../treesitter.ts';
 import type { BlockOf, OrigSpan } from '../block-spans.ts';
 
-const STRINGS: readonly StringRule[] = [
-  { open: '//', close: '\n', opaque: false },
-  { open: '/*', close: '*/', multiline: true, opaque: false },
-  { open: /R"([^\s()\\]{0,16})\(/, close: (m) => `)${m[1] ?? ''}"`, multiline: true },
-  { open: '"', close: '"', escape: '\\' },
-  { open: /(?<![0-9a-fA-F])'|'(?![0-9a-fA-F])/, close: "'", escape: '\\' },
-];
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs.
+export const syntax: Syntax = {
+  lineComments: ['//'],
+  blockComments: [['/*', '*/']],
+  strings: [
+    { open: /R"([^\s()\\]{0,16})\(/, close: (m) => `)${m[1] ?? ''}"`, multiline: true },
+    { open: '"', close: '"', escape: '\\' },
+    { open: /(?<![0-9a-fA-F])'|'(?![0-9a-fA-F])/, close: "'", escape: '\\' },
+  ],
+  pairs: [
+    { kind: 'sign', open: '{', close: '}' },
+    { kind: 'sign', open: '(', close: ')' },
+    { kind: 'sign', open: '[', close: ']' },
+    { kind: 'sign', open: '<', close: '>', inText: false },
+  ],
+};
+
+const STRINGS = literalZones(syntax, 'canon');
 
 export function normalize(raw: string): string {
   return replaceWhitespaceOutsideStrings(raw, STRINGS, (ws, off) =>
@@ -21,12 +34,7 @@ export function normalize(raw: string): string {
   );
 }
 
-const PAIR = new Map<string, string>([
-  ['{', '}'],
-  ['(', ')'],
-  ['[', ']'],
-  ['<', '>'],
-]);
+const PAIR = signPairs(syntax, 'tree');
 
 function bracketPair(node: Node): { first: Node; last: Node } | null {
   if (!node.isNamed) return null;
@@ -38,6 +46,14 @@ function bracketPair(node: Node): { first: Node; last: Node } | null {
   if (last === null || last.type !== wantClose) return null;
   return { first, last };
 }
+
+// The directives of conditional builds (`lang/preproc-variants.ts`).
+export const preproc: PreprocRules = {
+  open: /^[ \t]*#[ \t]*(?:if|ifdef|ifndef)\b/,
+  middle: /^[ \t]*#[ \t]*(?:else|elif|elifdef|elifndef)\b/,
+  otherwise: /^[ \t]*#[ \t]*else\b/,
+  close: /^[ \t]*#[ \t]*endif\b/,
+};
 
 const cppBlockOf: BlockOf = (node: Node): OrigSpan | null => {
   const pair = bracketPair(node);
@@ -61,14 +77,9 @@ export const cppAdapter = makeAdapter({
   },
   extensions: ['.cc', '.cpp', '.cxx', '.h', '.hpp', '.inc'],
   normalize,
-  preproc: {
-    open: /^[ \t]*#[ \t]*(?:if|ifdef|ifndef)\b/,
-    middle: /^[ \t]*#[ \t]*(?:else|elif|elifdef|elifndef)\b/,
-    close: /^[ \t]*#[ \t]*endif\b/,
-  },
+  syntax,
+  preproc,
   lines: {
-    comments: ['//'],
-    blockComments: [['/*', '*/']],
     closers: ',;)]}',
     continues: '([{<,',
     resumes: ')]}>',

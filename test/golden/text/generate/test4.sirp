@@ -3,11 +3,15 @@ Target: test/golden/text/generate/test4.new.rc
 
 # match text
     ...
+    BEGIN
+        VK_F5,          IDC_RELOAD,                 VIRTKEY
         VK_F6,          IDC_FOCUS_LOCATION,         VIRTKEY
+    ...
     >>>
+    END
     ...
 # end
 # patch
-
         VK_F7,          IDC_BRAVE_SHIELDS,          VIRTKEY
+
 # end

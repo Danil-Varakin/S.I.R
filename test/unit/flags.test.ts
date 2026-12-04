@@ -83,8 +83,10 @@ test('CLI: --require-parents and generate.parents.required reach synthesis, with
   assert.match(config.stdout, /generate\.parents\.required\s+= true\s+\[config .*sir\.config\.json\]/);
 }));
 
-const COMMENT_OLD = 'void f() {\n  // int a = 1;\n  int a = 1;\n  use(a);\n}\n';
-const COMMENT_NEW = 'void f() {\n  // int a = 1;\n  int a = 2;\n  use(a);\n}\n';
+// The line changed stands in a comment above and below it too: the neighbour that tells it apart
+// is the line above, `use(a);` — a form that names all it replaces leans on it.
+const COMMENT_OLD = 'void f() {\n  // int a = 1;\n  use(a);\n  int a = 1;\n  // int a = 1;\n}\n';
+const COMMENT_NEW = 'void f() {\n  // int a = 1;\n  use(a);\n  int a = 2;\n  // int a = 1;\n}\n';
 
 test('--sibling-detail: the baseline spells out the brackets of neighbour anchors', async () => {
   await cppAdapter.init();

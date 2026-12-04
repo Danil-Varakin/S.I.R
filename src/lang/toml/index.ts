@@ -1,15 +1,27 @@
 import { makeTextAdapter } from '../make-text-adapter.ts';
 import { isWordChar } from '../word.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
-import type { StringRule } from '../zones.ts';
+import { literalZones } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
 
-const ZONES: readonly StringRule[] = [
-  { open: '#', close: '\n', opaque: false },
-  { open: '"""', close: '"""', escape: '\\', multiline: true },
-  { open: "'''", close: "'''", multiline: true },
-  { open: '"', close: '"', escape: '\\' },
-  { open: "'", close: "'" },
-];
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs.
+export const syntax: Syntax = {
+  lineComments: ['#'],
+  blockComments: [],
+  strings: [
+    { open: '"""', close: '"""', escape: '\\', multiline: true },
+    { open: "'''", close: "'''", multiline: true },
+    { open: '"', close: '"', escape: '\\' },
+    { open: "'", close: "'" },
+  ],
+  pairs: [
+    { kind: 'sign', open: '(', close: ')' },
+    { kind: 'sign', open: '[', close: ']' },
+    { kind: 'sign', open: '{', close: '}' },
+  ],
+};
+
+const ZONES = literalZones(syntax, 'canon');
 
 export function normalize(raw: string): string {
   return replaceWhitespaceOutsideStrings(raw, ZONES, (ws, off) =>
@@ -23,11 +35,11 @@ export const tomlAdapter = makeTextAdapter({
   name: 'toml',
   extensions: ['.toml'],
   normalize,
+  syntax,
   lines: {
-    comments: ['#'],
     closers: ',)]}',
     continues: '([{,',
     resumes: ')]}',
   },
-  zones: ZONES,
+  endsStatement: ';,{}',
 });

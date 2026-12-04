@@ -1,14 +1,26 @@
 import { makeAdapter } from '../make-adapter.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
-import type { StringRule } from '../zones.ts';
+import { literalZones, signPairs } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
 import type { Node } from '../treesitter.ts';
 import type { BlockOf, OrigSpan } from '../block-spans.ts';
 
-const STRINGS: readonly StringRule[] = [
-  { open: '/*', close: '*/', multiline: true, opaque: false },
-  { open: '"', close: '"', escape: '\\' },
-  { open: "'", close: "'", escape: '\\' },
-];
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs.
+export const syntax: Syntax = {
+  lineComments: [],
+  blockComments: [['/*', '*/']],
+  strings: [
+    { open: '"', close: '"', escape: '\\' },
+    { open: "'", close: "'", escape: '\\' },
+  ],
+  pairs: [
+    { kind: 'sign', open: '{', close: '}' },
+    { kind: 'sign', open: '(', close: ')' },
+    { kind: 'sign', open: '[', close: ']' },
+  ],
+};
+
+const STRINGS = literalZones(syntax, 'canon');
 
 // A space in a selector is the descendant combinator — `.a .b` is not `.a.b` — and one
 // between two values separates them (`0 -1px`). So a run of whitespace is one space,
@@ -24,11 +36,7 @@ export function normalize(raw: string): string {
   });
 }
 
-const PAIR = new Map<string, string>([
-  ['{', '}'],
-  ['(', ')'],
-  ['[', ']'],
-]);
+const PAIR = signPairs(syntax, 'tree');
 
 function bracketPair(node: Node): { first: Node; last: Node } | null {
   if (!node.isNamed) return null;
@@ -63,9 +71,8 @@ export const cssAdapter = makeAdapter({
   },
   extensions: ['.css'],
   normalize,
+  syntax,
   lines: {
-    comments: [],
-    blockComments: [['/*', '*/']],
     closers: ',;)]}',
     continues: '([{,',
     resumes: ')]}',

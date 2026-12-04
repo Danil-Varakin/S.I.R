@@ -146,7 +146,7 @@ test('CLI generate → apply with no --language: the heading is the language\'s 
   try {
     const cases = [
       { ext: '.m', name: 'objc', from: '@implementation Foo\n- (void)bar {\n  int a = 1;\n}\n@end\n', to: '2;' },
-      { ext: '.mm', name: 'objc', from: '@implementation Foo\n- (void)bar {\n  int a = 1;\n}\n@end\n', to: '2;' },
+      { ext: '.mm', name: 'objcpp', from: '@implementation Foo\n- (void)bar {\n  int a = 1;\n}\n@end\n', to: '2;' },
       { ext: '.pyi', name: 'python', from: 'def f() -> int:\n    return 1\n', to: '2\n' },
       { ext: '.kts', name: 'kotlin', from: 'fun f() {\n  val a = 1\n}\n', to: '2\n' },
       { ext: '.mts', name: 'typescript', from: 'function f() {\n  const a = 1;\n}\n', to: '2;' },

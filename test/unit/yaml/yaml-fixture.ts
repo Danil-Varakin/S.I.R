@@ -6,8 +6,6 @@ export const fixture: Fixture = {
   targetName: 'target',
   indent: '    ',
   indentIsSyntax: true,
-  outerIsNoBlock: true,
-  c1ByNeighbour: true,
   stmt: (name, arg) => `${name}: "${arg}"`,
   decl: (name) => `  ${name}:\n    a: 1`,
   topLine: 'added: 1',

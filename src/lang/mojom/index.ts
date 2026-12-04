@@ -1,13 +1,24 @@
 import { makeTextAdapter } from '../make-text-adapter.ts';
 import { isWordChar } from '../word.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
-import type { StringRule } from '../zones.ts';
+import { literalZones } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
 
-const ZONES: readonly StringRule[] = [
-  { open: '//', close: '\n', opaque: false },
-  { open: '/*', close: '*/', multiline: true, opaque: false },
-  { open: '"', close: '"', escape: '\\' },
-];
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs.
+export const syntax: Syntax = {
+  lineComments: ['//'],
+  blockComments: [['/*', '*/']],
+  strings: [
+    { open: '"', close: '"', escape: '\\' },
+  ],
+  pairs: [
+    { kind: 'sign', open: '(', close: ')' },
+    { kind: 'sign', open: '[', close: ']' },
+    { kind: 'sign', open: '{', close: '}' },
+  ],
+};
+
+const ZONES = literalZones(syntax, 'canon');
 
 export function normalize(raw: string): string {
   return replaceWhitespaceOutsideStrings(raw, ZONES, (ws, off) =>
@@ -21,12 +32,11 @@ export const mojomAdapter = makeTextAdapter({
   name: 'mojom',
   extensions: ['.mojom'],
   normalize,
+  syntax,
   lines: {
-    comments: ['//'],
-    blockComments: [['/*', '*/']],
     closers: ',;)]}',
     continues: '([{<,',
     resumes: ')]}>',
   },
-  zones: ZONES,
+  endsStatement: ';,{}',
 });

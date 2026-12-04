@@ -1,8 +1,8 @@
 import type { Hunk } from '../core/ast.ts';
 import { SirError, SynthesisError, firstLineOf } from '../core/errors.ts';
 import { MATCH_HEADING, NOTE_HEADING, parseSirFile } from '../core/sir-parser.ts';
-import { resolveHunks, spanThrough } from '../core/resolve.ts';
-import { planHunk } from '../core/apply.ts';
+import { resolveSteps, spanThrough } from '../core/resolve.ts';
+import { planHunkSteps } from '../core/apply.ts';
 import { applyEdit } from '../core/patcher.ts';
 import { mapFor } from '../lang/source-map.ts';
 import type { Span } from '../core/resolve.ts';
@@ -16,6 +16,7 @@ import { printSirFile } from './printer.ts';
 import { template, withDraft } from './draft.ts';
 import { getLineStartOffsets, sameIgnoringSpace, synthesizeOne } from './synth.ts';
 import type { PartialLimits, Tracer } from './synth.ts';
+import { runSteps } from './steps.ts';
 
 export type Verdict =
   | 'keep'
@@ -40,6 +41,7 @@ export interface SteerRequest {
   readonly maps?: MapCache | undefined;
   readonly keep?: string | undefined;
   readonly signal?: AbortSignal | undefined;
+  readonly pause?: (() => boolean) | undefined;
 }
 
 export const unattended: Steering = {
@@ -55,8 +57,10 @@ export interface Steered {
 }
 
 export async function steerSynthesis(request: SteerRequest, steering: Steering): Promise<Steered> {
-  const { oldText, newText, adapter, bridgeGap, exact, trace, maps, signal } = request;
-  let state: Laid = request.keep === undefined ? { hunks: [], current: oldText, settled: [] } : replayed(kept(request.keep, request), request);
+  const { oldText, newText, adapter, bridgeGap, exact, trace, maps, signal, pause } = request;
+  let state: Laid = request.keep === undefined
+    ? { hunks: [], current: oldText, settled: [] }
+    : await runSteps(kept(request.keep, request), signal);
   let target = newText;
 
   for (;;) {
@@ -76,24 +80,27 @@ export async function steerSynthesis(request: SteerRequest, steering: Steering):
 
     let candidate: Hunk;
     try {
-      candidate = synthesizeOne(segment, current, target, adapter, { bridgeGap, exact, limits: request.limits, trace, maps });
+      const options = { bridgeGap, exact, limits: request.limits, trace, maps };
+      candidate = await runSteps(synthesizeOne(segment, current, target, adapter, options, pause), signal);
     } catch (e) {
       if (!(e instanceof SynthesisError)) throw e;
       const why = `hunk ${number}: the change at line ${segment.oldStart} could not be anchored — ${e.because}`;
       if (!(await steering.offerEdit(why))) throw withDraft(e, hunks, segment, current);
-      state = replayed(await editUntilItStands([...hunks, template(segment, current)], why, segment, request, steering), request);
+      const edited = await editUntilItStands([...hunks, template(segment, current)], why, segment, request, steering);
+      state = await runSteps(replayed(edited, request), signal);
       continue;
     }
 
     const verdict = await verdictOn(candidate, number, total, steering);
     if (verdict === 'keep') {
-      state = laidOn(state, candidate, request);
+      state = await runSteps(laidOn(state, candidate, request), signal);
     } else if (verdict === 'skip') {
       target = leftOut(segment, target);
     } else {
       const why = `hunk ${number}: declined`;
       if (!(await steering.offerEdit(why))) throw new Error(`${why} — nothing was written`);
-      state = replayed(await editUntilItStands([...hunks, candidate], why, segment, request, steering), request);
+      const edited = await editUntilItStands([...hunks, candidate], why, segment, request, steering);
+      state = await runSteps(replayed(edited, request), signal);
     }
   }
 }
@@ -104,9 +111,9 @@ interface Laid {
   readonly settled: readonly Span[];
 }
 
-function laidOn(state: Laid, hunk: Hunk, request: SteerRequest): Laid {
-  const { adapter, maps } = request;
-  const { edit } = planHunk(state.current, mapFor(adapter, state.current, maps), hunk, adapter);
+function* laidOn(state: Laid, hunk: Hunk, request: SteerRequest): Generator<void, Laid, void> {
+  const { adapter, maps, pause } = request;
+  const { edit } = yield* planHunkSteps(state.current, mapFor(adapter, state.current, maps), hunk, adapter, pause);
   return {
     hunks: [...state.hunks, hunk],
     current: applyEdit(state.current, edit),
@@ -114,8 +121,9 @@ function laidOn(state: Laid, hunk: Hunk, request: SteerRequest): Laid {
   };
 }
 
-function replayed(hunks: readonly Hunk[], request: SteerRequest): Laid {
-  const { applied, links } = resolveHunks(request.oldText, { hunks: [...hunks], language: request.label }, request.adapter, request.maps);
+function* replayed(hunks: readonly Hunk[], request: SteerRequest): Generator<void, Laid, void> {
+  const { oldText, label, adapter, maps, pause } = request;
+  const { applied, links } = yield* resolveSteps(oldText, { hunks: [...hunks], language: label }, adapter, maps, pause);
   return { hunks, current: applied, settled: links.flatMap((l) => (l.final !== undefined ? [l.final] : [])) };
 }
 
@@ -143,22 +151,18 @@ async function editUntilItStands(
   let reason = why;
   for (;;) {
     const edited = await steering.edit(`${note(reason, segment)}${body}`);
-    const checked = check(edited, request);
-    if (typeof checked !== 'string') return checked;
+    const result = await runSteps(standing(edited, request), request.signal);
+    if ('hunks' in result) return result.hunks;
+    const checked = result.why;
     if (!(await steering.offerEdit(checked))) throw new Error(`${checked}\n  nothing was written`);
     reason = checked;
     body = bodyOf(edited);
   }
 }
 
-function check(text: string, request: SteerRequest): readonly Hunk[] | string {
-  const checked = standing(text, request);
-  return 'hunks' in checked ? checked.hunks : checked.why;
-}
-
-function kept(keep: string, request: SteerRequest): readonly Hunk[] {
-  const checked = standing(keep, request);
-  if ('hunks' in checked) return checked.hunks;
+function* kept(keep: string, request: SteerRequest): Generator<void, Laid, void> {
+  const checked = yield* standing(keep, request);
+  if ('hunks' in checked) return yield* replayed(checked.hunks, request);
   throw checked.error;
 }
 
@@ -166,7 +170,7 @@ type Standing =
   | { readonly hunks: readonly Hunk[] }
   | { readonly why: string; readonly error: unknown };
 
-function standing(text: string, request: SteerRequest): Standing {
+function* standing(text: string, request: SteerRequest): Generator<void, Standing, void> {
   let file;
   try {
     file = parseSirFile(text);
@@ -180,32 +184,40 @@ function standing(text: string, request: SteerRequest): Standing {
       return { why: firstLineOf(e), error: e };
     }
   }
-  const { links } = resolveHunks(request.oldText, file, request.adapter, request.maps);
+  const { links } = yield* resolveSteps(request.oldText, file, request.adapter, request.maps, request.pause);
   const bad = links.find((l) => l.status !== 'ok');
   if (bad === undefined) return { hunks: file.hunks };
   const at = bad.failure?.mdLine ?? bad.mdSpan?.[0];
-  const error = landingError(file.hunks, bad.index, at, request);
+  const error = yield* landingError(file.hunks, bad.index, at, request);
   return { why: error.message, error };
 }
 
-function landingError(hunks: readonly Hunk[], index: number, mdLine: number | undefined, request: SteerRequest): SirError {
-  const { adapter, maps } = request;
-  const after = (count: number): string =>
-    count === 0 ? request.oldText : resolveHunks(request.oldText, { hunks: [...hunks.slice(0, count)] }, adapter, maps).applied;
-  const failure = (text: string): unknown => {
+function* landingError(
+  hunks: readonly Hunk[],
+  index: number,
+  mdLine: number | undefined,
+  request: SteerRequest,
+): Generator<void, SirError, void> {
+  const { oldText, adapter, maps, pause } = request;
+  function* after(count: number): Generator<void, string, void> {
+    if (count === 0) return oldText;
+    const resolved = yield* resolveSteps(oldText, { hunks: hunks.slice(0, count) }, adapter, maps, pause);
+    return resolved.applied;
+  }
+  function* failure(text: string): Generator<void, unknown, void> {
     try {
-      planHunk(text, mapFor(adapter, text, maps), hunks[index]!, adapter);
+      yield* planHunkSteps(text, mapFor(adapter, text, maps), hunks[index]!, adapter, pause);
       return undefined;
     } catch (e) {
       return e;
     }
-  };
-  const error = failure(after(index));
+  }
+  const error = yield* failure(yield* after(index));
   if (!(error instanceof SirError)) throw error;
   let because = error.message;
-  if (index > 0 && failure(request.oldText) === undefined) {
+  if (index > 0 && (yield* failure(oldText)) === undefined) {
     let culprit = 1;
-    while (culprit < index && failure(after(culprit)) === undefined) culprit++;
+    while (culprit < index && (yield* failure(yield* after(culprit))) === undefined) culprit++;
     because = `it lands on the old version by itself, but hunk ${culprit} rewrote the text it anchors on — ${because}`;
   }
   error.message = `hunk ${index + 1}${mdLine !== undefined ? ` (line ${mdLine})` : ''} does not land: ${because}`;

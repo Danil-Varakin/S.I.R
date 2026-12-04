@@ -1,0 +1,18 @@
+Sir: 2
+Target: test/golden/objcpp/generate/test19.new.mm
+Grammar: tree-sitter-objcpp@0.1.0
+
+# match objcpp
+    ...
+    - (
+    ...
+    )reset {
+    ...
+    >>>
+    }
+    ...
+# end
+# patch
+      _stats->upgraded = 0;
+
+# end

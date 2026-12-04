@@ -1,8 +1,9 @@
-import { setImmediate as nextTurn } from 'node:timers/promises';
 import type { MatchPattern, Step, Gap, Anchor, Hunk } from '../core/ast.ts';
 import type { LanguageAdapter, SourceMap, BlockSpan, MapCache } from '../lang/source-map.ts';
 import { mapFor } from '../lang/source-map.ts';
-import { matchPattern } from '../core/matcher.ts';
+import { matchSteps } from '../core/matcher.ts';
+import type { MatchMarks } from '../core/matcher.ts';
+import { finish } from '../core/steps.ts';
 import { cutOf, patchHunk } from '../core/patcher.ts';
 import { printPattern } from '../core/sir-printer.ts';
 import { literalAsRead } from '../core/sir-parser.ts';
@@ -13,6 +14,7 @@ import { changeSegments } from './diff.ts';
 import type { ChangeSegment } from './diff.ts';
 import { resolveLimits } from './limits.ts';
 import type { PartialLimits, SynthLimits } from './limits.ts';
+import { matchBudget, runSteps } from './steps.ts';
 
 export { DEFAULT_SYNTH_LIMITS, resolveLimits } from './limits.ts';
 export type { PartialLimits, SynthLimits } from './limits.ts';
@@ -30,8 +32,6 @@ export interface SynthOptions {
   limits?: PartialLimits | undefined;
   maps?: MapCache | undefined;
 }
-
-type MatchMarks = ReturnType<typeof matchPattern>;
 
 interface HunkContext {
   readonly segment: ChangeSegment;
@@ -68,26 +68,17 @@ export function synthesize(
   adapter: LanguageAdapter,
   options: SynthOptions = {},
 ): Hunk[] {
-  const steps = synthesisSteps(oldSource, newSource, adapter, options);
-  for (;;) {
-    const step = steps.next();
-    if (step.done === true) return step.value;
-  }
+  return finish(synthesisSteps(oldSource, newSource, adapter, options, undefined));
 }
 
 export async function synthesizeAsync(
   oldSource: string,
   newSource: string,
   adapter: LanguageAdapter,
-  options: SynthOptions & { readonly signal?: AbortSignal | undefined } = {},
+  options: SynthOptions & { readonly signal?: AbortSignal | undefined; readonly pause?: (() => boolean) | undefined } = {},
 ): Promise<Hunk[]> {
-  const steps = synthesisSteps(oldSource, newSource, adapter, options);
-  for (;;) {
-    options.signal?.throwIfAborted();
-    const step = steps.next();
-    if (step.done === true) return step.value;
-    await nextTurn();
-  }
+  const pause = options.pause ?? matchBudget(options.signal);
+  return runSteps(synthesisSteps(oldSource, newSource, adapter, options, pause), options.signal);
 }
 
 function* synthesisSteps(
@@ -95,6 +86,7 @@ function* synthesisSteps(
   newSource: string,
   adapter: LanguageAdapter,
   options: SynthOptions,
+  pause: (() => boolean) | undefined,
 ): Generator<void, Hunk[], void> {
   const { bridgeGap = 0, exact = false } = options;
   const setup = setupOf(adapter, newSource, options);
@@ -111,7 +103,7 @@ function* synthesisSteps(
     const context = makeHunkContext(segment, currentSource, setup);
     let resolved;
     try {
-      resolved = resolveHunk(context);
+      resolved = yield* resolveHunk(context, pause);
     } catch (e) {
       throw e instanceof SynthesisError ? withDraft(e, hunks, segment, currentSource) : e;
     }
@@ -144,14 +136,15 @@ function bareLfLine(text: string): number {
   return lines.findIndex((l, k) => k < lines.length - 1 && !l.endsWith('\r')) + 1;
 }
 
-export function synthesizeOne(
+export function* synthesizeOne(
   segment: ChangeSegment,
   source: string,
   target: string,
   adapter: LanguageAdapter,
-  options: SynthOptions = {},
-): Hunk {
-  const resolved = resolveHunk(makeHunkContext(segment, source, setupOf(adapter, target, options)));
+  options: SynthOptions,
+  pause: (() => boolean) | undefined,
+): Generator<void, Hunk, void> {
+  const resolved = yield* resolveHunk(makeHunkContext(segment, source, setupOf(adapter, target, options)), pause);
   return { match: resolved.pattern, patch: resolved.patch };
 }
 
@@ -223,7 +216,7 @@ function makeHunkContext(segment: ChangeSegment, source: string, setup: HunkSetu
   };
 }
 
-function resolveHunk(context: HunkContext): ResolvedHunk {
+function* resolveHunk(context: HunkContext, pause: (() => boolean) | undefined): Generator<void, ResolvedHunk, void> {
   let fallback: ResolvedHunk | undefined;
   let bestFailure: unknown;
   const tried = new Map<string, Attempt>();
@@ -236,7 +229,7 @@ function resolveHunk(context: HunkContext): ResolvedHunk {
     if (step.done === true) break;
     const pattern = step.value;
     const signature = patternSignature(pattern);
-    const attempt = tried.get(signature) ?? verifyPattern(context, pattern);
+    const attempt = tried.get(signature) ?? (yield* verifyPattern(context, pattern, pause));
     tried.set(signature, attempt);
     verdict = attempt;
 
@@ -294,11 +287,15 @@ type Attempt = { hunk: ResolvedHunk; exact: boolean } | { failure: unknown };
 
 type Ladder = Generator<MatchPattern, void, Attempt | undefined>;
 
-function verifyPattern(context: HunkContext, pattern: MatchPattern): Attempt {
+function* verifyPattern(
+  context: HunkContext,
+  pattern: MatchPattern,
+  pause: (() => boolean) | undefined,
+): Generator<void, Attempt, void> {
   const { map, adapter, source, trace } = context;
   let marks: MatchMarks;
   try {
-    marks = matchPattern(pattern, map, adapter.normalize);
+    marks = yield* matchSteps(pattern, map, adapter.normalize, pause);
   } catch (error) {
     if (error instanceof MatchError) {
       trace?.({ kind: 'attempt', pattern, result: 'no-match', matches: 0 });
@@ -434,6 +431,16 @@ function selectivity(context: HunkContext, g: Generalized, policy: DetailPolicy)
 }
 
 function* candidatePatterns(context: HunkContext): Ladder {
+  // A hunk that replaces text climbs the ladder twice. First, every form that
+  // names all it replaces: a form whose range would hold a `...` is not built at all — such a
+  // range takes in whatever upstream writes into it. Then, only for what is left, the whole
+  // ladder as before; the patterns checked on the first climb come from the cache of tried
+  // ones. The climb is a property of the cut, not of the module: a hunk found on the first
+  // never reaches the second.
+  if (context.segment.removed.length > 0) {
+    for (const cut of cutForms(context)) yield* contextLadder(context, { ...cut, namesAll: true }, false);
+    for (const cut of cutForms(context)) yield* contextLadder(context, { ...cut, namesAll: true }, true);
+  }
   for (const cut of cutForms(context)) yield* contextLadder(context, cut, false);
   for (const cut of cutForms(context)) yield* contextLadder(context, cut, true);
 }
@@ -521,10 +528,17 @@ function flushGapCanClose(context: HunkContext, leadRanges: readonly Generalized
   const leadEnd = map.toOriginalPos(map.toCanonPos(last.to), 'left');
   const cutStart = map.toOriginalPos(context.canonStart, 'right');
   if (cutStart <= leadEnd) return true;
-  return adapter.normalize(source.slice(leadEnd, cutStart)) === '';
+  const gap = adapter.normalize(source.slice(leadEnd, cutStart));
+  // where the canon keeps line ends, a gap of line ends and indentation is tight (the matcher
+  // passes it: one rule for `apply` and `generate`)
+  if (adapter.canonKeepsLines === true && /^\n+[ \t]*$/.test(gap)) return true;
+  return gap === '';
 }
 
-type Cut =
+// `namesAll`: the first climb of the ladder — no form whose range holds a `...`
+type Cut = CutForm & { readonly namesAll?: boolean };
+
+type CutForm =
   | { kind: 'insert'; side: 'left' | 'right'; needsAbove: boolean; pinsRight: boolean; allowEdge: boolean; looseLeft?: false }
   | { kind: 'exact'; needsAbove: false; pinsRight: false; looseLeft?: false }
   | { kind: 'context'; needsAbove: true; pinsRight: true; allowEdge: boolean; looseLeft?: boolean }
@@ -532,7 +546,7 @@ type Cut =
   | { kind: 'contextAbove'; needsAbove: true; pinsRight: false; allowEdge: boolean; looseLeft?: boolean }
   | { kind: 'span'; needsAbove: true; pinsRight: true; allowEdge: boolean; looseLeft?: false };
 
-function* cutForms(context: HunkContext): Generator<Cut> {
+function* cutForms(context: HunkContext): Generator<CutForm> {
   const { segment, map, parents, canonStart, canonEnd } = context;
 
   if (segment.removed.length === 0) {
@@ -563,6 +577,27 @@ function* cutForms(context: HunkContext): Generator<Cut> {
 }
 
 function assemblePattern(context: HunkContext, lead: Step[], cut: Cut, tail: Tail): MatchPattern | null {
+  const built = assembleSteps(context, lead, cut, tail);
+  return built !== null && cut.namesAll === true && rangeSkips(built) ? null : built;
+}
+
+// Does the range of the pattern — from `>>>` to `<<<` — hold a `...`: text it replaces without
+// naming it? Read off the pattern as built, with no search in the file.
+function rangeSkips(pattern: MatchPattern): boolean {
+  const from = pattern.steps.findIndex((s) => s.gap.insert !== undefined);
+  const to = pattern.steps.findIndex((s) => s.gap.replaceEnd !== undefined);
+  if (from === -1 || to === -1) return false;
+  for (let j = from; j <= to; j++) {
+    const gap = pattern.steps[j]!.gap;
+    if (gap.mode.op !== 'skipAny') continue;
+    const afterInsert = j > from || gap.insert!.side === 'left';
+    const beforeEnd = j < to || gap.replaceEnd!.side === 'right';
+    if (afterInsert && beforeEnd) return true;
+  }
+  return false;
+}
+
+function assembleSteps(context: HunkContext, lead: Step[], cut: Cut, tail: Tail): MatchPattern | null {
   const [first, ...rest] = tail.steps;
   const head = first!;
 
@@ -608,7 +643,7 @@ function assemblePattern(context: HunkContext, lead: Step[], cut: Cut, tail: Tai
       // A replacement that names nothing — no literal at all — fits every file, and would
       // write over whatever stands there: a one-line file whose line changed gave
       // `>>> ... <<<`, and applied over upstream's version erased what upstream added
-      // (07-findings Н5). Such a span spells what it replaces, as the other cuts do: it
+      //. Such a span spells what it replaces, as the other cuts do: it
       // then fits only a file that still holds that text.
       if (context.segment.removed.length > 0 && !spanned.steps.some((s) => s.anchor.target === 'literal')) {
         const removed = removedAnchor();
@@ -737,8 +772,31 @@ function neighbourStepsAbove(
     row--;
     if (!isBlankLine(lines[row])) taken++;
   }
-  const from = taken < rows ? limit : Math.max(lineStartOffsets[row]!, limit);
-  return stepsForRange(context, from, context.changeStartOffset, policy, generalized, 'sibling');
+  let from = taken < rows ? limit : Math.max(lineStartOffsets[row]!, limit);
+  // A closer is written only with its opener: a neighbour range that starts
+  // inside a block it leaves takes that block whole, from its header, its body folded. The
+  // matcher reads a named closer as the end of the block its opener opened, so a closer with no
+  // opener in the pattern would be read as the end of another block.
+  const pulled = new Set<number>();
+  const canonChange = map.toCanonPos(context.changeStartOffset);
+  for (;;) {
+    const cf = map.toCanonPos(from);
+    const left = map.enclosing(cf).filter((s) => s.close < canonChange && s.open < cf && !implicitEnd(context, s));
+    if (left.length === 0) break;
+    const outer = left.reduce((x, y) => (y.open < x.open ? y : x));
+    const head = map.toOriginalPos(outer.headerStart ?? outer.open, 'right');
+    const next = Math.max(lineStartOffsets[findRowIndexAt(lineStartOffsets, head)]!, limit);
+    if (next >= from) break;
+    from = next;
+    pulled.add(outer.open);
+  }
+  return stepsForRange(context, from, context.changeStartOffset, policy, generalized, 'sibling', pulled);
+}
+
+// A block with no closing sign of its own (it ends where the indentation goes back): the
+// pattern writes no closer for it, so the rule of the pair does not touch it.
+function implicitEnd(context: HunkContext, s: BlockSpan): boolean {
+  return s.closeEnd === undefined && context.map.endsImplicitBlock(s.close);
 }
 
 function neighbourStepsBelow(
@@ -756,8 +814,24 @@ function neighbourStepsBelow(
     if (!isBlankLine(lines[row])) taken++;
     row++;
   }
-  const to = Math.min(taken < rows ? limit : lineStartOffsets[row]!, limit);
-  return stepsForRange(context, context.changeEndOffset, to, policy, generalized, 'sibling');
+  let to = Math.min(taken < rows ? limit : lineStartOffsets[row]!, limit);
+  // An opener is written only with its closer: a range that ends inside a block it entered
+  // takes that block to the end of its closer's line, its body folded.
+  const pulled = new Set<number>();
+  const canonFrom = map.toCanonPos(context.changeEndOffset);
+  for (;;) {
+    const ct = map.toCanonPos(to);
+    const entered = map.enclosing(ct).filter((s) => s.open >= canonFrom && s.close >= ct && s.open < ct && !implicitEnd(context, s));
+    if (entered.length === 0) break;
+    const outer = entered.reduce((x, y) => (y.close > x.close ? y : x));
+    const end = map.toOriginalPos(outer.closeEnd ?? outer.close + 1, 'left');
+    const r = findRowIndexAt(lineStartOffsets, end);
+    const next = Math.min(end > lineStartOffsets[r]! ? (lineStartOffsets[r + 1] ?? context.source.length) : end, limit, context.source.length);
+    if (next <= to) break;
+    to = next;
+    pulled.add(outer.open);
+  }
+  return stepsForRange(context, context.changeEndOffset, to, policy, generalized, 'sibling', pulled);
 }
 
 function stepsForRange(
@@ -767,6 +841,7 @@ function stepsForRange(
   policy: DetailPolicy,
   generalized: Generalized[] | null,
   owner: PolicyOwner,
+  pulled: ReadonlySet<number> = new Set(),
 ): Step[] {
   if (to <= from) return [];
   const { map } = context;
@@ -775,7 +850,7 @@ function stepsForRange(
   if (canonTo <= canonFrom) return [];
 
   const within = map.blocksWithin(canonFrom, canonTo);
-  const collapsed = bracketsToGeneralize(within, policy);
+  const collapsed = bracketsToGeneralize(within, policy, pulled);
   if (generalized !== null) {
     const candidates = within.filter((span) => span.close > span.open + 1 && !policy.spelled.has(span.open));
     generalized.push({ owner, from, to, collapsed, candidates });
@@ -791,7 +866,9 @@ function stepsForRange(
   return steps;
 }
 
-function bracketsToGeneralize(within: readonly BlockSpan[], policy: DetailPolicy): BlockSpan[] {
+// `pulled`: blocks a neighbour range took in whole for the rule of the pair — their body is
+// folded at any depth, as a body the change does not touch.
+function bracketsToGeneralize(within: readonly BlockSpan[], policy: DetailPolicy, pulled: ReadonlySet<number> = new Set()): BlockSpan[] {
   const out: BlockSpan[] = [];
   const open: number[] = [];
   for (const span of within) {
@@ -799,7 +876,7 @@ function bracketsToGeneralize(within: readonly BlockSpan[], policy: DetailPolicy
     const depth = open.length;
     open.push(span.close);
     if (span.close <= span.open + 1) continue;
-    if (depth < policy.base) continue;
+    if (depth < policy.base && !pulled.has(span.open)) continue;
     if (policy.spelled.has(span.open)) continue;
     if (containsSpelled(span, policy.spelled)) continue;
     if (out.length > 0 && span.open < out[out.length - 1]!.close) continue;

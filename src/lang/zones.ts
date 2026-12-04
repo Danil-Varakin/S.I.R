@@ -4,6 +4,8 @@ export interface StringRule {
   readonly escape?: string;
   readonly multiline?: boolean;
   readonly opaque?: boolean;
+  // `false`: the canon reads this zone as code (`literalZones` in `syntax.ts`)
+  readonly canon?: false;
 }
 
 export interface Zone {

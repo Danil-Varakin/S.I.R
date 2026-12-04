@@ -69,6 +69,12 @@ export function editFirstCall(text: string): string {
   return lines.join('\n');
 }
 
+export function overloadEdit(count: number): { oldText: string; newText: string } {
+  const overloads = Array.from({ length: count - 1 }, (_, i) => `void f(T${i} a) {\n  x();\n}\n`).join('');
+  const last = `void f(T${count - 1} a) {\n  here();\n}\n`;
+  return { oldText: overloads + last, newText: overloads + last.replace('here();', 'changed();') };
+}
+
 export function patchFor(method: number, body = '      EnableNewPath(list);'): string {
   return `Sir: 2\n\n# match cpp\n    ...\n    void Register${method}(\n    ...\n    ) {\n    ...\n    >>>\n    }\n    ...\n# end\n# patch\n${body}\n# end\n`;
 }
@@ -630,4 +636,35 @@ export function tuneRender(syntax: TuneSyntax, model: TuneModel, edited: boolean
   }
   out.push('');
   return out.join('\n');
+}
+
+// Г3, walk-count: the inputs of the search bound (docs/BACKLOG.md, «Г3 — замеры», 2026-11-18).
+// A body of N calls `x();` — the class without brackets.
+export function flatCallsFile(n: number): string {
+  return ['void f() {', ...Array.from({ length: n }, () => '  x();'), '}', ''].join('\n');
+}
+
+// Its pattern: k anchors — k-1 times `x();`, then `y();`, which is not in the file.
+export function flatCallsPatch(k: number): string {
+  const body = Array.from({ length: k - 1 }, () => '    ...\n    x();').join('\n');
+  return `Sir: 2\n\n# match cpp\n${body}\n    ...\n    >>>\n    y();\n    ...\n# end\n# patch\n    z();\n# end\n`;
+}
+
+// F functions, each a chain of d nested `if (cF_l) {` around one call — the class with brackets.
+export function ifChainFile(funcs: number, depth: number): string {
+  const out: string[] = [];
+  for (let f = 0; f < funcs; f++) {
+    out.push(`void f${f}() {`);
+    for (let l = 0; l < depth; l++) out.push(`${'  '.repeat(l + 1)}if (c${f}_${l}) {`);
+    out.push(`${'  '.repeat(depth + 1)}x${f}();`);
+    for (let l = depth - 1; l >= 0; l--) out.push(`${'  '.repeat(l + 1)}}`);
+    out.push('}', '');
+  }
+  return out.join('\n');
+}
+
+// Its pattern: j times `if ( ... ) {` with `...` between, then `nothere();`, which is not in the file.
+export function ifChainPatch(j: number): string {
+  const body = Array.from({ length: j }, () => '    ...\n    if ( ... ) {').join('\n');
+  return `Sir: 2\n\n# match cpp\n${body}\n    ...\n    >>>\n    nothere();\n    ...\n# end\n# patch\n    z();\n# end\n`;
 }

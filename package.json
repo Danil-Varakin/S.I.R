@@ -16,6 +16,7 @@
     "test": "node --test --experimental-strip-types \"test/**/*.test.ts\"",
     "typecheck": "tsc -p tsconfig.json && tsc -p test/tsconfig.json && tsc -p bench/tsconfig.json",
     "check": "npm run typecheck && npm test",
+    "test:stand": "node --test --experimental-strip-types test/upstream/rebase-stand.ts",
     "apply": "node --experimental-strip-types src/bin/sir.ts apply",
     "generate": "node --experimental-strip-types src/bin/sir.ts generate",
     "grammars": "node --experimental-strip-types scripts/fetch-grammars.ts",

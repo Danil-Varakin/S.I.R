@@ -1,0 +1,15 @@
+<!-- [SCRIPT-BLOCK] вставка в конец функции внутри <script>: upstream вписал функцию перед ней и строку в неё -->
+<div id="app">
+  <script>
+    function build() {
+      run('build');
+    }
+    function lint() {
+      run('lint');
+    }
+    function deploy() {
+      run('deploy');
+      notify('deploy');
+    }
+  </script>
+</div>

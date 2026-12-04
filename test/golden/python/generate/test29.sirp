@@ -7,16 +7,14 @@ Grammar: tree-sitter-python@0.25.0
     def a(
     ...
     ):
-    >>>
     ...
+            step()
+    >>>
+        step()
     <<<
-        return 0
     ...
 # end
 # patch
 
-        if cond:
             step()
-            step()
-        
 # end

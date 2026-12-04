@@ -85,6 +85,9 @@ owns a given rule: ARCHITECTURE.md, "Where each rule lives".
   `versioning.test.ts` (VERSIONING.md), `protocol-types.test.ts` (the wire types against
   the core), `api.test.ts` (the exports against README "API"), `property.test.ts`
   (properties on generated inputs).
+- `test/upstream/` — what an update of upstream does to a patch: landing in the wrong place,
+  refusals and warnings it should give, drift stands (`tuning`), and the Brave rebase stand
+  (`stand/`, README there): a sample in `npm test`, all of it in `npm run test:stand`.
 - `test/roundtrip/` — `parse(print(ast))` ≡ `ast`.
 - `test/golden/<language>/` — hand-written cases, below.
 

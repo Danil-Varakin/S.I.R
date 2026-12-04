@@ -8,7 +8,6 @@ Grammar: tree-sitter-python@0.25.0
     ...
     ):
     >>>
-    ...
         if cond:
             step()
             more()

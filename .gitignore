@@ -27,6 +27,26 @@ yarn-error.log*
 .idea/
 .vscode/
 
+# AI assistant files
+AGENTS.md
+CODEX.md
+CODEX.local.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.agents/
+.codex/
+.claude/
+.gemini/
+.mcp.json
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.aider*
+.continue/
+.github/copilot-instructions.md
+
 # scratch output of manual CLI runs (apply --out): never committed
 /out.cpp
 
@@ -48,3 +68,7 @@ yarn-error.log*
 /.stryker-tmp/
 /reports/
 lcov.info
+
+# results of `npm run bench -- --case rebase-rv` / `rebase-tuning` on the stand: a run, not the stand
+/test/upstream/stand/rv/
+/test/upstream/stand/tuning/

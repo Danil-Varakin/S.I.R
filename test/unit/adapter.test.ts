@@ -14,6 +14,7 @@ import { LanguageError } from '../../src/core/errors.ts';
 import { cppAdapter } from '../../src/lang/cpp/index.ts';
 import { cAdapter } from '../../src/lang/c/index.ts';
 import { objcAdapter } from '../../src/lang/objc/index.ts';
+import { objcppAdapter } from '../../src/lang/objcpp/index.ts';
 import { pythonAdapter } from '../../src/lang/python/index.ts';
 import { javascriptAdapter } from '../../src/lang/javascript/index.ts';
 import { typescriptAdapter } from '../../src/lang/typescript/index.ts';
@@ -32,6 +33,9 @@ test('language name resolves to its adapter (case-insensitive, aliases)', () => 
 test('every language of the Chromium set resolves to its own adapter', () => {
   assert.equal(adapterForLanguage('c'), cAdapter);
   assert.equal(adapterForLanguage('objective-c'), objcAdapter);
+  assert.equal(adapterForLanguage('objcpp'), objcppAdapter);
+  assert.equal(adapterForLanguage('objective-c++'), objcppAdapter);
+  assert.equal(adapterForLanguage('mm'), objcppAdapter, '`# match mm` of sir 0.2 is Objective-C++');
   assert.equal(adapterForLanguage('python'), pythonAdapter);
   assert.equal(adapterForLanguage('py'), pythonAdapter);
   assert.equal(adapterForLanguage('JS'), javascriptAdapter);
@@ -63,7 +67,8 @@ test('file extension resolves to its adapter', () => {
 test('extensions of the Chromium set do not overlap and hit the right adapter', () => {
   assert.equal(adapterForFile('base/foo.c'), cAdapter);
   assert.equal(adapterForFile('base/foo.h'), cppAdapter);
-  assert.equal(adapterForFile('ui/cocoa/foo.mm'), objcAdapter);
+  assert.equal(adapterForFile('ui/cocoa/foo.mm'), objcppAdapter);
+  assert.equal(adapterForFile('ui/cocoa/foo.m'), objcAdapter);
   assert.equal(adapterForFile('build/gen.py'), pythonAdapter);
   assert.equal(adapterForFile('devtools/x.js'), javascriptAdapter);
   assert.equal(adapterForFile('devtools/x.ts'), typescriptAdapter);

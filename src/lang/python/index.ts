@@ -1,15 +1,12 @@
 import { makeAdapter } from '../make-adapter.ts';
-import { normalize } from './normalize.ts';
+import { normalize, syntax } from './normalize.ts';
+import { signPairs } from '../syntax.ts';
 import type { Node } from '../treesitter.ts';
 import type { BlockOf, OrigSpan } from '../block-spans.ts';
 
-export { normalize } from './normalize.ts';
+export { normalize, syntax };
 
-const PAIR = new Map<string, string>([
-  ['{', '}'],
-  ['(', ')'],
-  ['[', ']'],
-]);
+const PAIR = signPairs(syntax, 'tree');
 
 function bracketPair(node: Node): { first: Node; last: Node } | null {
   if (!node.isNamed) return null;
@@ -62,14 +59,14 @@ export const pythonAdapter = makeAdapter({
   extensions: ['.py', '.pyi', '.star'],
   fileNames: ['DEPS'],
   normalize,
+  syntax,
+  canonKeepsLines: true,
   lines: {
-    comments: ['#'],
     closers: ',;)]}',
     continues: '([{,',
     resumes: ')]}',
     continuation: '\\',
   },
   blockOf: pythonBlockOf,
-  closesByOutdent: true,
   indentIsStructure: true,
 });

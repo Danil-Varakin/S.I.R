@@ -31,9 +31,9 @@ function matchWord(patch: string): string {
   return line.slice('# match'.length).trim();
 }
 
-test('config: language is the language’s own name — .cc is cpp, .mm is objc', async () => {
+test('config: language is the language’s own name — .cc is cpp, .mm is objcpp', async () => {
   await inDir('sir-p5-lang-', async (dir) => {
-    for (const [file, name] of [['a.cc', 'cpp'], ['a.mm', 'objc'], ['a.py', 'python'], ['a.ts', 'typescript']] as const) {
+    for (const [file, name] of [['a.cc', 'cpp'], ['a.mm', 'objcpp'], ['a.py', 'python'], ['a.ts', 'typescript']] as const) {
       assert.equal(ok(await call('config', { path: join(dir, file) }))['language'], name, file);
     }
   });
@@ -43,9 +43,9 @@ test('config: generate.language from the config, then overrides.language, over t
   await inDir('sir-p5-lang-', async (dir) => {
     writeFileSync(join(dir, 'sir.config.json'), JSON.stringify({ version: 3, generate: { language: 'objective-c++' } }));
     const path = join(dir, 'a.cc');
-    assert.equal(ok(await call('config', { path }))['language'], 'objc', 'the config');
+    assert.equal(ok(await call('config', { path }))['language'], 'objcpp', 'the config');
     assert.equal(ok(await call('config', { path, overrides: { language: 'c++' } }))['language'], 'cpp', 'overrides');
-    assert.equal(ok(await call('config', { path, overrides: { language: '' } }))['language'], 'objc', 'empty: none named');
+    assert.equal(ok(await call('config', { path, overrides: { language: '' } }))['language'], 'objcpp', 'empty: none named');
   });
 });
 
@@ -66,7 +66,7 @@ test('config: a .sirp answers the language of the file pair names for it; no pai
     const out = g['outPath'] as string;
     writeFileSync(out, g['patch'] as string);
     assert.equal(ok(await call('pair', { path: out }))['code'], code);
-    assert.equal(ok(await call('config', { path: out }))['language'], 'objc');
+    assert.equal(ok(await call('config', { path: out }))['language'], 'objcpp');
 
     const stray = join(dir, 'newer.sirp');
     writeFileSync(stray, 'Sir: 99\n\n');

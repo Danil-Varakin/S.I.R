@@ -1,0 +1,16 @@
+Sir: 2
+Target: test/golden/shell/apply/test6.sh
+
+# match shell
+    ...
+      run a
+    ...
+      link "$f"
+    done
+    >>>
+    ...
+# end
+# patch
+
+    echo looped
+# end

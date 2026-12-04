@@ -3,7 +3,7 @@ import type { HunkLink } from '../core/resolve.ts';
 import type { MapCache } from '../lang/source-map.ts';
 import type { PartialLimits, Tracer } from './synth.ts';
 import { parseSirFile } from '../core/sir-parser.ts';
-import { resolveHunks } from '../core/resolve.ts';
+import { resolveSteps } from '../core/resolve.ts';
 import { checkHeading, pickAdapter } from '../lang/adapter.ts';
 import { printSirFile, trailingSpaceWarnings, trailingSpaceWarningsAt } from './printer.ts';
 import type { HunkWarning } from './printer.ts';
@@ -15,6 +15,7 @@ import { packageIdentity } from '../infra/version.ts';
 import { synthesizeAsync } from './synth.ts';
 import { hunksOf, steerSynthesis, unattended } from './steer.ts';
 import type { Steering } from './steer.ts';
+import { matchBudget, runSteps } from './steps.ts';
 
 export interface GenerateRequest {
   readonly oldText: string;
@@ -63,6 +64,7 @@ export async function generatePatch(request: GenerateRequest): Promise<GenerateO
   const bridgeGap = request.bridgeGap ?? 0;
   const trace = withProgress(request);
   const maps: MapCache = new Map();
+  const pause = matchBudget(request.signal);
 
   const header = patchHeader({ adapter, target: request.target, baseBlob: request.baseBlob });
   const print = (all: readonly Hunk[]): string => header + printPatch(all, label, request.keep);
@@ -70,7 +72,7 @@ export async function generatePatch(request: GenerateRequest): Promise<GenerateO
   let hunks: readonly Hunk[];
   const warnings: string[] = [];
   try {
-    hunks = await synthesized(request, { adapter, label, bridgeGap, trace, maps }, warnings);
+    hunks = await synthesized(request, { adapter, label, bridgeGap, trace, maps, pause }, warnings);
   } catch (e) {
     throw e instanceof SynthesisError && e.draft !== undefined ? printedDraft(e, e.draft, print) : e;
   }
@@ -80,9 +82,7 @@ export async function generatePatch(request: GenerateRequest): Promise<GenerateO
   const warningsAt = trailingSpaceWarningsAt(hunks, md);
 
   if (request.provenance !== true) return { md, language: label, hunkCount: hunks.length, warnings, warningsAt };
-  request.signal?.throwIfAborted();
-
-  const resolved = resolveHunks(request.oldText, parseSirFile(md), adapter, maps);
+  const resolved = await runSteps(resolveSteps(request.oldText, parseSirFile(md), adapter, maps, pause), request.signal);
   return {
     md,
     language: label,
@@ -96,10 +96,17 @@ export async function generatePatch(request: GenerateRequest): Promise<GenerateO
 
 async function synthesized(
   request: GenerateRequest,
-  setting: { adapter: LanguageAdapter; label: string; bridgeGap: number; trace: Tracer | undefined; maps: MapCache },
+  setting: {
+    adapter: LanguageAdapter;
+    label: string;
+    bridgeGap: number;
+    trace: Tracer | undefined;
+    maps: MapCache;
+    pause: (() => boolean) | undefined;
+  },
   warnings: string[],
 ): Promise<readonly Hunk[]> {
-  const { adapter, label, bridgeGap, trace, maps } = setting;
+  const { adapter, label, bridgeGap, trace, maps, pause } = setting;
   const steering = request.steering ?? (request.keep !== undefined ? unattended : undefined);
   if (steering !== undefined) {
     const steered = await steerSynthesis(
@@ -115,6 +122,7 @@ async function synthesized(
         maps,
         keep: request.keep,
         signal: request.signal,
+        pause,
       },
       steering,
     );
@@ -130,6 +138,7 @@ async function synthesized(
     limits: request.limits,
     maps,
     signal: request.signal,
+    pause,
   });
   return request.review !== undefined ? request.review(made) : made;
 }

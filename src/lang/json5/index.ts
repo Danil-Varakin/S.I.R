@@ -1,20 +1,30 @@
 import { makeAdapter } from '../make-adapter.ts';
 import { isWordChar } from '../word.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
-import type { StringRule } from '../zones.ts';
+import { literalZones, signPairs } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
 import type { Node } from '../treesitter.ts';
 import type { BlockOf, OrigSpan } from '../block-spans.ts';
 
 // JSON5 is read by the JavaScript grammar: a JSON5 file is an object literal of
 // JavaScript — keys without quotes, strings in single quotes, comments, a trailing comma.
-// The JSON grammar puts such a file in ERROR whole (docs/10-brave-languages.md, stage 6).
+// The JSON grammar puts such a file in ERROR whole (docs/BACKLOG.md §13.3, Р5).
 
-const STRINGS: readonly StringRule[] = [
-  { open: '//', close: '\n', opaque: false },
-  { open: '/*', close: '*/', multiline: true, opaque: false },
-  { open: '"', close: '"', escape: '\\' },
-  { open: "'", close: "'", escape: '\\' },
-];
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs.
+export const syntax: Syntax = {
+  lineComments: ['//'],
+  blockComments: [['/*', '*/']],
+  strings: [
+    { open: '"', close: '"', escape: '\\' },
+    { open: "'", close: "'", escape: '\\' },
+  ],
+  pairs: [
+    { kind: 'sign', open: '{', close: '}' },
+    { kind: 'sign', open: '[', close: ']' },
+  ],
+};
+
+const STRINGS = literalZones(syntax, 'canon');
 
 export function normalize(raw: string): string {
   return replaceWhitespaceOutsideStrings(raw, STRINGS, (ws, off) =>
@@ -24,10 +34,7 @@ export function normalize(raw: string): string {
   );
 }
 
-const PAIR = new Map<string, string>([
-  ['{', '}'],
-  ['[', ']'],
-]);
+const PAIR = signPairs(syntax, 'tree');
 
 function bracketPair(node: Node): { first: Node; last: Node } | null {
   if (!node.isNamed) return null;
@@ -70,5 +77,6 @@ export const json5Adapter = makeAdapter({
   },
   extensions: ['.json5'],
   normalize,
+  syntax,
   blockOf: json5BlockOf,
 });

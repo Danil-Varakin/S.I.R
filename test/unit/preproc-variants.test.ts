@@ -3,34 +3,28 @@ import assert from 'node:assert/strict';
 
 import { adapterForLanguage } from '../../src/lang/adapter.ts';
 import { applyAll } from '../../src/core/apply.ts';
-import { preprocVariants } from '../../src/lang/preproc-variants.ts';
-import type { PreprocRules } from '../../src/lang/preproc-variants.ts';
+import { bracketNet, preprocVariants } from '../../src/lang/preproc-variants.ts';
+import { preproc as RULES, syntax as SYNTAX } from '../../src/lang/cpp/index.ts';
 import type { SourceMap } from '../../src/lang/source-map.ts';
 import { patchOf } from '../matrix.ts';
-
-const RULES: PreprocRules = {
-  open: /^[ \t]*#[ \t]*(?:if|ifdef|ifndef)\b/,
-  middle: /^[ \t]*#[ \t]*(?:else|elif|elifdef|elifndef)\b/,
-  close: /^[ \t]*#[ \t]*endif\b/,
-};
 
 const SPLIT = 'void f() {\n#if A\n  if (y) {\n#else\n  if (z) {\n#endif\n    a();\n  }\n}\n';
 
 test('variants: a file with no group has none', () => {
-  assert.deepEqual(preprocVariants('void f() {\n  a();\n}\n', RULES), []);
-  assert.deepEqual(preprocVariants('#include "x.h"\n#define X 1\n', RULES), []);
+  assert.deepEqual(preprocVariants('void f() {\n  a();\n}\n', RULES, SYNTAX), []);
+  assert.deepEqual(preprocVariants('#include "x.h"\n#define X 1\n', RULES, SYNTAX), []);
 });
 
 test('variants: `#if` / `#else` — a variant for each branch, directives and the other branch blank', () => {
   const lines = (v: string): string[] => v.split('\n').map((l) => l.trim());
-  const variants = preprocVariants(SPLIT, RULES);
+  const variants = preprocVariants(SPLIT, RULES, SYNTAX);
   assert.equal(variants.length, 2);
   assert.deepEqual(lines(variants[0]!), ['void f() {', '', 'if (y) {', '', '', '', 'a();', '}', '}', '']);
   assert.deepEqual(lines(variants[1]!), ['void f() {', '', '', '', 'if (z) {', '', 'a();', '}', '}', '']);
 });
 
 test('variants: every variant is as long as the file and keeps each character it keeps where it was', () => {
-  for (const v of preprocVariants(SPLIT, RULES)) {
+  for (const v of preprocVariants(SPLIT, RULES, SYNTAX)) {
     assert.equal(v.length, SPLIT.length);
     for (let i = 0; i < v.length; i++) assert.ok(v[i] === SPLIT[i] || v[i] === ' ', `index ${i}`);
     assert.equal(v.split('\n').length, SPLIT.split('\n').length);
@@ -39,49 +33,63 @@ test('variants: every variant is as long as the file and keeps each character it
 
 test('variants: a group with no `#else` has the branch of a false condition too', () => {
   const src = 'void f() {\n#if A\n  if (y) {\n#endif\n  a();\n#if A\n  }\n#endif\n}\n';
-  const [on, off] = preprocVariants(src, RULES);
+  const [on, off] = preprocVariants(src, RULES, SYNTAX);
   assert.ok(on!.includes('if (y) {') && on!.includes('  }'));
   assert.ok(!off!.includes('if (y)') && !off!.slice(off!.indexOf('a();')).includes('}\n  }'));
 });
 
 test('variants: `#elif` is a branch of its own', () => {
   const src = '#if A\nint a;\n#elif B\nint b;\n#else\nint c;\n#endif\n';
-  const kept = preprocVariants(src, RULES).map((v) => v.split('\n').filter((l) => l.trim() !== ''));
+  const kept = preprocVariants(src, RULES, SYNTAX).map((v) => v.split('\n').filter((l) => l.trim() !== ''));
   assert.deepEqual(kept, [['int a;'], ['int b;'], ['int c;']]);
 });
 
 test('variants: a group inside a branch that is blanked is blanked with it', () => {
   const src = '#if A\n#if B\nint ab;\n#endif\n#else\nint c;\n#endif\n';
-  const kept = preprocVariants(src, RULES).map((v) => v.split('\n').filter((l) => l.trim() !== ''));
+  const kept = preprocVariants(src, RULES, SYNTAX).map((v) => v.split('\n').filter((l) => l.trim() !== ''));
   assert.deepEqual(kept[1], ['int c;']);
   assert.ok(kept[0]!.includes('int ab;'));
 });
 
 test('variants: no more than four', () => {
   const src = '#if A\n1\n#elif B\n2\n#elif C\n3\n#elif D\n4\n#elif E\n5\n#else\n6\n#endif\n';
-  assert.equal(preprocVariants(src, RULES).length, 4);
+  assert.equal(preprocVariants(src, RULES, SYNTAX).length, 4);
 });
 
 test('variants: a directive with blanks inside (`#  if`, `# endif`) and one in an indented line are read', () => {
   const src = '  #  ifdef A\nint a;\n  # else\nint b;\n  #endif\n';
-  assert.equal(preprocVariants(src, RULES).length, 2);
+  assert.equal(preprocVariants(src, RULES, SYNTAX).length, 2);
 });
 
 test('variants: an include guard holds the whole file and is read as it is — not as the build where it is false', () => {
   const header = '#ifndef X_H_\n#define X_H_\nclass A {\n  void f();\n};\n#endif\n';
-  for (const v of preprocVariants(header, RULES)) assert.ok(v.includes('class A {'));
+  for (const v of preprocVariants(header, RULES, SYNTAX)) assert.ok(v.includes('class A {'));
 });
 
 test('variants: a group that leaves a bracket open has the branch of a false condition, one that balances itself has not', () => {
-  const open = preprocVariants('void f() {\n#if A\n  if (y) {\n#endif\n  a();\n}\n', RULES);
+  const open = preprocVariants('void f() {\n#if A\n  if (y) {\n#endif\n  a();\n}\n', RULES, SYNTAX);
   assert.equal(open.length, 2);
-  const balanced = preprocVariants('void f() {\n#if A\n  a();\n#endif\n}\n', RULES);
+  const balanced = preprocVariants('void f() {\n#if A\n  a();\n#endif\n}\n', RULES, SYNTAX);
   assert.equal(balanced.length, 1);
 });
 
 test('variants: a bracket in a string or a comment does not count toward the balance of a group', () => {
   const src = 'void f() {\n#if A\n  log("{");  // (\n#endif\n}\n';
-  assert.equal(preprocVariants(src, RULES).length, 1);
+  assert.equal(preprocVariants(src, RULES, SYNTAX).length, 1);
+});
+
+test('balance: a digit separator and a character literal of C++ are no brackets — `1\'000`, `\'}\'`', () => {
+  assert.deepEqual(bracketNet("int n = 1'000; char c = '}';", SYNTAX), [0]);
+});
+
+test('balance: a bracket in a block comment is no bracket — on its line and on the lines the comment goes on over', () => {
+  assert.deepEqual(bracketNet('f(); /* { */', SYNTAX), [0]);
+  assert.deepEqual(bracketNet('f(); /* {\n ( */ g(', SYNTAX), [0, 1]);
+});
+
+test('variants: a group whose only bracket is in a block comment balances itself — no branch of a false condition', () => {
+  const src = 'void f() {\n#if A\n  a(); /* { */\n#endif\n}\n';
+  assert.equal(preprocVariants(src, RULES, SYNTAX).length, 1);
 });
 
 const braces = (map: SourceMap, src: string): string[] => {

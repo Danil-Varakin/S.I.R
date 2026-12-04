@@ -5,6 +5,8 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
+const ROOT = join(import.meta.dirname, '..');
+
 import { adaptersByName } from '../src/lang/adapter.ts';
 import { digest, packageGrammarDir } from '../src/infra/grammar-store.ts';
 import type { GrammarSource } from '../src/lang/source-map.ts';
@@ -87,6 +89,15 @@ async function fetchPinned(source: GrammarSource, dir: string): Promise<'present
   const there = await readIfExists(target);
   if (there !== null && digest(there) === source.sha256) return 'present';
 
+  if (source.vendored !== undefined) {
+    // a build kept in git: copied, never downloaded
+    const kept = await readIfExists(join(ROOT, source.vendored));
+    if (kept === null) throw new Error(`${source.vendored} is missing from the repository`);
+    if (digest(kept) !== source.sha256) throw new Error(`${source.vendored} is not the pinned build: sha256 ${digest(kept)}, the pin ${source.sha256}`);
+    await writeAtomically(target, kept);
+    return 'copied';
+  }
+
   const cached = await readIfExists(legacyCacheEntry(source));
   let bytes: Uint8Array | undefined = cached !== null && digest(cached) === source.sha256 ? cached : undefined;
   const how = bytes !== undefined ? 'copied' : 'downloaded';
@@ -94,10 +105,14 @@ async function fetchPinned(source: GrammarSource, dir: string): Promise<'present
   bytes ??= await downloadPinned(source, failures);
   if (bytes === undefined) throw new Error(`could not get ${source.file}\n  ${failures.join('\n  ')}`);
 
+  await writeAtomically(target, bytes);
+  return how;
+}
+
+async function writeAtomically(target: string, bytes: Uint8Array): Promise<void> {
   const temp = `${target}.${process.pid}.tmp`;
   await writeFile(temp, bytes);
   await rename(temp, target);
-  return how;
 }
 
 async function pin(spec: string): Promise<void> {

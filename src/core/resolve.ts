@@ -2,12 +2,13 @@ import type { SirFile, Hunk } from './ast.ts';
 import type { LanguageAdapter, SourceMap, MapCache } from '../lang/source-map.ts';
 import { mapFor } from '../lang/source-map.ts';
 import type { Edit } from './patcher.ts';
-import { matchPattern } from './matcher.ts';
+import { matchSteps } from './matcher.ts';
 import { applyEdit } from './patcher.ts';
-import { copiesAt, planHunk } from './apply.ts';
+import { copiesAt, planHunkSteps } from './apply.ts';
 import type { HunkNote } from './apply.ts';
 import { AmbiguityError, MatchError } from './errors.ts';
 import type { MatchReason } from './errors.ts';
+import { finish } from './steps.ts';
 
 export interface Span {
   readonly start: number;
@@ -58,6 +59,17 @@ export function resolveHunks(
   maps?: MapCache,
   refused?: ReadonlyMap<number, MatchError>,
 ): ResolvedHunks {
+  return finish(resolveSteps(baseline, file, adapter, maps, undefined, refused));
+}
+
+export function* resolveSteps(
+  baseline: string,
+  file: SirFile,
+  adapter: LanguageAdapter,
+  maps: MapCache | undefined,
+  pause: (() => boolean) | undefined,
+  refused?: ReadonlyMap<number, MatchError>,
+): Generator<void, ResolvedHunks, void> {
   const baselineMap = mapFor(adapter, baseline, maps);
   const staged: (Edit | null)[] = [];
   const drafts: Draft[] = [];
@@ -71,7 +83,7 @@ export function resolveHunks(
     try {
       const refusal = refused?.get(index);
       if (refusal !== undefined) throw refusal;
-      const planned = planHunk(current, map, hunk, adapter);
+      const planned = yield* planHunkSteps(current, map, hunk, adapter, pause);
       const edit = planned.edit;
       for (const n of planned.notes) notes.push({ hunk: index, ...n });
       copies.push(copiesAt(current, edit));
@@ -79,7 +91,7 @@ export function resolveHunks(
         index,
         hunk,
         edit,
-        dependsOnEarlier: untouched ? false : !fitsBaseline(hunk, baselineMap, adapter),
+        dependsOnEarlier: untouched ? false : !(yield* fitsBaseline(hunk, baselineMap, adapter, pause)),
       });
       staged.push(edit);
       current = applyEdit(current, edit);
@@ -172,9 +184,14 @@ function endThrough(pos: number, edit: Edit): number {
   return edit.start;
 }
 
-function fitsBaseline(hunk: Hunk, baselineMap: SourceMap, adapter: LanguageAdapter): boolean {
+function* fitsBaseline(
+  hunk: Hunk,
+  baselineMap: SourceMap,
+  adapter: LanguageAdapter,
+  pause: (() => boolean) | undefined,
+): Generator<void, boolean, void> {
   try {
-    matchPattern(hunk.match, baselineMap, adapter.normalize);
+    yield* matchSteps(hunk.match, baselineMap, adapter.normalize, pause);
     return true;
   } catch {
     return false;

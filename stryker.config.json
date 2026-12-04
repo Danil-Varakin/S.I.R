@@ -6,6 +6,7 @@
     "testFiles": [
       "test/unit/!(hygiene).test.ts",
       "test/unit/*/*.test.ts",
+      "test/upstream/*.test.ts",
       "test/roundtrip/*.test.ts",
       "test/golden/golden.test.ts"
     ],

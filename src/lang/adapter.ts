@@ -1,9 +1,11 @@
 import { basename, extname } from 'node:path';
 import type { LanguageAdapter } from './source-map.ts';
 import { LanguageError } from '../core/errors.ts';
+import { setLanguageRegistry } from './make-adapter.ts';
 import { cppAdapter } from './cpp/index.ts';
 import { cAdapter } from './c/index.ts';
 import { objcAdapter } from './objc/index.ts';
+import { objcppAdapter } from './objcpp/index.ts';
 import { pythonAdapter } from './python/index.ts';
 import { javascriptAdapter } from './javascript/index.ts';
 import { typescriptAdapter } from './typescript/index.ts';
@@ -36,8 +38,8 @@ const NAMES: ReadonlyMap<string, LanguageAdapter> = new Map([
   ['objc', objcAdapter],
   ['objective-c', objcAdapter],
   ['objectivec', objcAdapter],
-  ['objcpp', objcAdapter],
-  ['objective-c++', objcAdapter],
+  ['objcpp', objcppAdapter],
+  ['objective-c++', objcppAdapter],
   ['python', pythonAdapter],
   ['py', pythonAdapter],
   ['javascript', javascriptAdapter],
@@ -71,6 +73,13 @@ const NAMES: ReadonlyMap<string, LanguageAdapter> = new Map([
 ]);
 
 const REGISTRY: readonly LanguageAdapter[] = [...new Set(NAMES.values())];
+
+// a language inside a language is found here, by its name: no folder imports another
+setLanguageRegistry((name) => {
+  const found = NAMES.get(name);
+  if (found === undefined) throw new Error(`registry: no language ${name}`);
+  return found;
+});
 
 // ...and every extension a language claims in its own folder, spelled without the dot:
 // sir 0.2.0 and earlier wrote that word into `# match` (`in.mm` → `# match mm`), and

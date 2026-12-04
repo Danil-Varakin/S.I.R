@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { handle } from '../../src/service/handler.ts';
+import { handle, Session } from '../../src/service/handler.ts';
 import type { ResponseMessage, ServiceError, SynthesisErrorDetail } from '../../src/service/protocol.ts';
 import { parseSirFile } from '../../src/core/sir-parser.ts';
+import { cppAdapter } from '../../src/lang/cpp/index.ts';
+import { flatCallsFile, flatCallsPatch } from '../../bench/corpus.ts';
 
 const call = (params: object): Promise<ResponseMessage> => handle({ id: 1, method: 'generate', params });
 
@@ -181,7 +183,6 @@ test('keep: not a string — BadRequest; and keep is no config setting', async (
 });
 
 test('keep: cancel stops a run that goes on from keep', async () => {
-  const { Session } = await import('../../src/service/handler.ts');
   const session = new Session();
   const many = Array.from({ length: 40 }, (_, i) => `void t${i}() {\n  y();\n}\n`).join('\n');
   const old = `${TWIN}\n${many}`;
@@ -191,4 +192,20 @@ test('keep: cancel stops a run that goes on from keep', async () => {
   const running = handle({ id: 7, method: 'generate', params: { language: 'cpp', baseText: old, newText: neu, keep } }, undefined, session);
   await handle({ id: 8, method: 'cancel', params: { id: 7 } }, undefined, session);
   assert.equal(failed(await running).kind, 'Cancelled');
+});
+
+test('keep: cancel stops the search while checking a retained hunk', async (t) => {
+  const session = new Session();
+  const baseText = flatCallsFile(200);
+  const buildMap = cppAdapter.buildMap.bind(cppAdapter);
+  t.mock.method(cppAdapter, 'buildMap', (source: string) => {
+    setImmediate(() => session.cancel(1));
+    return buildMap(source);
+  });
+  const result = await handle({
+    id: 1,
+    method: 'generate',
+    params: { language: 'cpp', baseText, newText: baseText + 'z();\n', keep: flatCallsPatch(4) },
+  }, undefined, session);
+  assert.equal(failed(result).kind, 'Cancelled');
 });

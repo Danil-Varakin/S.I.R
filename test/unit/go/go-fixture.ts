@@ -3,7 +3,7 @@ import type { Fixture } from '../../matrix.ts';
 
 export const fixture: Fixture = {
   language: 'go',
-  todo: { К13: '07-findings Н7: имя присвоенного блока вне заголовка (`target := func`)' },
+  todo: { К13: 'docs/04-status.md §5: имя присвоенного блока вне заголовка (`target := func`)' },
   targetName: 'target',
   indent: '\t\t',
   stmt: (name, arg) => `${name}(${arg})`,

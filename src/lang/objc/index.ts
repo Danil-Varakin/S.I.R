@@ -1,16 +1,32 @@
 import { makeAdapter } from '../make-adapter.ts';
 import { isWordChar } from '../word.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
-import type { StringRule } from '../zones.ts';
+import { literalZones, signPairs } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
 import type { Node } from '../treesitter.ts';
 import type { BlockOf, OrigSpan } from '../block-spans.ts';
 
-const STRINGS: readonly StringRule[] = [
-  { open: '//', close: '\n', opaque: false },
-  { open: '/*', close: '*/', multiline: true, opaque: false },
-  { open: '"', close: '"', escape: '\\' },
-  { open: /(?<![0-9a-fA-F])'|'(?![0-9a-fA-F])/, close: "'", escape: '\\' },
-];
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs.
+export const syntax: Syntax = {
+  lineComments: ['//'],
+  blockComments: [['/*', '*/']],
+  strings: [
+    { open: '"', close: '"', escape: '\\' },
+    { open: /(?<![0-9a-fA-F])'|'(?![0-9a-fA-F])/, close: "'", escape: '\\' },
+  ],
+  pairs: [
+    { kind: 'sign', open: '{', close: '}' },
+    { kind: 'sign', open: '(', close: ')' },
+    { kind: 'sign', open: '[', close: ']' },
+    // the words of a class: no block of the map (its tree gives brackets only), so they lock
+    // nothing until one is
+    { kind: 'word', open: '@implementation', close: '@end' },
+    { kind: 'word', open: '@interface', close: '@end' },
+    { kind: 'word', open: '@protocol', close: '@end' },
+  ],
+};
+
+const STRINGS = literalZones(syntax, 'canon');
 
 export function normalize(raw: string): string {
   return replaceWhitespaceOutsideStrings(raw, STRINGS, (ws, off) =>
@@ -20,11 +36,7 @@ export function normalize(raw: string): string {
   );
 }
 
-const PAIR = new Map<string, string>([
-  ['{', '}'],
-  ['(', ')'],
-  ['[', ']'],
-]);
+const PAIR = signPairs(syntax, 'tree');
 
 function bracketPair(node: Node): { first: Node; last: Node } | null {
   if (!node.isNamed) return null;
@@ -57,16 +69,16 @@ export const objcAdapter = makeAdapter({
     version: '3.0.2',
     sha256: '155bf61fc94941fa9d07c86cd46895f14dfb2549fb7f646faeb83765af05c970',
   },
-  extensions: ['.m', '.mm'],
+  extensions: ['.m'],
   normalize,
+  syntax,
   preproc: {
     open: /^[ \t]*#[ \t]*(?:if|ifdef|ifndef)\b/,
     middle: /^[ \t]*#[ \t]*(?:else|elif|elifdef|elifndef)\b/,
+    otherwise: /^[ \t]*#[ \t]*else\b/,
     close: /^[ \t]*#[ \t]*endif\b/,
   },
   lines: {
-    comments: ['//'],
-    blockComments: [['/*', '*/']],
     closers: ',;)]}',
     continues: '([{<,',
     resumes: ')]}>',

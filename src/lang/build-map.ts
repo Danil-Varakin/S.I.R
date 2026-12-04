@@ -3,12 +3,14 @@ import type { SourceMap, BlockSpan } from './source-map.ts';
 import { isWordChar } from './word.ts';
 import { lineEdgeFault } from './line-edges.ts';
 import type { LineRules } from './line-edges.ts';
+import type { literalReader } from './literal-pairs.ts';
 
 export function makeSourceMap(
   canon: Canon,
   spans: readonly BlockSpan[],
-  closesByOutdent = false,
   lines?: LineRules,
+  canonKeepsLines = false,
+  reader?: ReturnType<typeof literalReader>,
 ): SourceMap {
   const text = canon.text;
   const eof = text.length;
@@ -33,13 +35,19 @@ export function makeSourceMap(
     return scan(text, norm, from, to);
   };
 
-  const implicitEnds = closesByOutdent
-    ? new Set(spans.filter((s) => s.closeEnd === undefined).map((s) => s.close))
-    : null;
+  // a block with no closing token of its own: its span has no `closeEnd`
+  const implicitEnds = new Set(spans.filter((s) => s.closeEnd === undefined).map((s) => s.close));
 
   return {
     eof,
-    closesByOutdent,
+    hasImplicitBlocks: implicitEnds.size > 0,
+    canonKeepsLines,
+    ...(reader === undefined
+      ? {}
+      : {
+          literalPairs: reader.literalPairs,
+          closerKindAt: (pos: number): number => reader.closerKindAt(canon.source, canon.toOriginalPos(pos, 'right')),
+        }),
     source: canon.source,
 
     lineEdge(pos: number, len: number, raw: string, opens: boolean, closes: boolean) {
@@ -50,7 +58,7 @@ export function makeSourceMap(
     },
 
     endsImplicitBlock(close: number): boolean {
-      return implicitEnds !== null && implicitEnds.has(close);
+      return implicitEnds.has(close);
     },
 
     matchesAt(norm: string, pos: number): boolean {

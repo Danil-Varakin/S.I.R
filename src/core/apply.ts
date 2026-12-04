@@ -1,4 +1,4 @@
-import { matchPattern } from './matcher.ts';
+import { matchSteps } from './matcher.ts';
 import { reindent } from './indent.ts';
 import { lineEdgeNotes } from './line-edges.ts';
 import { applyEdit, planEdit } from './patcher.ts';
@@ -7,6 +7,7 @@ import type { SirFile, Hunk } from './ast.ts';
 import { MatchError, SirError } from './errors.ts';
 import type { LanguageAdapter, SourceMap } from '../lang/source-map.ts';
 import { isWordChar } from '../lang/word.ts';
+import { finish } from './steps.ts';
 
 export interface AppliedEdit {
   edit: Edit;
@@ -50,9 +51,19 @@ export function applyAll(source: string, file: SirFile, adapter: LanguageAdapter
 }
 
 export function planHunk(current: string, map: SourceMap, hunk: Hunk, adapter: LanguageAdapter): Planned {
-  const marks = matchPattern(hunk.match, map, adapter.normalize);
+  return finish(planHunkSteps(current, map, hunk, adapter, undefined));
+}
+
+export function* planHunkSteps(
+  current: string,
+  map: SourceMap,
+  hunk: Hunk,
+  adapter: LanguageAdapter,
+  pause: (() => boolean) | undefined,
+): Generator<void, Planned, void> {
+  const marks = yield* matchSteps(hunk.match, map, adapter.normalize, pause);
   const planned = planEdit(current, map, marks, hunk.patch);
-  const moved = adapter.indentIsStructure === true ? reindent(current, planned, hunk, marks, map) : undefined;
+  const moved = adapter.indentIsStructure === true ? reindent(current, planned, hunk, marks, map, adapter) : undefined;
   const notes: { reason: NoteReason; message: string }[] = lineEdgeNotes(hunk, marks, map).map((message) => ({ reason: 'line-edge', message }));
   if (moved?.nested === true) {
     const by = moved.shift > 0 ? `${moved.shift} deeper` : `${-moved.shift} shallower`;

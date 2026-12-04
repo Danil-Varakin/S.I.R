@@ -231,10 +231,13 @@ test('tty: generate over a patch of another file asks; yes writes over it, no an
 test('generate --debug: a candidate that fits nowhere is told as no match', () => {
   const dir = mkdtempSync(join(tmpdir(), 'sir-tty-'));
   try {
-    const old = 'def b(rows):\n    return [\n        x\n        for x in rows\n    ]\n\n\ndef a(rows):\n    return list(rows)\n';
-    writeFileSync(join(dir, 'o.py'), old);
-    writeFileSync(join(dir, 'n.py'), old.replace('return [', 'yield ['));
-    const r = sir(dir, ['generate', '--debug', '--in-old', 'o.py', '--in', 'n.py', '--out', '-']);
+    // a pair with a candidate that fits nowhere and a later one that fits once: the golden cpp/35,
+    // a change of blanks, so `--exact` (the Python pair this test had fits at once since the strict
+    // reading, and html/1 since tags are paired too)
+    const golden = join(import.meta.dirname, '..', 'golden', 'cpp', 'generate');
+    writeFileSync(join(dir, 'o.cc'), readFileSync(join(golden, 'test35.old.cc'), 'utf8'));
+    writeFileSync(join(dir, 'n.cc'), readFileSync(join(golden, 'test35.new.cc'), 'utf8'));
+    const r = sir(dir, ['generate', '--debug', '--exact', '--in-old', 'o.cc', '--in', 'n.cc', '--out', '-']);
     assert.equal(r.status, 0, r.stderr);
     assert.match(r.stderr, /try → ∅ no match/);
     assert.match(r.stderr, /try → ✓ unique/);

@@ -1,0 +1,6779 @@
+[
+{
+"id": 0,
+"name": "base-BUILD.gn.patch",
+"path": "base/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 1,
+"name": "base-metrics-histogram_functions.h.patch",
+"path": "base/metrics/histogram_functions.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 2,
+"name": "base-test-BUILD.gn.patch",
+"path": "base/test/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 3,
+"name": "base-test-launcher-test_results_tracker.cc.patch",
+"path": "base/test/launcher/test_results_tracker.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 4,
+"name": "base-threading-thread_restrictions.h.patch",
+"path": "base/threading/thread_restrictions.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 5,
+"name": "base-trace_event-builtin_categories.h.patch",
+"path": "base/trace_event/builtin_categories.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 6,
+"name": "base-version_info-BUILD.gn.patch",
+"path": "base/version_info/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 7,
+"name": "build-BUILD.gn.patch",
+"path": "build/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 8,
+"name": "build-android-gradle-generate_gradle.py.patch",
+"path": "build/android/gradle/generate_gradle.py",
+"truth": "dropped",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 9,
+"name": "build-android-gyp-create_app_bundle.py.patch",
+"path": "build/android/gyp/create_app_bundle.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 10,
+"name": "build-android-gyp-dex.py.patch",
+"path": "build/android/gyp/dex.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 11,
+"name": "build-android-gyp-lint.py.patch",
+"path": "build/android/gyp/lint.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 12,
+"name": "build-android-gyp-proguard.py.patch",
+"path": "build/android/gyp/proguard.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 13,
+"name": "build-android-gyp-util-resource_utils.py.patch",
+"path": "build/android/gyp/util/resource_utils.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 14,
+"name": "build-android-pylib-gtest-gtest_test_instance.py.patch",
+"path": "build/android/pylib/gtest/gtest_test_instance.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 15,
+"name": "build-config-BUILDCONFIG.gn.patch",
+"path": "build/config/BUILDCONFIG.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 16,
+"name": "build-config-android-BUILD.gn.patch",
+"path": "build/config/android/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 17,
+"name": "build-config-android-config.gni.patch",
+"path": "build/config/android/config.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 18,
+"name": "build-config-android-internal_rules.gni.patch",
+"path": "build/config/android/internal_rules.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 19,
+"name": "build-config-android-rules.gni.patch",
+"path": "build/config/android/rules.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 20,
+"name": "build-config-chrome_build.gni.patch",
+"path": "build/config/chrome_build.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 21,
+"name": "build-config-locales.gni.patch",
+"path": "build/config/locales.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 22,
+"name": "build-config-siso-main.star.patch",
+"path": "build/config/siso/main.star",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 23,
+"name": "build-config-unsafe_buffers_paths.txt.patch",
+"path": "build/config/unsafe_buffers_paths.txt",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 24,
+"name": "build-config-win-BUILD.gn.patch",
+"path": "build/config/win/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 25,
+"name": "build-dotfile_settings.gni.patch",
+"path": "build/dotfile_settings.gni",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 26,
+"name": "build-rust-cargo_crate.gni.patch",
+"path": "build/rust/cargo_crate.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 27,
+"name": "build-toolchain-rbe.gni.patch",
+"path": "build/toolchain/rbe.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 28,
+"name": "build-util-android_chrome_version.py.patch",
+"path": "build/util/android_chrome_version.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 29,
+"name": "buildtools-checkdeps-checkdeps.py.patch",
+"path": "buildtools/checkdeps/checkdeps.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 30,
+"name": "chrome-BUILD.gn.patch",
+"path": "chrome/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 31,
+"name": "chrome-android-BUILD.gn.patch",
+"path": "chrome/android/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 32,
+"name": "chrome-android-chrome_java_sources.gni.patch",
+"path": "chrome/android/chrome_java_sources.gni",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 33,
+"name": "chrome-android-chrome_public_apk_tmpl.gni.patch",
+"path": "chrome/android/chrome_public_apk_tmpl.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 34,
+"name": "chrome-android-features-tab_ui-BUILD.gn.patch",
+"path": "chrome/android/features/tab_ui/BUILD.gn",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 35,
+"name": "chrome-android-feed-core-java-src-org-chromium-chrome-browser-feed-FeedSurfaceMediator.java.patch",
+"path": "chrome/android/feed/core/java/src/org/chromium/chrome/browser/feed/FeedSurfaceMediator.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 36,
+"name": "chrome-android-java-AndroidManifest.xml.patch",
+"path": "chrome/android/java/AndroidManifest.xml",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 37,
+"name": "chrome-android-java-res-layout-bookmark_toolbar.xml.patch",
+"path": "chrome/android/java/res/layout/bookmark_toolbar.xml",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 38,
+"name": "chrome-android-java-res-layout-new_custom_tab_toolbar.xml.patch",
+"path": "chrome/android/java/res/layout/new_custom_tab_toolbar.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 39,
+"name": "chrome-android-java-res-layout-radio_button_group_homepage_preference.xml.patch",
+"path": "chrome/android/java/res/layout/radio_button_group_homepage_preference.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 40,
+"name": "chrome-android-java-res-xml-homepage_preferences.xml.patch",
+"path": "chrome/android/java/res/xml/homepage_preferences.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 41,
+"name": "chrome-android-java-res-xml-main_preferences.xml.patch",
+"path": "chrome/android/java/res/xml/main_preferences.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 42,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-ChromeTabbedActivity.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 43,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-SwipeRefreshHandler.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/SwipeRefreshHandler.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 44,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-app-ChromeActivity.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 45,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-app-appmenu-AppMenuPropertiesDelegateImpl.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/app/appmenu/AppMenuPropertiesDelegateImpl.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 46,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-base-SplitChromeApplication.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/base/SplitChromeApplication.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 47,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-bookmarks-BookmarkManagerOpenerImpl.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/bookmarks/BookmarkManagerOpenerImpl.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 48,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-browsing_data-ClearBrowsingDataFragment.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/browsing_data/ClearBrowsingDataFragment.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 49,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-contextmenu-ChromeContextMenuItem.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 50,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-contextmenu-ChromeContextMenuPopulator.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuPopulator.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 51,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-fullscreen-FullscreenHtmlApiHandlerBase.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/fullscreen/FullscreenHtmlApiHandlerBase.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 52,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-homepage-HomepageManager.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/homepage/HomepageManager.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 53,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-multiwindow-MultiInstanceOrchestratorImpl.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/multiwindow/MultiInstanceOrchestratorImpl.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 54,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-notifications-NotificationPlatformBridge.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/notifications/NotificationPlatformBridge.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 55,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-ntp-NewTabPage.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/ntp/NewTabPage.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 56,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-privacy-settings-PrivacySettings.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/privacy/settings/PrivacySettings.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 57,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-settings-search-SearchIndexProviderRegistry.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/settings/search/SearchIndexProviderRegistry.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 58,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-suggestions-SuggestionsConfig.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/suggestions/SuggestionsConfig.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 59,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-sync-settings-ManageSyncSettings.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/sync/settings/ManageSyncSettings.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 60,
+"name": "chrome-android-java-src-org-chromium-chrome-browser-webapps-AppInstallMenuHandler.java.patch",
+"path": "chrome/android/java/src/org/chromium/chrome/browser/webapps/AppInstallMenuHandler.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 61,
+"name": "chrome-android-java_sources.gni.patch",
+"path": "chrome/android/java_sources.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 62,
+"name": "chrome-app-BUILD.gn.patch",
+"path": "chrome/app/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 63,
+"name": "chrome-app-chrome_crash_reporter_client.cc.patch",
+"path": "chrome/app/chrome_crash_reporter_client.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 64,
+"name": "chrome-app-chrome_dll.rc.patch",
+"path": "chrome/app/chrome_dll.rc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 65,
+"name": "chrome-app-theme-BUILD.gn.patch",
+"path": "chrome/app/theme/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 66,
+"name": "chrome-browser-BUILD.gn.patch",
+"path": "chrome/browser/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 67,
+"name": "chrome-browser-about_flags.cc.patch",
+"path": "chrome/browser/about_flags.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 68,
+"name": "chrome-browser-actor-site_policy.cc.patch",
+"path": "chrome/browser/actor/site_policy.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 69,
+"name": "chrome-browser-actor-ui-handoff_button_controller.cc.patch",
+"path": "chrome/browser/actor/ui/handoff_button_controller.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 70,
+"name": "chrome-browser-android-browsing_data-browsing_data_bridge.cc.patch",
+"path": "chrome/browser/android/browsing_data/browsing_data_bridge.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 71,
+"name": "chrome-browser-app_controller_mac.mm.patch",
+"path": "chrome/browser/app_controller_mac.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 72,
+"name": "chrome-browser-bookmarks-android-BUILD.gn.patch",
+"path": "chrome/browser/bookmarks/android/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 73,
+"name": "chrome-browser-browser_process_impl.h.patch",
+"path": "chrome/browser/browser_process_impl.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 74,
+"name": "chrome-browser-browsing_data-BUILD.gn.patch",
+"path": "chrome/browser/browsing_data/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 75,
+"name": "chrome-browser-browsing_data-chrome_browsing_data_remover_delegate.cc.patch",
+"path": "chrome/browser/browsing_data/chrome_browsing_data_remover_delegate.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 76,
+"name": "chrome-browser-browsing_data-chrome_browsing_data_remover_delegate.h.patch",
+"path": "chrome/browser/browsing_data/chrome_browsing_data_remover_delegate.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 77,
+"name": "chrome-browser-chrome_browser_main_mac.mm.patch",
+"path": "chrome/browser/chrome_browser_main_mac.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 78,
+"name": "chrome-browser-component_updater-BUILD.gn.patch",
+"path": "chrome/browser/component_updater/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 79,
+"name": "chrome-browser-component_updater-updater_state_win.cc.patch",
+"path": "chrome/browser/component_updater/updater_state_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 80,
+"name": "chrome-browser-content_settings-BUILD.gn.patch",
+"path": "chrome/browser/content_settings/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 81,
+"name": "chrome-browser-content_settings-page_specific_content_settings_delegate.cc.patch",
+"path": "chrome/browser/content_settings/page_specific_content_settings_delegate.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 82,
+"name": "chrome-browser-download-download_item_model.h.patch",
+"path": "chrome/browser/download/download_item_model.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 83,
+"name": "chrome-browser-download-download_target_determiner.cc.patch",
+"path": "chrome/browser/download/download_target_determiner.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 84,
+"name": "chrome-browser-download-internal-android-BUILD.gn.patch",
+"path": "chrome/browser/download/internal/android/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 85,
+"name": "chrome-browser-enterprise-connectors-device_trust-key_management-browser-metrics_utils.cc.patch",
+"path": "chrome/browser/enterprise/connectors/device_trust/key_management/browser/metrics_utils.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 86,
+"name": "chrome-browser-enterprise-connectors-device_trust-key_management-core-network-key_upload_request.cc.patch",
+"path": "chrome/browser/enterprise/connectors/device_trust/key_management/core/network/key_upload_request.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 87,
+"name": "chrome-browser-extensions-BUILD.gn.patch",
+"path": "chrome/browser/extensions/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 88,
+"name": "chrome-browser-extensions-api-developer_private-extension_info_generator.cc.patch",
+"path": "chrome/browser/extensions/api/developer_private/extension_info_generator.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 89,
+"name": "chrome-browser-extensions-api-identity-identity_get_auth_token_function.cc.patch",
+"path": "chrome/browser/extensions/api/identity/identity_get_auth_token_function.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 90,
+"name": "chrome-browser-extensions-api-webrtc_logging_private-webrtc_logging_private_api.cc.patch",
+"path": "chrome/browser/extensions/api/webrtc_logging_private/webrtc_logging_private_api.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 91,
+"name": "chrome-browser-extensions-chrome_component_extension_resource_manager.cc.patch",
+"path": "chrome/browser/extensions/chrome_component_extension_resource_manager.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 92,
+"name": "chrome-browser-extensions-extension_management.cc.patch",
+"path": "chrome/browser/extensions/extension_management.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 93,
+"name": "chrome-browser-extensions-updater-extension_updater.cc.patch",
+"path": "chrome/browser/extensions/updater/extension_updater.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 94,
+"name": "chrome-browser-external_protocol-external_protocol_handler.cc.patch",
+"path": "chrome/browser/external_protocol/external_protocol_handler.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 95,
+"name": "chrome-browser-first_run-upgrade_util_win.cc.patch",
+"path": "chrome/browser/first_run/upgrade_util_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 96,
+"name": "chrome-browser-global_features.cc.patch",
+"path": "chrome/browser/global_features.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 97,
+"name": "chrome-browser-global_keyboard_shortcuts_mac.mm.patch",
+"path": "chrome/browser/global_keyboard_shortcuts_mac.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 98,
+"name": "chrome-browser-google-BUILD.gn.patch",
+"path": "chrome/browser/google/BUILD.gn",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 99,
+"name": "chrome-browser-history_embeddings-history_embeddings_utils.cc.patch",
+"path": "chrome/browser/history_embeddings/history_embeddings_utils.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 100,
+"name": "chrome-browser-hub-internal-BUILD.gn.patch",
+"path": "chrome/browser/hub/internal/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 101,
+"name": "chrome-browser-hub-internal-android-res-layout-hub_toolbar_layout.xml.patch",
+"path": "chrome/browser/hub/internal/android/res/layout/hub_toolbar_layout.xml",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 102,
+"name": "chrome-browser-importer-BUILD.gn.patch",
+"path": "chrome/browser/importer/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 103,
+"name": "chrome-browser-importer-external_process_importer_client.h.patch",
+"path": "chrome/browser/importer/external_process_importer_client.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 104,
+"name": "chrome-browser-importer-importer_list.cc.patch",
+"path": "chrome/browser/importer/importer_list.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 105,
+"name": "chrome-browser-importer-in_process_importer_bridge.cc.patch",
+"path": "chrome/browser/importer/in_process_importer_bridge.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 106,
+"name": "chrome-browser-importer-in_process_importer_bridge.h.patch",
+"path": "chrome/browser/importer/in_process_importer_bridge.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 107,
+"name": "chrome-browser-incognito-android-java-res-layout-incognito_reauth_view.xml.patch",
+"path": "chrome/browser/incognito/android/java/res/layout/incognito_reauth_view.xml",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 108,
+"name": "chrome-browser-media-webrtc-webrtc_event_log_uploader.cc.patch",
+"path": "chrome/browser/media/webrtc/webrtc_event_log_uploader.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 109,
+"name": "chrome-browser-media-webrtc-webrtc_log_uploader.cc.patch",
+"path": "chrome/browser/media/webrtc/webrtc_log_uploader.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 110,
+"name": "chrome-browser-metrics-chrome_feature_list_creator.cc.patch",
+"path": "chrome/browser/metrics/chrome_feature_list_creator.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 111,
+"name": "chrome-browser-net-profile_network_context_service.cc.patch",
+"path": "chrome/browser/net/profile_network_context_service.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 112,
+"name": "chrome-browser-net-proxy_config_monitor.cc.patch",
+"path": "chrome/browser/net/proxy_config_monitor.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 113,
+"name": "chrome-browser-net-proxy_config_monitor.h.patch",
+"path": "chrome/browser/net/proxy_config_monitor.h",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 114,
+"name": "chrome-browser-net-system_network_context_manager.cc.patch",
+"path": "chrome/browser/net/system_network_context_manager.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 115,
+"name": "chrome-browser-notifications-BUILD.gn.patch",
+"path": "chrome/browser/notifications/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 116,
+"name": "chrome-browser-notifications-android-java-src-org-chromium-chrome-browser-notifications-channels-ChromeChannelDefinitions.java.patch",
+"path": "chrome/browser/notifications/android/java/src/org/chromium/chrome/browser/notifications/channels/ChromeChannelDefinitions.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 117,
+"name": "chrome-browser-notifications-notification_display_service_impl.cc.patch",
+"path": "chrome/browser/notifications/notification_display_service_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 118,
+"name": "chrome-browser-password_manager-android-BUILD.gn.patch",
+"path": "chrome/browser/password_manager/android/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 119,
+"name": "chrome-browser-password_manager-factories-account_password_store_factory.cc.patch",
+"path": "chrome/browser/password_manager/factories/account_password_store_factory.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 120,
+"name": "chrome-browser-password_manager-factories-profile_password_store_factory.cc.patch",
+"path": "chrome/browser/password_manager/factories/profile_password_store_factory.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 121,
+"name": "chrome-browser-policy-profile_policy_connector.cc.patch",
+"path": "chrome/browser/policy/profile_policy_connector.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 122,
+"name": "chrome-browser-prefs-BUILD.gn.patch",
+"path": "chrome/browser/prefs/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 123,
+"name": "chrome-browser-prefs-browser_prefs.cc.patch",
+"path": "chrome/browser/prefs/browser_prefs.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 124,
+"name": "chrome-browser-prefs-chrome_pref_service_factory.cc.patch",
+"path": "chrome/browser/prefs/chrome_pref_service_factory.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 125,
+"name": "chrome-browser-profile_resetter-brandcode_config_fetcher.cc.patch",
+"path": "chrome/browser/profile_resetter/brandcode_config_fetcher.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 126,
+"name": "chrome-browser-profile_resetter-reset_report_uploader.cc.patch",
+"path": "chrome/browser/profile_resetter/reset_report_uploader.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 127,
+"name": "chrome-browser-profiles-bookmark_model_loaded_observer.h.patch",
+"path": "chrome/browser/profiles/bookmark_model_loaded_observer.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 128,
+"name": "chrome-browser-profiles-profile.cc.patch",
+"path": "chrome/browser/profiles/profile.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 129,
+"name": "chrome-browser-profiles-profile_attributes_entry.cc.patch",
+"path": "chrome/browser/profiles/profile_attributes_entry.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 130,
+"name": "chrome-browser-profiles-profile_avatar_icon_util.cc.patch",
+"path": "chrome/browser/profiles/profile_avatar_icon_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 131,
+"name": "chrome-browser-profiles-profile_impl.cc.patch",
+"path": "chrome/browser/profiles/profile_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 132,
+"name": "chrome-browser-renderer_context_menu-render_view_context_menu.cc.patch",
+"path": "chrome/browser/renderer_context_menu/render_view_context_menu.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 133,
+"name": "chrome-browser-renderer_context_menu-render_view_context_menu.h.patch",
+"path": "chrome/browser/renderer_context_menu/render_view_context_menu.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 134,
+"name": "chrome-browser-renderer_context_menu-spelling_options_submenu_observer.h.patch",
+"path": "chrome/browser/renderer_context_menu/spelling_options_submenu_observer.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 135,
+"name": "chrome-browser-resources-bookmarks-api_listener.ts.patch",
+"path": "chrome/browser/resources/bookmarks/api_listener.ts",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 136,
+"name": "chrome-browser-resources-bookmarks-bookmarks.html.patch",
+"path": "chrome/browser/resources/bookmarks/bookmarks.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 137,
+"name": "chrome-browser-resources-bookmarks-command_manager.ts.patch",
+"path": "chrome/browser/resources/bookmarks/command_manager.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 138,
+"name": "chrome-browser-resources-bookmarks-reducers.ts.patch",
+"path": "chrome/browser/resources/bookmarks/reducers.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 139,
+"name": "chrome-browser-resources-certificate_manager-certificate_manager.ts.patch",
+"path": "chrome/browser/resources/certificate_manager/certificate_manager.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 140,
+"name": "chrome-browser-resources-downloads-downloads.html.patch",
+"path": "chrome/browser/resources/downloads/downloads.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 141,
+"name": "chrome-browser-resources-extensions-extensions.html.patch",
+"path": "chrome/browser/resources/extensions/extensions.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 142,
+"name": "chrome-browser-resources-history-app.html.ts.patch",
+"path": "chrome/browser/resources/history/app.html.ts",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 143,
+"name": "chrome-browser-resources-history-history.html.patch",
+"path": "chrome/browser/resources/history/history.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 144,
+"name": "chrome-browser-resources-history-history_embeddings_promo.html.ts.patch",
+"path": "chrome/browser/resources/history/history_embeddings_promo.html.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 145,
+"name": "chrome-browser-resources-history-synced_device_manager.ts.patch",
+"path": "chrome/browser/resources/history/synced_device_manager.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 146,
+"name": "chrome-browser-resources-pdf-index.html.patch",
+"path": "chrome/browser/resources/pdf/index.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 147,
+"name": "chrome-browser-resources-pdf-manifest.json.patch",
+"path": "chrome/browser/resources/pdf/manifest.json",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 148,
+"name": "chrome-browser-resources-settings-BUILD.gn.patch",
+"path": "chrome/browser/resources/settings/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 149,
+"name": "chrome-browser-resources-settings-clear_browsing_data_dialog-clear_browsing_data_browser_proxy.ts.patch",
+"path": "chrome/browser/resources/settings/clear_browsing_data_dialog/clear_browsing_data_browser_proxy.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 150,
+"name": "chrome-browser-resources-settings-people_page-sync_controls.ts.patch",
+"path": "chrome/browser/resources/settings/people_page/sync_controls.ts",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 151,
+"name": "chrome-browser-resources-settings-privacy_page-personalization_options.html.patch",
+"path": "chrome/browser/resources/settings/privacy_page/personalization_options.html",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 152,
+"name": "chrome-browser-resources-settings-privacy_page-personalization_options.ts.patch",
+"path": "chrome/browser/resources/settings/privacy_page/personalization_options.ts",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 153,
+"name": "chrome-browser-resources-settings-privacy_page-privacy_page.html.patch",
+"path": "chrome/browser/resources/settings/privacy_page/privacy_page.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 154,
+"name": "chrome-browser-resources-settings-privacy_page-privacy_page.ts.patch",
+"path": "chrome/browser/resources/settings/privacy_page/privacy_page.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 155,
+"name": "chrome-browser-resources-settings-route.ts.patch",
+"path": "chrome/browser/resources/settings/route.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 156,
+"name": "chrome-browser-resources-settings-router.ts.patch",
+"path": "chrome/browser/resources/settings/router.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 157,
+"name": "chrome-browser-resources-settings-settings.html.patch",
+"path": "chrome/browser/resources/settings/settings.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 158,
+"name": "chrome-browser-resources-settings-settings.ts.patch",
+"path": "chrome/browser/resources/settings/settings.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 159,
+"name": "chrome-browser-resources-settings-settings_shared.css.patch",
+"path": "chrome/browser/resources/settings/settings_shared.css",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 160,
+"name": "chrome-browser-resources-settings-site_settings-constants.ts.patch",
+"path": "chrome/browser/resources/settings/site_settings/constants.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 161,
+"name": "chrome-browser-resources-settings-site_settings-site_settings_browser_proxy.ts.patch",
+"path": "chrome/browser/resources/settings/site_settings/site_settings_browser_proxy.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 162,
+"name": "chrome-browser-resources-settings-site_settings-site_settings_mixin.ts.patch",
+"path": "chrome/browser/resources/settings/site_settings/site_settings_mixin.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 163,
+"name": "chrome-browser-resources-settings-site_settings-site_settings_page.ts.patch",
+"path": "chrome/browser/resources/settings/site_settings/site_settings_page.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 164,
+"name": "chrome-browser-resources-settings-site_settings-site_settings_util.ts.patch",
+"path": "chrome/browser/resources/settings/site_settings/site_settings_util.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 165,
+"name": "chrome-browser-resources-settings_shared-privacy_page-privacy_page_browser_proxy.ts.patch",
+"path": "chrome/browser/resources/settings_shared/privacy_page/privacy_page_browser_proxy.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 166,
+"name": "chrome-browser-resources-side_panel-bookmarks-power_bookmarks_list_header.ts.patch",
+"path": "chrome/browser/resources/side_panel/bookmarks/power_bookmarks_list_header.ts",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 167,
+"name": "chrome-browser-resources-side_panel-history_clusters-app.html.ts.patch",
+"path": "chrome/browser/resources/side_panel/history_clusters/app.html.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 168,
+"name": "chrome-browser-resources-side_panel-read_anything-BUILD.gn.patch",
+"path": "chrome/browser/resources/side_panel/read_anything/BUILD.gn",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 169,
+"name": "chrome-browser-resources-signin-profile_customization-profile_customization_app.ts.patch",
+"path": "chrome/browser/resources/signin/profile_customization/profile_customization_app.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 170,
+"name": "chrome-browser-resources-signin-profile_picker-profile_picker.ts.patch",
+"path": "chrome/browser/resources/signin/profile_picker/profile_picker.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 171,
+"name": "chrome-browser-resources-signin-profile_picker-profile_picker_main_view.ts.patch",
+"path": "chrome/browser/resources/signin/profile_picker/profile_picker_main_view.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 172,
+"name": "chrome-browser-resources-tab_search-BUILD.gn.patch",
+"path": "chrome/browser/resources/tab_search/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 173,
+"name": "chrome-browser-resources_util.cc.patch",
+"path": "chrome/browser/resources_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 174,
+"name": "chrome-browser-safe_browsing-android-java-res-xml-safe_browsing_preferences.xml.patch",
+"path": "chrome/browser/safe_browsing/android/java/res/xml/safe_browsing_preferences.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 175,
+"name": "chrome-browser-safe_browsing-download_protection-check_client_download_request_base.cc.patch",
+"path": "chrome/browser/safe_browsing/download_protection/check_client_download_request_base.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 176,
+"name": "chrome-browser-safety_hub-android-java-res-layout-safety_hub_expandable_preference.xml.patch",
+"path": "chrome/browser/safety_hub/android/java/res/layout/safety_hub_expandable_preference.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 177,
+"name": "chrome-browser-segmentation_platform-android-home_modules_ranking_helper.cc.patch",
+"path": "chrome/browser/segmentation_platform/android/home_modules_ranking_helper.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 178,
+"name": "chrome-browser-sessions-chrome_serialized_navigation_driver.cc.patch",
+"path": "chrome/browser/sessions/chrome_serialized_navigation_driver.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 179,
+"name": "chrome-browser-sessions-session_restore.cc.patch",
+"path": "chrome/browser/sessions/session_restore.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 180,
+"name": "chrome-browser-sessions-session_service.cc.patch",
+"path": "chrome/browser/sessions/session_service.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 181,
+"name": "chrome-browser-sharing_hub-sharing_hub_model.cc.patch",
+"path": "chrome/browser/sharing_hub/sharing_hub_model.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 182,
+"name": "chrome-browser-shell_integration.h.patch",
+"path": "chrome/browser/shell_integration.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 183,
+"name": "chrome-browser-shell_integration_linux.cc.patch",
+"path": "chrome/browser/shell_integration_linux.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 184,
+"name": "chrome-browser-signin-account_consistency_mode_manager.cc.patch",
+"path": "chrome/browser/signin/account_consistency_mode_manager.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 185,
+"name": "chrome-browser-signin-chrome_signin_helper.cc.patch",
+"path": "chrome/browser/signin/chrome_signin_helper.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 186,
+"name": "chrome-browser-signin-signin_promo_util.cc.patch",
+"path": "chrome/browser/signin/signin_promo_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 187,
+"name": "chrome-browser-spellchecker-spellcheck_hunspell_dictionary.cc.patch",
+"path": "chrome/browser/spellchecker/spellcheck_hunspell_dictionary.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 188,
+"name": "chrome-browser-ssl-ask_before_http_dialog_controller.cc.patch",
+"path": "chrome/browser/ssl/ask_before_http_dialog_controller.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 189,
+"name": "chrome-browser-ssl-https_upgrades_util.cc.patch",
+"path": "chrome/browser/ssl/https_upgrades_util.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 190,
+"name": "chrome-browser-storage_access_api-storage_access_grant_permission_context.cc.patch",
+"path": "chrome/browser/storage_access_api/storage_access_grant_permission_context.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 191,
+"name": "chrome-browser-sync-sync_service_factory.cc.patch",
+"path": "chrome/browser/sync/sync_service_factory.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 192,
+"name": "chrome-browser-themes-theme_service_factory.cc.patch",
+"path": "chrome/browser/themes/theme_service_factory.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 193,
+"name": "chrome-browser-ui-BUILD.gn.patch",
+"path": "chrome/browser/ui/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 194,
+"name": "chrome-browser-ui-actions-chrome_action_id.h.patch",
+"path": "chrome/browser/ui/actions/chrome_action_id.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 195,
+"name": "chrome-browser-ui-android-appmenu-internal-BUILD.gn.patch",
+"path": "chrome/browser/ui/android/appmenu/internal/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 196,
+"name": "chrome-browser-ui-android-appmenu-internal-java-src-org-chromium-chrome-browser-ui-appmenu-AppMenu.java.patch",
+"path": "chrome/browser/ui/android/appmenu/internal/java/src/org/chromium/chrome/browser/ui/appmenu/AppMenu.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 197,
+"name": "chrome-browser-ui-android-omnibox-java-res-layout-location_status.xml.patch",
+"path": "chrome/browser/ui/android/omnibox/java/res/layout/location_status.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 198,
+"name": "chrome-browser-ui-android-omnibox-java-res-layout-url_action_container.xml.patch",
+"path": "chrome/browser/ui/android/omnibox/java/res/layout/url_action_container.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 199,
+"name": "chrome-browser-ui-android-toolbar-BUILD.gn.patch",
+"path": "chrome/browser/ui/android/toolbar/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 200,
+"name": "chrome-browser-ui-android-toolbar-adaptive_toolbar_enums.h.patch",
+"path": "chrome/browser/ui/android/toolbar/adaptive_toolbar_enums.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 201,
+"name": "chrome-browser-ui-android-toolbar-java-res-layout-bottom_control_container.xml.patch",
+"path": "chrome/browser/ui/android/toolbar/java/res/layout/bottom_control_container.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 202,
+"name": "chrome-browser-ui-android-toolbar-java-res-layout-radio_button_group_adaptive_toolbar_preference.xml.patch",
+"path": "chrome/browser/ui/android/toolbar/java/res/layout/radio_button_group_adaptive_toolbar_preference.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 203,
+"name": "chrome-browser-ui-android-toolbar-java-res-layout-toolbar_phone.xml.patch",
+"path": "chrome/browser/ui/android/toolbar/java/res/layout/toolbar_phone.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 204,
+"name": "chrome-browser-ui-android-toolbar-java-res-layout-toolbar_tablet.xml.patch",
+"path": "chrome/browser/ui/android/toolbar/java/res/layout/toolbar_tablet.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 205,
+"name": "chrome-browser-ui-android-toolbar-java-res-xml-adaptive_toolbar_preference.xml.patch",
+"path": "chrome/browser/ui/android/toolbar/java/res/xml/adaptive_toolbar_preference.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 206,
+"name": "chrome-browser-ui-android-toolbar-java-src-org-chromium-chrome-browser-toolbar-top-ToolbarPhone.java.patch",
+"path": "chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarPhone.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 207,
+"name": "chrome-browser-ui-android-toolbar-java-src-org-chromium-chrome-browser-toolbar-top-ToolbarTablet.java.patch",
+"path": "chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarTablet.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 208,
+"name": "chrome-browser-ui-autofill-BUILD.gn.patch",
+"path": "chrome/browser/ui/autofill/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 209,
+"name": "chrome-browser-ui-browser.cc.patch",
+"path": "chrome/browser/ui/browser.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 210,
+"name": "chrome-browser-ui-browser_actions.h.patch",
+"path": "chrome/browser/ui/browser_actions.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 211,
+"name": "chrome-browser-ui-browser_commands.cc.patch",
+"path": "chrome/browser/ui/browser_commands.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 212,
+"name": "chrome-browser-ui-browser_tabrestore.cc.patch",
+"path": "chrome/browser/ui/browser_tabrestore.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 213,
+"name": "chrome-browser-ui-browser_ui_prefs.cc.patch",
+"path": "chrome/browser/ui/browser_ui_prefs.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 214,
+"name": "chrome-browser-ui-browser_window-BUILD.gn.patch",
+"path": "chrome/browser/ui/browser_window/BUILD.gn",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 215,
+"name": "chrome-browser-ui-browser_window-internal-BUILD.gn.patch",
+"path": "chrome/browser/ui/browser_window/internal/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 216,
+"name": "chrome-browser-ui-browser_window-internal-browser_window_features.cc.patch",
+"path": "chrome/browser/ui/browser_window/internal/browser_window_features.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 217,
+"name": "chrome-browser-ui-browser_window-public-browser_window_features.h.patch",
+"path": "chrome/browser/ui/browser_window/public/browser_window_features.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 218,
+"name": "chrome-browser-ui-chrome_pages.cc.patch",
+"path": "chrome/browser/ui/chrome_pages.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 219,
+"name": "chrome-browser-ui-color-BUILD.gn.patch",
+"path": "chrome/browser/ui/color/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 220,
+"name": "chrome-browser-ui-download-download_bubble_info_utils.cc.patch",
+"path": "chrome/browser/ui/download/download_bubble_info_utils.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 221,
+"name": "chrome-browser-ui-extensions-icon_with_badge_image_source.cc.patch",
+"path": "chrome/browser/ui/extensions/icon_with_badge_image_source.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 222,
+"name": "chrome-browser-ui-extensions-icon_with_badge_image_source.h.patch",
+"path": "chrome/browser/ui/extensions/icon_with_badge_image_source.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 223,
+"name": "chrome-browser-ui-hid-BUILD.gn.patch",
+"path": "chrome/browser/ui/hid/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 224,
+"name": "chrome-browser-ui-incognito_allowed_url.cc.patch",
+"path": "chrome/browser/ui/incognito_allowed_url.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 225,
+"name": "chrome-browser-ui-messages-android-BUILD.gn.patch",
+"path": "chrome/browser/ui/messages/android/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 226,
+"name": "chrome-browser-ui-messages-android-java-src-org-chromium-chrome-browser-ui-messages-snackbar-SnackbarManager.java.patch",
+"path": "chrome/browser/ui/messages/android/java/src/org/chromium/chrome/browser/ui/messages/snackbar/SnackbarManager.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 227,
+"name": "chrome-browser-ui-navigator-browser_navigator.cc.patch",
+"path": "chrome/browser/ui/navigator/browser_navigator.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 228,
+"name": "chrome-browser-ui-omnibox-chrome_omnibox_client.h.patch",
+"path": "chrome/browser/ui/omnibox/chrome_omnibox_client.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 229,
+"name": "chrome-browser-ui-omnibox-omnibox_edit_model.cc.patch",
+"path": "chrome/browser/ui/omnibox/omnibox_edit_model.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 230,
+"name": "chrome-browser-ui-omnibox-omnibox_popup_view.h.patch",
+"path": "chrome/browser/ui/omnibox/omnibox_popup_view.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 231,
+"name": "chrome-browser-ui-page_action-action_ids.h.patch",
+"path": "chrome/browser/ui/page_action/action_ids.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 232,
+"name": "chrome-browser-ui-page_action-page_action_controller.cc.patch",
+"path": "chrome/browser/ui/page_action/page_action_controller.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 233,
+"name": "chrome-browser-ui-page_action-page_action_controller.h.patch",
+"path": "chrome/browser/ui/page_action/page_action_controller.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 234,
+"name": "chrome-browser-ui-page_action-page_action_model.cc.patch",
+"path": "chrome/browser/ui/page_action/page_action_model.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 235,
+"name": "chrome-browser-ui-page_action-page_action_model.h.patch",
+"path": "chrome/browser/ui/page_action/page_action_model.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 236,
+"name": "chrome-browser-ui-page_action-page_action_pass_key.h.patch",
+"path": "chrome/browser/ui/page_action/page_action_pass_key.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 237,
+"name": "chrome-browser-ui-page_action-page_action_properties_provider.cc.patch",
+"path": "chrome/browser/ui/page_action/page_action_properties_provider.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 238,
+"name": "chrome-browser-ui-safety_hub-password_status_check_service.cc.patch",
+"path": "chrome/browser/ui/safety_hub/password_status_check_service.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 239,
+"name": "chrome-browser-ui-side_panel-side_panel_entry_id.h.patch",
+"path": "chrome/browser/ui/side_panel/side_panel_entry_id.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 240,
+"name": "chrome-browser-ui-startup-BUILD.gn.patch",
+"path": "chrome/browser/ui/startup/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 241,
+"name": "chrome-browser-ui-startup-startup_browser_creator_impl.cc.patch",
+"path": "chrome/browser/ui/startup/startup_browser_creator_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 242,
+"name": "chrome-browser-ui-startup-startup_tab.h.patch",
+"path": "chrome/browser/ui/startup/startup_tab.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 243,
+"name": "chrome-browser-ui-tab_helpers.cc.patch",
+"path": "chrome/browser/ui/tab_helpers.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 244,
+"name": "chrome-browser-ui-tabs-pinned_tab_codec.cc.patch",
+"path": "chrome/browser/ui/tabs/pinned_tab_codec.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 245,
+"name": "chrome-browser-ui-tabs-public-tab_features.h.patch",
+"path": "chrome/browser/ui/tabs/public/tab_features.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 246,
+"name": "chrome-browser-ui-tabs-recent_tabs_sub_menu_model.cc.patch",
+"path": "chrome/browser/ui/tabs/recent_tabs_sub_menu_model.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 247,
+"name": "chrome-browser-ui-tabs-recent_tabs_sub_menu_model_browsertest.cc.patch",
+"path": "chrome/browser/ui/tabs/recent_tabs_sub_menu_model_browsertest.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 248,
+"name": "chrome-browser-ui-tabs-split_tab_menu_model.cc.patch",
+"path": "chrome/browser/ui/tabs/split_tab_menu_model.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 249,
+"name": "chrome-browser-ui-tabs-tab_data.cc.patch",
+"path": "chrome/browser/ui/tabs/tab_data.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 250,
+"name": "chrome-browser-ui-tabs-tab_model.cc.patch",
+"path": "chrome/browser/ui/tabs/tab_model.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 251,
+"name": "chrome-browser-ui-tabs-tab_strip_model.cc.patch",
+"path": "chrome/browser/ui/tabs/tab_strip_model.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 252,
+"name": "chrome-browser-ui-tabs-tab_strip_model.h.patch",
+"path": "chrome/browser/ui/tabs/tab_strip_model.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 253,
+"name": "chrome-browser-ui-tabs-tab_strip_prefs.cc.patch",
+"path": "chrome/browser/ui/tabs/tab_strip_prefs.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 254,
+"name": "chrome-browser-ui-tabs-tab_style.cc.patch",
+"path": "chrome/browser/ui/tabs/tab_style.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 255,
+"name": "chrome-browser-ui-tabs-tab_style.h.patch",
+"path": "chrome/browser/ui/tabs/tab_style.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 256,
+"name": "chrome-browser-ui-toasts-toast_controller_unittest.cc.patch",
+"path": "chrome/browser/ui/toasts/toast_controller_unittest.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 257,
+"name": "chrome-browser-ui-views-bookmarks-bookmark_bar_view.cc.patch",
+"path": "chrome/browser/ui/views/bookmarks/bookmark_bar_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 258,
+"name": "chrome-browser-ui-views-bookmarks-bookmark_bubble_view.cc.patch",
+"path": "chrome/browser/ui/views/bookmarks/bookmark_bubble_view.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 259,
+"name": "chrome-browser-ui-views-bookmarks-bookmark_context_menu.cc.patch",
+"path": "chrome/browser/ui/views/bookmarks/bookmark_context_menu.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 260,
+"name": "chrome-browser-ui-views-bubble-webui_bubble_manager.h.patch",
+"path": "chrome/browser/ui/views/bubble/webui_bubble_manager.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 261,
+"name": "chrome-browser-ui-views-download-bubble-download_toolbar_ui_controller.cc.patch",
+"path": "chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 262,
+"name": "chrome-browser-ui-views-extensions-extensions_menu_delegate_desktop.cc.patch",
+"path": "chrome/browser/ui/views/extensions/extensions_menu_delegate_desktop.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 263,
+"name": "chrome-browser-ui-views-extensions-extensions_menu_main_page_view.cc.patch",
+"path": "chrome/browser/ui/views/extensions/extensions_menu_main_page_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 264,
+"name": "chrome-browser-ui-views-frame-browser_frame_view_win.cc.patch",
+"path": "chrome/browser/ui/views/frame/browser_frame_view_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 265,
+"name": "chrome-browser-ui-views-frame-browser_view.cc.patch",
+"path": "chrome/browser/ui/views/frame/browser_view.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 266,
+"name": "chrome-browser-ui-views-frame-horizontal_tab_strip_region_view.cc.patch",
+"path": "chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 267,
+"name": "chrome-browser-ui-views-frame-horizontal_tab_strip_region_view.h.patch",
+"path": "chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 268,
+"name": "chrome-browser-ui-views-frame-layout-browser_view_tabbed_layout_impl.cc.patch",
+"path": "chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 269,
+"name": "chrome-browser-ui-views-frame-layout-browser_view_tabbed_layout_impl.h.patch",
+"path": "chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 270,
+"name": "chrome-browser-ui-views-frame-multi_contents_view.cc.patch",
+"path": "chrome/browser/ui/views/frame/multi_contents_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 271,
+"name": "chrome-browser-ui-views-frame-multi_contents_view.h.patch",
+"path": "chrome/browser/ui/views/frame/multi_contents_view.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 272,
+"name": "chrome-browser-ui-views-location_bar-icon_label_bubble_view.cc.patch",
+"path": "chrome/browser/ui/views/location_bar/icon_label_bubble_view.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 273,
+"name": "chrome-browser-ui-views-location_bar-location_bar_view.cc.patch",
+"path": "chrome/browser/ui/views/location_bar/location_bar_view.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 274,
+"name": "chrome-browser-ui-views-location_bar-location_icon_view.cc.patch",
+"path": "chrome/browser/ui/views/location_bar/location_icon_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 275,
+"name": "chrome-browser-ui-views-overlay-playback_image_button.cc.patch",
+"path": "chrome/browser/ui/views/overlay/playback_image_button.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 276,
+"name": "chrome-browser-ui-views-overlay-video_overlay_window_views.cc.patch",
+"path": "chrome/browser/ui/views/overlay/video_overlay_window_views.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 277,
+"name": "chrome-browser-ui-views-page_action-page_action_view.cc.patch",
+"path": "chrome/browser/ui/views/page_action/page_action_view.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 278,
+"name": "chrome-browser-ui-views-page_info-page_info_bubble_view.cc.patch",
+"path": "chrome/browser/ui/views/page_info/page_info_bubble_view.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 279,
+"name": "chrome-browser-ui-views-page_info-page_info_cookies_content_view.cc.patch",
+"path": "chrome/browser/ui/views/page_info/page_info_cookies_content_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 280,
+"name": "chrome-browser-ui-views-page_info-page_info_view_factory.cc.patch",
+"path": "chrome/browser/ui/views/page_info/page_info_view_factory.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 281,
+"name": "chrome-browser-ui-views-permissions-permission_prompt_bubble_base_view.cc.patch",
+"path": "chrome/browser/ui/views/permissions/permission_prompt_bubble_base_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 282,
+"name": "chrome-browser-ui-views-profiles-avatar_toolbar_button.h.patch",
+"path": "chrome/browser/ui/views/profiles/avatar_toolbar_button.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 283,
+"name": "chrome-browser-ui-views-profiles-incognito_menu_view.h.patch",
+"path": "chrome/browser/ui/views/profiles/incognito_menu_view.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 284,
+"name": "chrome-browser-ui-views-profiles-profile_menu_view.h.patch",
+"path": "chrome/browser/ui/views/profiles/profile_menu_view.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 285,
+"name": "chrome-browser-ui-views-profiles-profile_menu_view_base.h.patch",
+"path": "chrome/browser/ui/views/profiles/profile_menu_view_base.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 286,
+"name": "chrome-browser-ui-views-send_tab_to_self-send_tab_to_self_device_picker_bubble_view.cc.patch",
+"path": "chrome/browser/ui/views/send_tab_to_self/send_tab_to_self_device_picker_bubble_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 287,
+"name": "chrome-browser-ui-views-side_panel-BUILD.gn.patch",
+"path": "chrome/browser/ui/views/side_panel/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 288,
+"name": "chrome-browser-ui-views-side_panel-bookmarks-bookmarks_side_panel_coordinator.h.patch",
+"path": "chrome/browser/ui/views/side_panel/bookmarks/bookmarks_side_panel_coordinator.h",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 289,
+"name": "chrome-browser-ui-views-side_panel-side_panel_coordinator.h.patch",
+"path": "chrome/browser/ui/views/side_panel/side_panel_coordinator.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 290,
+"name": "chrome-browser-ui-views-tabs-dragging-dragging_tabs_session.h.patch",
+"path": "chrome/browser/ui/views/tabs/dragging/dragging_tabs_session.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 291,
+"name": "chrome-browser-ui-views-tabs-dragging-tab_drag_controller.h.patch",
+"path": "chrome/browser/ui/views/tabs/dragging/tab_drag_controller.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 292,
+"name": "chrome-browser-ui-views-tabs-hovercard-tab_hover_card_bubble_view.h.patch",
+"path": "chrome/browser/ui/views/tabs/hovercard/tab_hover_card_bubble_view.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 293,
+"name": "chrome-browser-ui-views-tabs-tab.cc.patch",
+"path": "chrome/browser/ui/views/tabs/tab.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 294,
+"name": "chrome-browser-ui-views-tabs-tab.h.patch",
+"path": "chrome/browser/ui/views/tabs/tab.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 295,
+"name": "chrome-browser-ui-views-tabs-tab_container_impl.cc.patch",
+"path": "chrome/browser/ui/views/tabs/tab_container_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 296,
+"name": "chrome-browser-ui-views-tabs-tab_group_views.cc.patch",
+"path": "chrome/browser/ui/views/tabs/tab_group_views.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 297,
+"name": "chrome-browser-ui-views-tabs-tab_strip.cc.patch",
+"path": "chrome/browser/ui/views/tabs/tab_strip.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 298,
+"name": "chrome-browser-ui-views-tabs-tab_style_views.cc.patch",
+"path": "chrome/browser/ui/views/tabs/tab_style_views.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 299,
+"name": "chrome-browser-ui-views-toolbar-app_menu.h.patch",
+"path": "chrome/browser/ui/views/toolbar/app_menu.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 300,
+"name": "chrome-browser-ui-views-toolbar-toolbar_view.cc.patch",
+"path": "chrome/browser/ui/views/toolbar/toolbar_view.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 301,
+"name": "chrome-browser-ui-views-translate-translate_bubble_view_unittest.cc.patch",
+"path": "chrome/browser/ui/views/translate/translate_bubble_view_unittest.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 302,
+"name": "chrome-browser-ui-views-update_recommended_message_box.h.patch",
+"path": "chrome/browser/ui/views/update_recommended_message_box.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 303,
+"name": "chrome-browser-ui-views-user_education-browser_user_education_service.cc.patch",
+"path": "chrome/browser/ui/views/user_education/browser_user_education_service.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 304,
+"name": "chrome-browser-ui-web_modal-browser_window_modal_dialog_delegate.h.patch",
+"path": "chrome/browser/ui/web_modal/browser_window_modal_dialog_delegate.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 305,
+"name": "chrome-browser-ui-webui-BUILD.gn.patch",
+"path": "chrome/browser/ui/webui/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 306,
+"name": "chrome-browser-ui-webui-bookmarks-bookmarks_ui.cc.patch",
+"path": "chrome/browser/ui/webui/bookmarks/bookmarks_ui.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 307,
+"name": "chrome-browser-ui-webui-certificate_manager-certificate_manager_ui.cc.patch",
+"path": "chrome/browser/ui/webui/certificate_manager/certificate_manager_ui.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 308,
+"name": "chrome-browser-ui-webui-chrome_web_ui_controller_factory.cc.patch",
+"path": "chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 309,
+"name": "chrome-browser-ui-webui-cr_components-searchbox-searchbox_handler.cc.patch",
+"path": "chrome/browser/ui/webui/cr_components/searchbox/searchbox_handler.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 310,
+"name": "chrome-browser-ui-webui-cr_components-searchbox-searchbox_omnibox_client.cc.patch",
+"path": "chrome/browser/ui/webui/cr_components/searchbox/searchbox_omnibox_client.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 311,
+"name": "chrome-browser-ui-webui-extensions-extensions_ui.cc.patch",
+"path": "chrome/browser/ui/webui/extensions/extensions_ui.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 312,
+"name": "chrome-browser-ui-webui-print_preview-print_preview_ui.cc.patch",
+"path": "chrome/browser/ui/webui/print_preview/print_preview_ui.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 313,
+"name": "chrome-browser-ui-webui-settings-import_data_handler.cc.patch",
+"path": "chrome/browser/ui/webui/settings/import_data_handler.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 314,
+"name": "chrome-browser-ui-webui-settings-import_data_handler.h.patch",
+"path": "chrome/browser/ui/webui/settings/import_data_handler.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 315,
+"name": "chrome-browser-ui-webui-settings-people_handler.cc.patch",
+"path": "chrome/browser/ui/webui/settings/people_handler.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 316,
+"name": "chrome-browser-ui-webui-settings-settings_localized_strings_provider.cc.patch",
+"path": "chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 317,
+"name": "chrome-browser-ui-webui-settings-site_settings_helper.cc.patch",
+"path": "chrome/browser/ui/webui/settings/site_settings_helper.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 318,
+"name": "chrome-browser-ui-webui-settings-site_settings_helper.h.patch",
+"path": "chrome/browser/ui/webui/settings/site_settings_helper.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 319,
+"name": "chrome-browser-ui-webui-side_panel-bookmarks-bookmarks.mojom.patch",
+"path": "chrome/browser/ui/webui/side_panel/bookmarks/bookmarks.mojom",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 320,
+"name": "chrome-browser-ui-webui-theme_source.cc.patch",
+"path": "chrome/browser/ui/webui/theme_source.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 321,
+"name": "chrome-browser-ui-webui-unexportable_keys_internals-unexportable_keys_internals_handler.cc.patch",
+"path": "chrome/browser/ui/webui/unexportable_keys_internals/unexportable_keys_internals_handler.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 322,
+"name": "chrome-browser-ui-window_feature_controller-window_feature_controller.cc.patch",
+"path": "chrome/browser/ui/window_feature_controller/window_feature_controller.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 323,
+"name": "chrome-browser-ui-window_feature_controller-window_feature_controller.h.patch",
+"path": "chrome/browser/ui/window_feature_controller/window_feature_controller.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 324,
+"name": "chrome-browser-ui-window_feature_controller-window_feature_controller_unittest.cc.patch",
+"path": "chrome/browser/ui/window_feature_controller/window_feature_controller_unittest.cc",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 325,
+"name": "chrome-browser-updater-BUILD.gn.patch",
+"path": "chrome/browser/updater/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 326,
+"name": "chrome-browser-upgrade_detector-upgrade_detector_impl.cc.patch",
+"path": "chrome/browser/upgrade_detector/upgrade_detector_impl.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 327,
+"name": "chrome-browser-web_applications-os_integration-mac-apps_folder_support.mm.patch",
+"path": "chrome/browser/web_applications/os_integration/mac/apps_folder_support.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 328,
+"name": "chrome-chrome_proxy-chrome_proxy_main_win.cc.patch",
+"path": "chrome/chrome_proxy/chrome_proxy_main_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 329,
+"name": "chrome-chrome_repack_locales.gni.patch",
+"path": "chrome/chrome_repack_locales.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 330,
+"name": "chrome-common-BUILD.gn.patch",
+"path": "chrome/common/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 331,
+"name": "chrome-common-extensions-BUILD.gn.patch",
+"path": "chrome/common/extensions/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 332,
+"name": "chrome-common-extensions-api-developer_private.webidl.patch",
+"path": "chrome/common/extensions/api/developer_private.webidl",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 333,
+"name": "chrome-common-extensions-chrome_extensions_client.cc.patch",
+"path": "chrome/common/extensions/chrome_extensions_client.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 334,
+"name": "chrome-common-importer-BUILD.gn.patch",
+"path": "chrome/common/importer/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 335,
+"name": "chrome-common-importer-mock_importer_bridge.h.patch",
+"path": "chrome/common/importer/mock_importer_bridge.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 336,
+"name": "chrome-elevation_service-BUILD.gn.patch",
+"path": "chrome/elevation_service/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 337,
+"name": "chrome-enterprise_companion-branding.gni.patch",
+"path": "chrome/enterprise_companion/branding.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 338,
+"name": "chrome-installer-gcapi-gcapi.cc.patch",
+"path": "chrome/installer/gcapi/gcapi.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 339,
+"name": "chrome-installer-gcapi-google_update_util.cc.patch",
+"path": "chrome/installer/gcapi/google_update_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 340,
+"name": "chrome-installer-launcher_support-chrome_launcher_support.cc.patch",
+"path": "chrome/installer/launcher_support/chrome_launcher_support.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 341,
+"name": "chrome-installer-linux-BUILD.gn.patch",
+"path": "chrome/installer/linux/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 342,
+"name": "chrome-installer-linux-common-installer.py.patch",
+"path": "chrome/installer/linux/common/installer.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 343,
+"name": "chrome-installer-linux-common-repo.cron.patch",
+"path": "chrome/installer/linux/common/repo.cron",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 344,
+"name": "chrome-installer-linux-common-rpmrepo.cron.patch",
+"path": "chrome/installer/linux/common/rpmrepo.cron",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 345,
+"name": "chrome-installer-linux-common-wrapper.patch",
+"path": "chrome/installer/linux/common/wrapper",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 346,
+"name": "chrome-installer-linux-debian-build.py.patch",
+"path": "chrome/installer/linux/debian/build.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 347,
+"name": "chrome-installer-linux-debian-changelog.template.patch",
+"path": "chrome/installer/linux/debian/changelog.template",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 348,
+"name": "chrome-installer-linux-debian-control.template.patch",
+"path": "chrome/installer/linux/debian/control.template",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 349,
+"name": "chrome-installer-linux-debian-postinst.patch",
+"path": "chrome/installer/linux/debian/postinst",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 350,
+"name": "chrome-installer-linux-debian-postrm.patch",
+"path": "chrome/installer/linux/debian/postrm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 351,
+"name": "chrome-installer-linux-debian-update_dist_package_versions.py.patch",
+"path": "chrome/installer/linux/debian/update_dist_package_versions.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 352,
+"name": "chrome-installer-linux-rpm-build.py.patch",
+"path": "chrome/installer/linux/rpm/build.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 353,
+"name": "chrome-installer-linux-rpm-chrome.spec.template.patch",
+"path": "chrome/installer/linux/rpm/chrome.spec.template",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 354,
+"name": "chrome-installer-linux-rpm-update_package_provides.py.patch",
+"path": "chrome/installer/linux/rpm/update_package_provides.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 355,
+"name": "chrome-installer-mac-pkg-dmg.patch",
+"path": "chrome/installer/mac/pkg-dmg",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 356,
+"name": "chrome-installer-mac-signing-commands.py.patch",
+"path": "chrome/installer/mac/signing/commands.py",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 357,
+"name": "chrome-installer-mac-signing-parts.py.patch",
+"path": "chrome/installer/mac/signing/parts.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 358,
+"name": "chrome-installer-mac-signing-pipeline.py.patch",
+"path": "chrome/installer/mac/signing/pipeline.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 359,
+"name": "chrome-installer-mac-signing-signing.py.patch",
+"path": "chrome/installer/mac/signing/signing.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 360,
+"name": "chrome-installer-mini_installer-BUILD.gn.patch",
+"path": "chrome/installer/mini_installer/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 361,
+"name": "chrome-installer-mini_installer-chrome.release.patch",
+"path": "chrome/installer/mini_installer/chrome.release",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 362,
+"name": "chrome-installer-mini_installer-configuration.cc.patch",
+"path": "chrome/installer/mini_installer/configuration.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 363,
+"name": "chrome-installer-mini_installer-mini_installer.cc.patch",
+"path": "chrome/installer/mini_installer/mini_installer.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 364,
+"name": "chrome-installer-setup-BUILD.gn.patch",
+"path": "chrome/installer/setup/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 365,
+"name": "chrome-installer-setup-install_worker.cc.patch",
+"path": "chrome/installer/setup/install_worker.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 366,
+"name": "chrome-installer-setup-setup_main.cc.patch",
+"path": "chrome/installer/setup/setup_main.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 367,
+"name": "chrome-installer-util-BUILD.gn.patch",
+"path": "chrome/installer/util/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 368,
+"name": "chrome-installer-util-google_update_settings_win.cc.patch",
+"path": "chrome/installer/util/google_update_settings_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 369,
+"name": "chrome-installer-util-shell_util.cc.patch",
+"path": "chrome/installer/util/shell_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 370,
+"name": "chrome-renderer-BUILD.gn.patch",
+"path": "chrome/renderer/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 371,
+"name": "chrome-renderer-chrome_content_renderer_client.cc.patch",
+"path": "chrome/renderer/chrome_content_renderer_client.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 372,
+"name": "chrome-renderer-chrome_content_renderer_client.h.patch",
+"path": "chrome/renderer/chrome_content_renderer_client.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 373,
+"name": "chrome-renderer-resources-plugins-pdf_plugin.html.patch",
+"path": "chrome/renderer/resources/plugins/pdf_plugin.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 374,
+"name": "chrome-services-printing-BUILD.gn.patch",
+"path": "chrome/services/printing/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 375,
+"name": "chrome-services-printing-public-mojom-BUILD.gn.patch",
+"path": "chrome/services/printing/public/mojom/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 376,
+"name": "chrome-test-BUILD.gn.patch",
+"path": "chrome/test/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 377,
+"name": "chrome-test-base-testing_browser_process.cc.patch",
+"path": "chrome/test/base/testing_browser_process.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 378,
+"name": "chrome-test-data-webui-settings-BUILD.gn.patch",
+"path": "chrome/test/data/webui/settings/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 379,
+"name": "chrome-test-include_js_tests.gni.patch",
+"path": "chrome/test/include_js_tests.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 380,
+"name": "chrome-tools-build-mac-BUILD.gn.patch",
+"path": "chrome/tools/build/mac/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 381,
+"name": "chrome-tools-build-mac-infoplist_strings_util.cc.patch",
+"path": "chrome/tools/build/mac/infoplist_strings_util.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 382,
+"name": "chrome-tools-build-win-create_installer_archive.py.patch",
+"path": "chrome/tools/build/win/create_installer_archive.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 383,
+"name": "chrome-updater-branding.gni.patch",
+"path": "chrome/updater/branding.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 384,
+"name": "chrome-updater-mac-.install.sh.patch",
+"path": "chrome/updater/mac/.install.sh",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 385,
+"name": "chrome-updater-mac-privileged_helper-Info.plist.patch",
+"path": "chrome/updater/mac/privileged_helper/Info.plist",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 386,
+"name": "chrome-utility-BUILD.gn.patch",
+"path": "chrome/utility/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 387,
+"name": "chrome-utility-importer-external_process_importer_bridge.h.patch",
+"path": "chrome/utility/importer/external_process_importer_bridge.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 388,
+"name": "components-autofill-core-browser-ui-autofill_external_delegate.cc.patch",
+"path": "components/autofill/core/browser/ui/autofill_external_delegate.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 389,
+"name": "components-browser_ui-notifications-android-java-src-org-chromium-components-browser_ui-notifications-ForegroundServiceUtils.java.patch",
+"path": "components/browser_ui/notifications/android/java/src/org/chromium/components/browser_ui/notifications/ForegroundServiceUtils.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 390,
+"name": "components-browser_ui-settings-android-java-src-org-chromium-components-browser_ui-settings-SettingsUtils.java.patch",
+"path": "components/browser_ui/settings/android/java/src/org/chromium/components/browser_ui/settings/SettingsUtils.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 391,
+"name": "components-browser_ui-site_settings-android-java-res-menu-website_preferences_menu.xml.patch",
+"path": "components/browser_ui/site_settings/android/java/res/menu/website_preferences_menu.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 392,
+"name": "components-browser_ui-site_settings-android-java-src-org-chromium-components-browser_ui-site_settings-ChosenObjectSettings.java.patch",
+"path": "components/browser_ui/site_settings/android/java/src/org/chromium/components/browser_ui/site_settings/ChosenObjectSettings.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 393,
+"name": "components-browser_ui-site_settings-android-java-src-org-chromium-components-browser_ui-site_settings-SingleCategorySettings.java.patch",
+"path": "components/browser_ui/site_settings/android/java/src/org/chromium/components/browser_ui/site_settings/SingleCategorySettings.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 394,
+"name": "components-browser_ui-site_settings-android-java-src-org-chromium-components-browser_ui-site_settings-SiteSettingsCategory.java.patch",
+"path": "components/browser_ui/site_settings/android/java/src/org/chromium/components/browser_ui/site_settings/SiteSettingsCategory.java",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 395,
+"name": "components-browser_ui-widget-android-java-res-color-home_surface_background_color.xml.patch",
+"path": "components/browser_ui/widget/android/java/res/color/home_surface_background_color.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 396,
+"name": "components-browser_ui-widget-android-java-res-drawable-modern_toolbar_tablet_text_box_background.xml.patch",
+"path": "components/browser_ui/widget/android/java/res/drawable/modern_toolbar_tablet_text_box_background.xml",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 397,
+"name": "components-browser_ui-widget-android-java-res-values-dimens.xml.patch",
+"path": "components/browser_ui/widget/android/java/res/values/dimens.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 398,
+"name": "components-browsing_data-core-BUILD.gn.patch",
+"path": "components/browsing_data/core/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 399,
+"name": "components-cached_flags-BUILD.gn.patch",
+"path": "components/cached_flags/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 400,
+"name": "components-cached_flags-android-java-src-org-chromium-components-cached_flags-CachedFlag.java.patch",
+"path": "components/cached_flags/android/java/src/org/chromium/components/cached_flags/CachedFlag.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 401,
+"name": "components-component_updater-component_updater_service.cc.patch",
+"path": "components/component_updater/component_updater_service.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 402,
+"name": "components-component_updater-component_updater_service.h.patch",
+"path": "components/component_updater/component_updater_service.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 403,
+"name": "components-component_updater-component_updater_service_unittest.cc.patch",
+"path": "components/component_updater/component_updater_service_unittest.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 404,
+"name": "components-content_settings-browser-page_specific_content_settings.cc.patch",
+"path": "components/content_settings/browser/page_specific_content_settings.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 405,
+"name": "components-content_settings-common-BUILD.gn.patch",
+"path": "components/content_settings/common/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 406,
+"name": "components-content_settings-core-browser-BUILD.gn.patch",
+"path": "components/content_settings/core/browser/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 407,
+"name": "components-content_settings-core-browser-content_settings_default_provider.cc.patch",
+"path": "components/content_settings/core/browser/content_settings_default_provider.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 408,
+"name": "components-content_settings-core-browser-content_settings_policy_provider.cc.patch",
+"path": "components/content_settings/core/browser/content_settings_policy_provider.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 409,
+"name": "components-content_settings-core-browser-content_settings_pref.cc.patch",
+"path": "components/content_settings/core/browser/content_settings_pref.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 410,
+"name": "components-content_settings-core-browser-content_settings_pref_provider.h.patch",
+"path": "components/content_settings/core/browser/content_settings_pref_provider.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 411,
+"name": "components-content_settings-core-browser-content_settings_registry.cc.patch",
+"path": "components/content_settings/core/browser/content_settings_registry.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 412,
+"name": "components-content_settings-core-browser-content_settings_uma_util.cc.patch",
+"path": "components/content_settings/core/browser/content_settings_uma_util.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 413,
+"name": "components-content_settings-core-common-content_settings.h.patch",
+"path": "components/content_settings/core/common/content_settings.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 414,
+"name": "components-content_settings-core-common-content_settings_enums.mojom.patch",
+"path": "components/content_settings/core/common/content_settings_enums.mojom",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 415,
+"name": "components-content_settings-core-common-cookie_settings_base.cc.patch",
+"path": "components/content_settings/core/common/cookie_settings_base.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 416,
+"name": "components-content_settings-core-common-cookie_settings_base.h.patch",
+"path": "components/content_settings/core/common/cookie_settings_base.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 417,
+"name": "components-content_settings-renderer-BUILD.gn.patch",
+"path": "components/content_settings/renderer/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 418,
+"name": "components-content_settings-renderer-content_settings_agent_impl.h.patch",
+"path": "components/content_settings/renderer/content_settings_agent_impl.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 419,
+"name": "components-crash-core-app-crash_reporter_client.cc.patch",
+"path": "components/crash/core/app/crash_reporter_client.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 420,
+"name": "components-crash-core-app-crashpad.cc.patch",
+"path": "components/crash/core/app/crashpad.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 421,
+"name": "components-crash-core-browser-resources-crashes.ts.patch",
+"path": "components/crash/core/browser/resources/crashes.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 422,
+"name": "components-crx_file-BUILD.gn.patch",
+"path": "components/crx_file/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 423,
+"name": "components-crx_file-crx_creator.cc.patch",
+"path": "components/crx_file/crx_creator.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 424,
+"name": "components-crx_file-crx_verifier.cc.patch",
+"path": "components/crx_file/crx_verifier.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 425,
+"name": "components-download-internal-background_service-proto-entry.proto.patch",
+"path": "components/download/internal/background_service/proto/entry.proto",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 426,
+"name": "components-download-internal-background_service-proto_conversions.cc.patch",
+"path": "components/download/internal/background_service/proto_conversions.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 427,
+"name": "components-download-internal-common-download_item_impl.cc.patch",
+"path": "components/download/internal/common/download_item_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 428,
+"name": "components-download-public-background_service-clients.cc.patch",
+"path": "components/download/public/background_service/clients.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 429,
+"name": "components-download-public-background_service-clients.h.patch",
+"path": "components/download/public/background_service/clients.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 430,
+"name": "components-embedder_support-user_agent_utils.cc.patch",
+"path": "components/embedder_support/user_agent_utils.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 431,
+"name": "components-enterprise-client_certificates-core-key_upload_client.cc.patch",
+"path": "components/enterprise/client_certificates/core/key_upload_client.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 432,
+"name": "components-enterprise-connectors-core-connectors_internals_utils.cc.patch",
+"path": "components/enterprise/connectors/core/connectors_internals_utils.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 433,
+"name": "components-external_intents-android-BUILD.gn.patch",
+"path": "components/external_intents/android/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 434,
+"name": "components-feature_engagement-public-feature_list.h.patch",
+"path": "components/feature_engagement/public/feature_list.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 435,
+"name": "components-history-core-browser-BUILD.gn.patch",
+"path": "components/history/core/browser/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 436,
+"name": "components-history-core-browser-history_types.h.patch",
+"path": "components/history/core/browser/history_types.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 437,
+"name": "components-infobars-core-infobar_delegate.h.patch",
+"path": "components/infobars/core/infobar_delegate.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 438,
+"name": "components-javascript_dialogs-tab_modal_dialog_manager.cc.patch",
+"path": "components/javascript_dialogs/tab_modal_dialog_manager.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 439,
+"name": "components-metrics-BUILD.gn.patch",
+"path": "components/metrics/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 440,
+"name": "components-metrics-machine_id_provider_win.cc.patch",
+"path": "components/metrics/machine_id_provider_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 441,
+"name": "components-minidump_uploader-BUILD.gn.patch",
+"path": "components/minidump_uploader/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 442,
+"name": "components-minidump_uploader-android-java-src-org-chromium-components-minidump_uploader-MinidumpUploader.java.patch",
+"path": "components/minidump_uploader/android/java/src/org/chromium/components/minidump_uploader/MinidumpUploader.java",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 443,
+"name": "components-neterror-resources-neterror.html.patch",
+"path": "components/neterror/resources/neterror.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 444,
+"name": "components-omnibox-browser-BUILD.gn.patch",
+"path": "components/omnibox/browser/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 445,
+"name": "components-omnibox-browser-autocomplete_controller.cc.patch",
+"path": "components/omnibox/browser/autocomplete_controller.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 446,
+"name": "components-omnibox-browser-autocomplete_match.h.patch",
+"path": "components/omnibox/browser/autocomplete_match.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 447,
+"name": "components-omnibox-browser-featured_search_provider.cc.patch",
+"path": "components/omnibox/browser/featured_search_provider.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 448,
+"name": "components-omnibox-browser-omnibox_popup_selection.cc.patch",
+"path": "components/omnibox/browser/omnibox_popup_selection.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 449,
+"name": "components-omnibox-browser-omnibox_popup_selection_unittest.cc.patch",
+"path": "components/omnibox/browser/omnibox_popup_selection_unittest.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 450,
+"name": "components-omnibox-browser-omnibox_text_util.cc.patch",
+"path": "components/omnibox/browser/omnibox_text_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 451,
+"name": "components-omnibox-composebox-BUILD.gn.patch",
+"path": "components/omnibox/composebox/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 452,
+"name": "components-os_crypt-async-browser-freedesktop_secret_key_provider.h.patch",
+"path": "components/os_crypt/async/browser/freedesktop_secret_key_provider.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 453,
+"name": "components-os_crypt-common-keychain_password_mac.mm.patch",
+"path": "components/os_crypt/common/keychain_password_mac.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 454,
+"name": "components-page_info-page_info.cc.patch",
+"path": "components/page_info/page_info.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 455,
+"name": "components-password_manager-core-browser-password_form_filling.cc.patch",
+"path": "components/password_manager/core/browser/password_form_filling.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 456,
+"name": "components-password_manager-core-browser-password_manager_constants.h.patch",
+"path": "components/password_manager/core/browser/password_manager_constants.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 457,
+"name": "components-password_manager-core-browser-password_store-BUILD.gn.patch",
+"path": "components/password_manager/core/browser/password_store/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 458,
+"name": "components-password_manager-core-browser-password_store-login_database_posix.cc.patch",
+"path": "components/password_manager/core/browser/password_store/login_database_posix.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 459,
+"name": "components-password_manager-core-browser-password_store_factory_util.cc.patch",
+"path": "components/password_manager/core/browser/password_store_factory_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 460,
+"name": "components-password_manager-core-browser-password_store_factory_util.h.patch",
+"path": "components/password_manager/core/browser/password_store_factory_util.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 461,
+"name": "components-password_manager-core-browser-ui-BUILD.gn.patch",
+"path": "components/password_manager/core/browser/ui/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 462,
+"name": "components-password_manager-core-common-password_manager_pref_names.h.patch",
+"path": "components/password_manager/core/common/password_manager_pref_names.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 463,
+"name": "components-permissions-BUILD.gn.patch",
+"path": "components/permissions/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 464,
+"name": "components-permissions-android-BUILD.gn.patch",
+"path": "components/permissions/android/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 465,
+"name": "components-permissions-android-permission_prompt-permission_dialog_delegate.cc.patch",
+"path": "components/permissions/android/permission_prompt/permission_dialog_delegate.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 466,
+"name": "components-permissions-permission_context_base.cc.patch",
+"path": "components/permissions/permission_context_base.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 467,
+"name": "components-permissions-permission_context_base.h.patch",
+"path": "components/permissions/permission_context_base.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 468,
+"name": "components-permissions-permission_request_manager.cc.patch",
+"path": "components/permissions/permission_request_manager.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 469,
+"name": "components-permissions-permission_uma_util.cc.patch",
+"path": "components/permissions/permission_uma_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 470,
+"name": "components-permissions-permission_util.cc.patch",
+"path": "components/permissions/permission_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 471,
+"name": "components-permissions-request_type.cc.patch",
+"path": "components/permissions/request_type.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 472,
+"name": "components-permissions-request_type.h.patch",
+"path": "components/permissions/request_type.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 473,
+"name": "components-policy-BUILD.gn.patch",
+"path": "components/policy/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 474,
+"name": "components-policy-resources-policy_templates.py.patch",
+"path": "components/policy/resources/policy_templates.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 475,
+"name": "components-policy-resources-templates-policy_definitions-Miscellaneous-DnsOverHttpsMode.yaml.patch",
+"path": "components/policy/resources/templates/policy_definitions/Miscellaneous/DnsOverHttpsMode.yaml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 476,
+"name": "components-policy-resources-templates-policy_definitions-Miscellaneous-MetricsReportingEnabled.yaml.patch",
+"path": "components/policy/resources/templates/policy_definitions/Miscellaneous/MetricsReportingEnabled.yaml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 477,
+"name": "components-policy-tools-generate_policy_source.py.patch",
+"path": "components/policy/tools/generate_policy_source.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 478,
+"name": "components-policy-tools-template_writers-writer_configuration.py.patch",
+"path": "components/policy/tools/template_writers/writer_configuration.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 479,
+"name": "components-safe_browsing-content-browser-safe_browsing_network_context.cc.patch",
+"path": "components/safe_browsing/content/browser/safe_browsing_network_context.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 480,
+"name": "components-safe_browsing-core-common-safe_browsing_prefs.cc.patch",
+"path": "components/safe_browsing/core/common/safe_browsing_prefs.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 481,
+"name": "components-saved_tab_groups-public-BUILD.gn.patch",
+"path": "components/saved_tab_groups/public/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 482,
+"name": "components-search_engines-BUILD.gn.patch",
+"path": "components/search_engines/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 483,
+"name": "components-search_engines-default_search_manager.cc.patch",
+"path": "components/search_engines/default_search_manager.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 484,
+"name": "components-search_engines-template_url.cc.patch",
+"path": "components/search_engines/template_url.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 485,
+"name": "components-search_engines-template_url_starter_pack_data.h.patch",
+"path": "components/search_engines/template_url_starter_pack_data.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 486,
+"name": "components-security_interstitials-content-resources-connection_help.html.patch",
+"path": "components/security_interstitials/content/resources/connection_help.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 487,
+"name": "components-security_interstitials-content-resources-known_interception_disclosure.html.patch",
+"path": "components/security_interstitials/content/resources/known_interception_disclosure.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 488,
+"name": "components-security_interstitials-core-browser-resources-interstitial_large.html.patch",
+"path": "components/security_interstitials/core/browser/resources/interstitial_large.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 489,
+"name": "components-security_interstitials-core-browser-resources-interstitial_large_without_promo.html.patch",
+"path": "components/security_interstitials/core/browser/resources/interstitial_large_without_promo.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 490,
+"name": "components-sessions-BUILD.gn.patch",
+"path": "components/sessions/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 491,
+"name": "components-sessions-content-content_serialized_navigation_builder.cc.patch",
+"path": "components/sessions/content/content_serialized_navigation_builder.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 492,
+"name": "components-sessions-core-serialized_navigation_entry.cc.patch",
+"path": "components/sessions/core/serialized_navigation_entry.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 493,
+"name": "components-signin-internal-identity_manager-BUILD.gn.patch",
+"path": "components/signin/internal/identity_manager/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 494,
+"name": "components-signin-public-base-session_binding_utils.cc.patch",
+"path": "components/signin/public/base/session_binding_utils.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 495,
+"name": "components-strings-BUILD.gn.patch",
+"path": "components/strings/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 496,
+"name": "components-sync-base-BUILD.gn.patch",
+"path": "components/sync/base/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 497,
+"name": "components-sync-engine-BUILD.gn.patch",
+"path": "components/sync/engine/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 498,
+"name": "components-sync-engine-data_type_worker.h.patch",
+"path": "components/sync/engine/data_type_worker.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 499,
+"name": "components-sync-engine-sync_scheduler_impl.cc.patch",
+"path": "components/sync/engine/sync_scheduler_impl.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 500,
+"name": "components-sync-engine-syncer_proto_util.cc.patch",
+"path": "components/sync/engine/syncer_proto_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 501,
+"name": "components-sync-protocol-device_info_specifics.proto.patch",
+"path": "components/sync/protocol/device_info_specifics.proto",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 502,
+"name": "components-sync-protocol-proto_visitors.h.patch",
+"path": "components/sync/protocol/proto_visitors.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 503,
+"name": "components-sync-protocol-protocol_sources.gni.patch",
+"path": "components/sync/protocol/protocol_sources.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 504,
+"name": "components-sync-service-BUILD.gn.patch",
+"path": "components/sync/service/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 505,
+"name": "components-sync-service-sync_service_impl.h.patch",
+"path": "components/sync/service/sync_service_impl.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 506,
+"name": "components-sync-service-sync_stopped_reporter.h.patch",
+"path": "components/sync/service/sync_stopped_reporter.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 507,
+"name": "components-sync-service-sync_user_settings_impl.cc.patch",
+"path": "components/sync/service/sync_user_settings_impl.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 508,
+"name": "components-sync_device_info-device_info.cc.patch",
+"path": "components/sync_device_info/device_info.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 509,
+"name": "components-sync_device_info-device_info.h.patch",
+"path": "components/sync_device_info/device_info.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 510,
+"name": "components-sync_device_info-device_info_sync_bridge.cc.patch",
+"path": "components/sync_device_info/device_info_sync_bridge.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 511,
+"name": "components-sync_device_info-device_info_sync_bridge.h.patch",
+"path": "components/sync_device_info/device_info_sync_bridge.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 512,
+"name": "components-sync_preferences-BUILD.gn.patch",
+"path": "components/sync_preferences/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 513,
+"name": "components-sync_sessions-synced_session.cc.patch",
+"path": "components/sync_sessions/synced_session.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 514,
+"name": "components-system_media_controls-linux-system_media_controls_linux.cc.patch",
+"path": "components/system_media_controls/linux/system_media_controls_linux.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 515,
+"name": "components-tabs-public-tab_collection.h.patch",
+"path": "components/tabs/public/tab_collection.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 516,
+"name": "components-themes-ntp_background_service.h.patch",
+"path": "components/themes/ntp_background_service.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 517,
+"name": "components-translate-content-renderer-translate_agent.cc.patch",
+"path": "components/translate/content/renderer/translate_agent.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 518,
+"name": "components-translate-core-common-BUILD.gn.patch",
+"path": "components/translate/core/common/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 519,
+"name": "components-unexportable_keys-mojom-unexportable_keys_mojom_traits.cc.patch",
+"path": "components/unexportable_keys/mojom/unexportable_keys_mojom_traits.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 520,
+"name": "components-update_client-BUILD.gn.patch",
+"path": "components/update_client/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 521,
+"name": "components-update_client-pipeline.cc.patch",
+"path": "components/update_client/pipeline.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 522,
+"name": "components-user_data_importer-common-importer_data_types.h.patch",
+"path": "components/user_data_importer/common/importer_data_types.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 523,
+"name": "components-vector_icons-aggregate_vector_icons.py.patch",
+"path": "components/vector_icons/aggregate_vector_icons.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 524,
+"name": "components-vector_icons-vector_icons.gni.patch",
+"path": "components/vector_icons/vector_icons.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 525,
+"name": "components-web_app_resources-web_app_error_page.html.patch",
+"path": "components/web_app_resources/web_app_error_page.html",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 526,
+"name": "components-web_modal-web_contents_modal_dialog_manager.cc.patch",
+"path": "components/web_modal/web_contents_modal_dialog_manager.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 527,
+"name": "components-webapps-browser-BUILD.gn.patch",
+"path": "components/webapps/browser/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 528,
+"name": "components-webui-version-resources-about_version.css.patch",
+"path": "components/webui/version/resources/about_version.css",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 529,
+"name": "content-app_shim_remote_cocoa-render_widget_host_view_cocoa.mm.patch",
+"path": "content/app_shim_remote_cocoa/render_widget_host_view_cocoa.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 530,
+"name": "content-browser-BUILD.gn.patch",
+"path": "content/browser/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 531,
+"name": "content-browser-browsing_data-browsing_data_filter_builder_impl.cc.patch",
+"path": "content/browser/browsing_data/browsing_data_filter_builder_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 532,
+"name": "content-browser-devtools-protocol_config.json.patch",
+"path": "content/browser/devtools/protocol_config.json",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 533,
+"name": "content-browser-gpu-gpu_internals_ui.cc.patch",
+"path": "content/browser/gpu/gpu_internals_ui.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 534,
+"name": "content-browser-host_zoom_map_impl.cc.patch",
+"path": "content/browser/host_zoom_map_impl.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 535,
+"name": "content-browser-loader-reconnectable_url_loader_factory.cc.patch",
+"path": "content/browser/loader/reconnectable_url_loader_factory.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 536,
+"name": "content-browser-renderer_host-clipboard_host_impl.cc.patch",
+"path": "content/browser/renderer_host/clipboard_host_impl.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 537,
+"name": "content-browser-renderer_host-navigation_controller_impl.cc.patch",
+"path": "content/browser/renderer_host/navigation_controller_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 538,
+"name": "content-browser-renderer_host-navigation_request.cc.patch",
+"path": "content/browser/renderer_host/navigation_request.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 539,
+"name": "content-browser-renderer_host-render_frame_host_impl.cc.patch",
+"path": "content/browser/renderer_host/render_frame_host_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 540,
+"name": "content-browser-resources-gpu-browser_bridge.ts.patch",
+"path": "content/browser/resources/gpu/browser_bridge.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 541,
+"name": "content-browser-resources-gpu-info_view.ts.patch",
+"path": "content/browser/resources/gpu/info_view.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 542,
+"name": "content-browser-web_contents-web_contents_impl.cc.patch",
+"path": "content/browser/web_contents/web_contents_impl.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 543,
+"name": "content-common-BUILD.gn.patch",
+"path": "content/common/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 544,
+"name": "content-common-frame.mojom.patch",
+"path": "content/common/frame.mojom",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 545,
+"name": "content-public-browser-BUILD.gn.patch",
+"path": "content/public/browser/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 546,
+"name": "content-public-browser-browser_main_parts.h.patch",
+"path": "content/public/browser/browser_main_parts.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 547,
+"name": "content-public-browser-web_ui_browser_interface_broker_registry.h.patch",
+"path": "content/public/browser/web_ui_browser_interface_broker_registry.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 548,
+"name": "content-renderer-render_frame_impl.cc.patch",
+"path": "content/renderer/render_frame_impl.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 549,
+"name": "crypto-aead.cc.patch",
+"path": "crypto/aead.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 550,
+"name": "crypto-obsolete-md5.h.patch",
+"path": "crypto/obsolete/md5.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 551,
+"name": "crypto-unexportable_key_metrics.cc.patch",
+"path": "crypto/unexportable_key_metrics.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 552,
+"name": "crypto-unexportable_key_software_unsecure.cc.patch",
+"path": "crypto/unexportable_key_software_unsecure.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 553,
+"name": "extensions-browser-api-socket-tcp_socket.cc.patch",
+"path": "extensions/browser/api/socket/tcp_socket.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 554,
+"name": "extensions-browser-api-web_request-extension_web_request_event_router.cc.patch",
+"path": "extensions/browser/api/web_request/extension_web_request_event_router.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 555,
+"name": "extensions-browser-extension_creator.cc.patch",
+"path": "extensions/browser/extension_creator.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 556,
+"name": "extensions-common-manifest_handlers-manifest_url_handlers.cc.patch",
+"path": "extensions/common/manifest_handlers/manifest_url_handlers.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 557,
+"name": "extensions-renderer-native_extension_bindings_system.h.patch",
+"path": "extensions/renderer/native_extension_bindings_system.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 558,
+"name": "ios-build-bots-scripts-iossim_util.py.patch",
+"path": "ios/build/bots/scripts/iossim_util.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 559,
+"name": "ios-build-bots-scripts-test_runner.py.patch",
+"path": "ios/build/bots/scripts/test_runner.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 560,
+"name": "ios-chrome-app-BUILD.gn.patch",
+"path": "ios/chrome/app/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 561,
+"name": "ios-chrome-browser-flags-BUILD.gn.patch",
+"path": "ios/chrome/browser/flags/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 562,
+"name": "ios-chrome-browser-flags-about_flags.mm.patch",
+"path": "ios/chrome/browser/flags/about_flags.mm",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 563,
+"name": "ios-chrome-browser-net-model-BUILD.gn.patch",
+"path": "ios/chrome/browser/net/model/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 564,
+"name": "ios-chrome-browser-net-model-ios_chrome_network_delegate.h.patch",
+"path": "ios/chrome/browser/net/model/ios_chrome_network_delegate.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 565,
+"name": "ios-chrome-browser-policy-model-profile_policy_connector.mm.patch",
+"path": "ios/chrome/browser/policy/model/profile_policy_connector.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 566,
+"name": "ios-chrome-browser-shared-model-prefs-browser_prefs.mm.patch",
+"path": "ios/chrome/browser/shared/model/prefs/browser_prefs.mm",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 567,
+"name": "ios-chrome-browser-sync-model-sync_service_factory.mm.patch",
+"path": "ios/chrome/browser/sync/model/sync_service_factory.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 568,
+"name": "ios-chrome-common-ui-favicon-favicon_attributes.h.patch",
+"path": "ios/chrome/common/ui/favicon/favicon_attributes.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 569,
+"name": "ios-web-public-test-BUILD.gn.patch",
+"path": "ios/web/public/test/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 570,
+"name": "ios-web-webui-url_data_manager_ios_backend.mm.patch",
+"path": "ios/web/webui/url_data_manager_ios_backend.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 571,
+"name": "ios-web_view-framework-BUILD.gn.patch",
+"path": "ios/web_view/framework/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 572,
+"name": "media-audio-pulse-pulse_util.cc.patch",
+"path": "media/audio/pulse/pulse_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 573,
+"name": "mojo-public-tools-bindings-checks-mojom_attributes_check.py.patch",
+"path": "mojo/public/tools/bindings/checks/mojom_attributes_check.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 574,
+"name": "mojo-public-tools-mojom-mojom_parser.py.patch",
+"path": "mojo/public/tools/mojom/mojom_parser.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 575,
+"name": "net-BUILD.gn.patch",
+"path": "net/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 576,
+"name": "net-base-BUILD.gn.patch",
+"path": "net/base/BUILD.gn",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 577,
+"name": "net-base-proxy_server.cc.patch",
+"path": "net/base/proxy_server.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 578,
+"name": "net-cookies-canonical_cookie.cc.patch",
+"path": "net/cookies/canonical_cookie.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 579,
+"name": "net-cookies-cookie_deletion_info.h.patch",
+"path": "net/cookies/cookie_deletion_info.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 580,
+"name": "net-cookies-cookie_monster.cc.patch",
+"path": "net/cookies/cookie_monster.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 581,
+"name": "net-cookies-cookie_monster.h.patch",
+"path": "net/cookies/cookie_monster.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 582,
+"name": "net-cookies-cookie_monster_change_dispatcher.cc.patch",
+"path": "net/cookies/cookie_monster_change_dispatcher.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 583,
+"name": "net-cookies-cookie_monster_change_dispatcher.h.patch",
+"path": "net/cookies/cookie_monster_change_dispatcher.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 584,
+"name": "net-cookies-cookie_monster_unittest.cc.patch",
+"path": "net/cookies/cookie_monster_unittest.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 585,
+"name": "net-device_bound_sessions-session_binding_utils.cc.patch",
+"path": "net/device_bound_sessions/session_binding_utils.cc",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 586,
+"name": "net-dns-BUILD.gn.patch",
+"path": "net/dns/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 587,
+"name": "net-dns-host_cache.cc.patch",
+"path": "net/dns/host_cache.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 588,
+"name": "net-dns-host_resolver_manager_job.cc.patch",
+"path": "net/dns/host_resolver_manager_job.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 589,
+"name": "net-http-transport_security_state.cc.patch",
+"path": "net/http/transport_security_state.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 590,
+"name": "net-proxy_resolution-configured_proxy_resolution_service.cc.patch",
+"path": "net/proxy_resolution/configured_proxy_resolution_service.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 591,
+"name": "net-socket-socks5_client_socket.cc.patch",
+"path": "net/socket/socks5_client_socket.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 592,
+"name": "net-socket-socks5_client_socket.h.patch",
+"path": "net/socket/socks5_client_socket.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 593,
+"name": "net-socket-socks_connect_job.cc.patch",
+"path": "net/socket/socks_connect_job.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 594,
+"name": "remoting-host-installer-linux-installer.include.patch",
+"path": "remoting/host/installer/linux/installer.include",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 595,
+"name": "sandbox-policy-win-sandbox_win.cc.patch",
+"path": "sandbox/policy/win/sandbox_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 596,
+"name": "sandbox-win-BUILD.gn.patch",
+"path": "sandbox/win/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 597,
+"name": "services-network-BUILD.gn.patch",
+"path": "services/network/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 598,
+"name": "services-network-cookie_manager.cc.patch",
+"path": "services/network/cookie_manager.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 599,
+"name": "services-network-cors-cors_url_loader.cc.patch",
+"path": "services/network/cors/cors_url_loader.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 600,
+"name": "services-network-oblivious_http_request_handler.cc.patch",
+"path": "services/network/oblivious_http_request_handler.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 601,
+"name": "services-network-public-cpp-BUILD.gn.patch",
+"path": "services/network/public/cpp/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 602,
+"name": "services-network-public-cpp-header_util.cc.patch",
+"path": "services/network/public/cpp/header_util.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 603,
+"name": "services-network-public-cpp-network_param_mojom_traits.cc.patch",
+"path": "services/network/public/cpp/network_param_mojom_traits.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 604,
+"name": "services-network-public-cpp-network_param_mojom_traits.h.patch",
+"path": "services/network/public/cpp/network_param_mojom_traits.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 605,
+"name": "services-network-public-cpp-permissions_policy-permissions_policy_features.json5.patch",
+"path": "services/network/public/cpp/permissions_policy/permissions_policy_features.json5",
+"truth": "dropped",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 606,
+"name": "services-network-resolve_host_request.cc.patch",
+"path": "services/network/resolve_host_request.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 607,
+"name": "services-preferences-tracked-BUILD.gn.patch",
+"path": "services/preferences/tracked/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 608,
+"name": "services-preferences-tracked-device_id_win.cc.patch",
+"path": "services/preferences/tracked/device_id_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 609,
+"name": "testing-xvfb.py.patch",
+"path": "testing/xvfb.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 610,
+"name": "third_party-android_deps-autorolled-BUILD.gn.patch",
+"path": "third_party/android_deps/autorolled/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 611,
+"name": "third_party-blink-common-BUILD.gn.patch",
+"path": "third_party/blink/common/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 612,
+"name": "third_party-blink-common-client_hints-client_hints.cc.patch",
+"path": "third_party/blink/common/client_hints/client_hints.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 613,
+"name": "third_party-blink-common-permissions-permission_utils.cc.patch",
+"path": "third_party/blink/common/permissions/permission_utils.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 614,
+"name": "third_party-blink-public-common-BUILD.gn.patch",
+"path": "third_party/blink/public/common/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 615,
+"name": "third_party-blink-public-mojom-BUILD.gn.patch",
+"path": "third_party/blink/public/mojom/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 616,
+"name": "third_party-blink-renderer-BUILD.gn.patch",
+"path": "third_party/blink/renderer/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 617,
+"name": "third_party-blink-renderer-bindings-BUILD.gn.patch",
+"path": "third_party/blink/renderer/bindings/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 618,
+"name": "third_party-blink-renderer-bindings-core-v8-referrer_script_info.cc.patch",
+"path": "third_party/blink/renderer/bindings/core/v8/referrer_script_info.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 619,
+"name": "third_party-blink-renderer-bindings-core-v8-referrer_script_info.h.patch",
+"path": "third_party/blink/renderer/bindings/core/v8/referrer_script_info.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 620,
+"name": "third_party-blink-renderer-bindings-core-v8-to_v8_traits.h.patch",
+"path": "third_party/blink/renderer/bindings/core/v8/to_v8_traits.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 621,
+"name": "third_party-blink-renderer-bindings-core-v8-v8_script_runner.cc.patch",
+"path": "third_party/blink/renderer/bindings/core/v8/v8_script_runner.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 622,
+"name": "third_party-blink-renderer-bindings-generated_in_modules.gni.patch",
+"path": "third_party/blink/renderer/bindings/generated_in_modules.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 623,
+"name": "third_party-blink-renderer-bindings-idl_in_modules.gni.patch",
+"path": "third_party/blink/renderer/bindings/idl_in_modules.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 624,
+"name": "third_party-blink-renderer-bindings-scripts-bind_gen-interface.py.patch",
+"path": "third_party/blink/renderer/bindings/scripts/bind_gen/interface.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 625,
+"name": "third_party-blink-renderer-bindings-scripts-bind_gen-task_queue.py.patch",
+"path": "third_party/blink/renderer/bindings/scripts/bind_gen/task_queue.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 626,
+"name": "third_party-blink-renderer-bindings-scripts-web_idl-composition_parts.py.patch",
+"path": "third_party/blink/renderer/bindings/scripts/web_idl/composition_parts.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 627,
+"name": "third_party-blink-renderer-bindings-scripts-web_idl-idl_compiler.py.patch",
+"path": "third_party/blink/renderer/bindings/scripts/web_idl/idl_compiler.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 628,
+"name": "third_party-blink-renderer-build-scripts-make_instrumenting_probes.py.patch",
+"path": "third_party/blink/renderer/build/scripts/make_instrumenting_probes.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 629,
+"name": "third_party-blink-renderer-core-BUILD.gn.patch",
+"path": "third_party/blink/renderer/core/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 630,
+"name": "third_party-blink-renderer-core-dom-document.cc.patch",
+"path": "third_party/blink/renderer/core/dom/document.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 631,
+"name": "third_party-blink-renderer-core-dom-events-event_dispatcher.cc.patch",
+"path": "third_party/blink/renderer/core/dom/events/event_dispatcher.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 632,
+"name": "third_party-blink-renderer-core-dom-events-event_target.cc.patch",
+"path": "third_party/blink/renderer/core/dom/events/event_target.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 633,
+"name": "third_party-blink-renderer-core-editing-commands-clipboard_commands.cc.patch",
+"path": "third_party/blink/renderer/core/editing/commands/clipboard_commands.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 634,
+"name": "third_party-blink-renderer-core-frame-cached_permission_status.cc.patch",
+"path": "third_party/blink/renderer/core/frame/cached_permission_status.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 635,
+"name": "third_party-blink-renderer-core-frame-dom_window.h.patch",
+"path": "third_party/blink/renderer/core/frame/dom_window.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 636,
+"name": "third_party-blink-renderer-core-frame-local_dom_window.cc.patch",
+"path": "third_party/blink/renderer/core/frame/local_dom_window.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 637,
+"name": "third_party-blink-renderer-core-frame-navigator_device_memory.idl.patch",
+"path": "third_party/blink/renderer/core/frame/navigator_device_memory.idl",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 638,
+"name": "third_party-blink-renderer-core-html-canvas-canvas_async_blob_creator.cc.patch",
+"path": "third_party/blink/renderer/core/html/canvas/canvas_async_blob_creator.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 639,
+"name": "third_party-blink-renderer-core-html-canvas-html_canvas_element.cc.patch",
+"path": "third_party/blink/renderer/core/html/canvas/html_canvas_element.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 640,
+"name": "third_party-blink-renderer-core-html-canvas-html_canvas_element.h.patch",
+"path": "third_party/blink/renderer/core/html/canvas/html_canvas_element.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 641,
+"name": "third_party-blink-renderer-core-html-canvas-html_canvas_element.idl.patch",
+"path": "third_party/blink/renderer/core/html/canvas/html_canvas_element.idl",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 642,
+"name": "third_party-blink-renderer-core-html-media-autoplay_policy.cc.patch",
+"path": "third_party/blink/renderer/core/html/media/autoplay_policy.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 643,
+"name": "third_party-blink-renderer-core-loader-frame_fetch_context.cc.patch",
+"path": "third_party/blink/renderer/core/loader/frame_fetch_context.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 644,
+"name": "third_party-blink-renderer-core-loader-mixed_content_checker.cc.patch",
+"path": "third_party/blink/renderer/core/loader/mixed_content_checker.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 645,
+"name": "third_party-blink-renderer-core-loader-mixed_content_checker.h.patch",
+"path": "third_party/blink/renderer/core/loader/mixed_content_checker.h",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 646,
+"name": "third_party-blink-renderer-core-loader-modulescript-module_script_loader.cc.patch",
+"path": "third_party/blink/renderer/core/loader/modulescript/module_script_loader.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 647,
+"name": "third_party-blink-renderer-core-loader-modulescript-module_tree_linker.cc.patch",
+"path": "third_party/blink/renderer/core/loader/modulescript/module_tree_linker.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 648,
+"name": "third_party-blink-renderer-core-probe-BUILD.gn.patch",
+"path": "third_party/blink/renderer/core/probe/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 649,
+"name": "third_party-blink-renderer-core-scheduler-scheduled_action.cc.patch",
+"path": "third_party/blink/renderer/core/scheduler/scheduled_action.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 650,
+"name": "third_party-blink-renderer-core-script-dynamic_module_resolver.cc.patch",
+"path": "third_party/blink/renderer/core/script/dynamic_module_resolver.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 651,
+"name": "third_party-blink-renderer-core-script-html_parser_script_runner.cc.patch",
+"path": "third_party/blink/renderer/core/script/html_parser_script_runner.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 652,
+"name": "third_party-blink-renderer-core-script-script_loader.cc.patch",
+"path": "third_party/blink/renderer/core/script/script_loader.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 653,
+"name": "third_party-blink-renderer-modules-BUILD.gn.patch",
+"path": "third_party/blink/renderer/modules/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 654,
+"name": "third_party-blink-renderer-modules-canvas-canvas2d-base_rendering_context_2d.cc.patch",
+"path": "third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 655,
+"name": "third_party-blink-renderer-modules-canvas-canvas2d-base_rendering_context_2d.idl.patch",
+"path": "third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.idl",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 656,
+"name": "third_party-blink-renderer-modules-canvas-canvas2d-canvas_2d_recorder_context.idl.patch",
+"path": "third_party/blink/renderer/modules/canvas/canvas2d/canvas_2d_recorder_context.idl",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 657,
+"name": "third_party-blink-renderer-modules-encryptedmedia-navigator_request_media_key_system_access.cc.patch",
+"path": "third_party/blink/renderer/modules/encryptedmedia/navigator_request_media_key_system_access.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 658,
+"name": "third_party-blink-renderer-modules-mediastream-media_devices.cc.patch",
+"path": "third_party/blink/renderer/modules/mediastream/media_devices.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 659,
+"name": "third_party-blink-renderer-modules-permissions-BUILD.gn.patch",
+"path": "third_party/blink/renderer/modules/permissions/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 660,
+"name": "third_party-blink-renderer-modules-plugins-dom_plugin_array.cc.patch",
+"path": "third_party/blink/renderer/modules/plugins/dom_plugin_array.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 661,
+"name": "third_party-blink-renderer-modules-webaudio-analyser_handler.cc.patch",
+"path": "third_party/blink/renderer/modules/webaudio/analyser_handler.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 662,
+"name": "third_party-blink-renderer-modules-webaudio-audio_buffer.cc.patch",
+"path": "third_party/blink/renderer/modules/webaudio/audio_buffer.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 663,
+"name": "third_party-blink-renderer-modules-webaudio-audio_buffer.h.patch",
+"path": "third_party/blink/renderer/modules/webaudio/audio_buffer.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 664,
+"name": "third_party-blink-renderer-modules-webaudio-audio_buffer.idl.patch",
+"path": "third_party/blink/renderer/modules/webaudio/audio_buffer.idl",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 665,
+"name": "third_party-blink-renderer-modules-webaudio-realtime_analyser.cc.patch",
+"path": "third_party/blink/renderer/modules/webaudio/realtime_analyser.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 666,
+"name": "third_party-blink-renderer-modules-webgl-webgl2_rendering_context_base.cc.patch",
+"path": "third_party/blink/renderer/modules/webgl/webgl2_rendering_context_base.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 667,
+"name": "third_party-blink-renderer-modules-webgl-webgl_rendering_context_base.cc.patch",
+"path": "third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 668,
+"name": "third_party-blink-renderer-modules-websockets-websocket_channel_impl.h.patch",
+"path": "third_party/blink/renderer/modules/websockets/websocket_channel_impl.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 669,
+"name": "third_party-blink-renderer-platform-BUILD.gn.patch",
+"path": "third_party/blink/renderer/platform/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 670,
+"name": "third_party-blink-renderer-platform-bindings-idl_member_installer.h.patch",
+"path": "third_party/blink/renderer/platform/bindings/idl_member_installer.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 671,
+"name": "third_party-blink-renderer-platform-fonts-font_fallback_list.cc.patch",
+"path": "third_party/blink/renderer/platform/fonts/font_fallback_list.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 672,
+"name": "third_party-blink-renderer-platform-runtime_enabled_features.json5.patch",
+"path": "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 673,
+"name": "third_party-blink-renderer-platform-runtime_enabled_features.override.json5.patch",
+"path": "third_party/blink/renderer/platform/runtime_enabled_features.override.json5",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 674,
+"name": "third_party-crashpad-crashpad-snapshot-win-process_snapshot_win.cc.patch",
+"path": "third_party/crashpad/crashpad/snapshot/win/process_snapshot_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 675,
+"name": "third_party-crashpad-crashpad-util-net-http_transport_win.cc.patch",
+"path": "third_party/crashpad/crashpad/util/net/http_transport_win.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 676,
+"name": "third_party-expat-BUILD.gn.patch",
+"path": "third_party/expat/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 677,
+"name": "third_party-inspector_protocol-pdl.py.patch",
+"path": "third_party/inspector_protocol/pdl.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 678,
+"name": "third_party-libaddressinput-chromium-chrome_metadata_source.cc.patch",
+"path": "third_party/libaddressinput/chromium/chrome_metadata_source.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 679,
+"name": "third_party-libwebp-visibility.gni.patch",
+"path": "third_party/libwebp/visibility.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 680,
+"name": "third_party-lit-v3_0-BUILD.gn.patch",
+"path": "third_party/lit/v3_0/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 681,
+"name": "third_party-polymer-v3_0-BUILD.gn.patch",
+"path": "third_party/polymer/v3_0/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 682,
+"name": "third_party-rust-aho_corasick-v1-BUILD.gn.patch",
+"path": "third_party/rust/aho_corasick/v1/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 683,
+"name": "third_party-rust-bitflags-v2-BUILD.gn.patch",
+"path": "third_party/rust/bitflags/v2/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 684,
+"name": "third_party-rust-hex-v0_4-BUILD.gn.patch",
+"path": "third_party/rust/hex/v0_4/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 685,
+"name": "third_party-rust-regex_automata-v0_4-BUILD.gn.patch",
+"path": "third_party/rust/regex_automata/v0_4/BUILD.gn",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 686,
+"name": "third_party-rust-serde-v1-BUILD.gn.patch",
+"path": "third_party/rust/serde/v1/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 687,
+"name": "third_party-rust-serde_json_lenient-v0_2-wrapper-BUILD.gn.patch",
+"path": "third_party/rust/serde_json_lenient/v0_2/wrapper/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 688,
+"name": "third_party-rust-serde_json_lenient-v0_2-wrapper-lib.rs.patch",
+"path": "third_party/rust/serde_json_lenient/v0_2/wrapper/lib.rs",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 689,
+"name": "third_party-rust-serde_json_lenient-v0_2-wrapper-visitor.rs.patch",
+"path": "third_party/rust/serde_json_lenient/v0_2/wrapper/visitor.rs",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 690,
+"name": "third_party-rust-syn-v2-BUILD.gn.patch",
+"path": "third_party/rust/syn/v2/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 691,
+"name": "third_party-search_engines_data-BUILD.gn.patch",
+"path": "third_party/search_engines_data/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 692,
+"name": "third_party-widevine-cdm-widevine.gni.patch",
+"path": "third_party/widevine/cdm/widevine.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 693,
+"name": "tools-binary_size-libsupersize-archive.py.patch",
+"path": "tools/binary_size/libsupersize/archive.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 694,
+"name": "tools-clang-pylib-clang-compile_db.py.patch",
+"path": "tools/clang/pylib/clang/compile_db.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 695,
+"name": "tools-clang-scripts-update.py.patch",
+"path": "tools/clang/scripts/update.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 696,
+"name": "tools-crates-gnrt-gen.rs.patch",
+"path": "tools/crates/gnrt/gen.rs",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 697,
+"name": "tools-crates-gnrt-lib-paths.rs.patch",
+"path": "tools/crates/gnrt/lib/paths.rs",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 698,
+"name": "tools-crates-gnrt-lib-readme.rs.patch",
+"path": "tools/crates/gnrt/lib/readme.rs",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 699,
+"name": "tools-crates-gnrt-vendor.rs.patch",
+"path": "tools/crates/gnrt/vendor.rs",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 700,
+"name": "tools-git-move_source_file.py.patch",
+"path": "tools/git/move_source_file.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 701,
+"name": "tools-grit-grit-gather-policy_json.py.patch",
+"path": "tools/grit/grit/gather/policy_json.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 702,
+"name": "tools-grit-grit-tool-build.py.patch",
+"path": "tools/grit/grit/tool/build.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 703,
+"name": "tools-grit-preprocess_if_expr.gni.patch",
+"path": "tools/grit/preprocess_if_expr.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 704,
+"name": "tools-grit-preprocess_if_expr.py.patch",
+"path": "tools/grit/preprocess_if_expr.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 705,
+"name": "tools-gritsettings-BUILD.gn.patch",
+"path": "tools/gritsettings/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 706,
+"name": "tools-gritsettings-resource_ids.spec.patch",
+"path": "tools/gritsettings/resource_ids.spec",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 707,
+"name": "tools-json_schema_compiler-cc_generator.py.patch",
+"path": "tools/json_schema_compiler/cc_generator.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 708,
+"name": "tools-json_schema_compiler-feature_compiler.py.patch",
+"path": "tools/json_schema_compiler/feature_compiler.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 709,
+"name": "tools-json_schema_compiler-idl_schema.py.patch",
+"path": "tools/json_schema_compiler/idl_schema.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 710,
+"name": "tools-json_schema_compiler-test-converted_schemas-developer_private.idl.patch",
+"path": "tools/json_schema_compiler/test/converted_schemas/developer_private.idl",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 711,
+"name": "tools-json_to_struct-json_to_struct.gni.patch",
+"path": "tools/json_to_struct/json_to_struct.gni",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 712,
+"name": "tools-licenses-licenses.py.patch",
+"path": "tools/licenses/licenses.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 713,
+"name": "tools-metrics-histograms-metadata-page-histograms.xml.patch",
+"path": "tools/metrics/histograms/metadata/page/histograms.xml",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 714,
+"name": "tools-metrics-histograms-metadata-permissions-histograms.xml.patch",
+"path": "tools/metrics/histograms/metadata/permissions/histograms.xml",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 715,
+"name": "tools-perf-benchmarks-system_health.py.patch",
+"path": "tools/perf/benchmarks/system_health.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 716,
+"name": "tools-perf-core-perfetto_binary_roller-binary_deps.json.patch",
+"path": "tools/perf/core/perfetto_binary_roller/binary_deps.json",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 717,
+"name": "tools-perf-core-results_dashboard.py.patch",
+"path": "tools/perf/core/results_dashboard.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 718,
+"name": "tools-perf-core-services-dashboard_service.py.patch",
+"path": "tools/perf/core/services/dashboard_service.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 719,
+"name": "tools-perf-page_sets-system_health-story_tags.py.patch",
+"path": "tools/perf/page_sets/system_health/story_tags.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 720,
+"name": "tools-perf-process_perf_results.py.patch",
+"path": "tools/perf/process_perf_results.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 721,
+"name": "tools-polymer-css_to_wrapper.py.patch",
+"path": "tools/polymer/css_to_wrapper.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 722,
+"name": "tools-polymer-html_to_wrapper.py.patch",
+"path": "tools/polymer/html_to_wrapper.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 723,
+"name": "tools-resources-generate_resource_allowlist.py.patch",
+"path": "tools/resources/generate_resource_allowlist.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 724,
+"name": "tools-symsrc-source_index.py.patch",
+"path": "tools/symsrc/source_index.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 725,
+"name": "tools-typescript-ts_library.gni.patch",
+"path": "tools/typescript/ts_library.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 726,
+"name": "tools-typescript-ts_library.py.patch",
+"path": "tools/typescript/ts_library.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 727,
+"name": "tools-typescript-tsconfig_base.json.patch",
+"path": "tools/typescript/tsconfig_base.json",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 728,
+"name": "tools-web_dev_style-eslint.py.patch",
+"path": "tools/web_dev_style/eslint.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 729,
+"name": "tools-win-update_idl.py.patch",
+"path": "tools/win/update_idl.py",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 730,
+"name": "ui-accessibility-platform-ax_platform_node_cocoa.mm.patch",
+"path": "ui/accessibility/platform/ax_platform_node_cocoa.mm",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 731,
+"name": "ui-base-BUILD.gn.patch",
+"path": "ui/base/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 732,
+"name": "ui-base-accelerators-accelerator.cc.patch",
+"path": "ui/base/accelerators/accelerator.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 733,
+"name": "ui-base-clipboard-clipboard_ozone.cc.patch",
+"path": "ui/base/clipboard/clipboard_ozone.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 734,
+"name": "ui-base-l10n-l10n_util_mac_bridge.h.patch",
+"path": "ui/base/l10n/l10n_util_mac_bridge.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 735,
+"name": "ui-color-BUILD.gn.patch",
+"path": "ui/color/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 736,
+"name": "ui-color-color_id.h.patch",
+"path": "ui/color/color_id.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 737,
+"name": "ui-gfx-image-image_skia.cc.patch",
+"path": "ui/gfx/image/image_skia.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 738,
+"name": "ui-views-accessibility-accessibility_paint_checks.cc.patch",
+"path": "ui/views/accessibility/accessibility_paint_checks.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 739,
+"name": "ui-views-controls-menu-menu_item_view.cc.patch",
+"path": "ui/views/controls/menu/menu_item_view.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 740,
+"name": "ui-views-controls-menu-menu_separator.cc.patch",
+"path": "ui/views/controls/menu/menu_separator.cc",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 741,
+"name": "ui-views-view.h.patch",
+"path": "ui/views/view.h",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 742,
+"name": "ui-views-widget-desktop_aura-desktop_native_widget_aura.cc.patch",
+"path": "ui/views/widget/desktop_aura/desktop_native_widget_aura.cc",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 743,
+"name": "ui-webui-resources-BUILD.gn.patch",
+"path": "ui/webui/resources/BUILD.gn",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 744,
+"name": "ui-webui-resources-cr_components-history_embeddings-history_embeddings.html.ts.patch",
+"path": "ui/webui/resources/cr_components/history_embeddings/history_embeddings.html.ts",
+"truth": "rebased",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 745,
+"name": "ui-webui-resources-cr_elements-BUILD.gn.patch",
+"path": "ui/webui/resources/cr_elements/BUILD.gn",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 746,
+"name": "ui-webui-resources-cr_elements-cr_dialog-cr_dialog.ts.patch",
+"path": "ui/webui/resources/cr_elements/cr_dialog/cr_dialog.ts",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 747,
+"name": "ui-webui-resources-css-md_colors.css.patch",
+"path": "ui/webui/resources/css/md_colors.css",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 748,
+"name": "ui-webui-resources-js-ios-mojo_api.js.patch",
+"path": "ui/webui/resources/js/ios/mojo_api.js",
+"truth": "dropped",
+"git": "refused",
+"merge": "conflict",
+"oldEqNew": false
+},
+{
+"id": 749,
+"name": "ui-webui-resources-tools-build_webui.gni.patch",
+"path": "ui/webui/resources/tools/build_webui.gni",
+"truth": "rebased",
+"git": "refused",
+"merge": "clean",
+"oldEqNew": false
+},
+{
+"id": 750,
+"name": "ui-webui-resources-tools-bundle_js.gni.patch",
+"path": "ui/webui/resources/tools/bundle_js.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 751,
+"name": "ui-webui-resources-tools-bundle_js_excludes.gni.patch",
+"path": "ui/webui/resources/tools/bundle_js_excludes.gni",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": true
+},
+{
+"id": 752,
+"name": "ui-webui-resources-tools-minify_js.py.patch",
+"path": "ui/webui/resources/tools/minify_js.py",
+"truth": "rebased",
+"git": "ok",
+"merge": "clean",
+"oldEqNew": false
+}
+]

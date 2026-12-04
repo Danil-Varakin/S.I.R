@@ -1,7 +1,7 @@
 import type { Hunk } from './ast.ts';
 import type { MatchMarks } from './matcher.ts';
 import type { Edit } from './patcher.ts';
-import type { SourceMap } from '../lang/source-map.ts';
+import type { LanguageAdapter, SourceMap } from '../lang/source-map.ts';
 
 export interface Reindented {
   readonly edit: Edit;
@@ -9,7 +9,7 @@ export interface Reindented {
   readonly shift: number;
 }
 
-export function reindent(source: string, edit: Edit, hunk: Hunk, marks: MatchMarks, map: SourceMap): Reindented {
+export function reindent(source: string, edit: Edit, hunk: Hunk, marks: MatchMarks, map: SourceMap, adapter: LanguageAdapter): Reindented {
   const same: Reindented = { edit, nested: false, shift: 0 };
   if (edit.start !== edit.end) return same;
   const at = markedStep(hunk);
@@ -19,64 +19,108 @@ export function reindent(source: string, edit: Edit, hunk: Hunk, marks: MatchMar
   const landed = marks.landed.find((l) => l.step === neighbor.step);
   const line = neighbor.literal.line;
   if (landed === undefined || line === undefined) return same;
-  if (/"""|'''/.test(edit.text)) return same;
-
-  let F: string | undefined;
-  let T: string | undefined;
-  if (at.side === 'right') {
-    F = lineIndentAt(source, map.toOriginalPos(landed.pos, 'right'));
-    T = line.opens ? line.indent.first : undefined;
-    const cut = source.lastIndexOf('\n', edit.start - 1) + 1;
-    const written = edit.text.split('\n');
-    if (edit.start > cut && source.slice(cut, edit.start).trim() === '' && written.length >= 2 && written[written.length - 1]!.trim() === '') {
-      T = written[written.length - 1]!;
-    }
-  } else {
-    const end = map.toOriginalPos(landed.pos + landed.len, 'left');
-    F = lineIndentAt(source, end - 1);
-    T = leftTemplateIndent(hunk, marks, map, neighbor.step, source, end - 1);
-  }
-  const file = spacesOnly(F);
-  const base = spacesOnly(T);
-  if (file === undefined || base === undefined || file === base) return same;
+  // the lines of a string over line ends are its text, not code: they stay as written
+  if (adapter.hasMultilineString?.(edit.text) === true) return same;
 
   const parts = edit.text.split('\n');
   const lineStart = source.lastIndexOf('\n', edit.start - 1) + 1;
   const before = source.slice(lineStart, edit.start);
   const insideBlanks = before.trim() === '';
   const startsLine = edit.start === lineStart;
-  const rest = source.slice(edit.end, source.indexOf('\n', edit.end) === -1 ? source.length : source.indexOf('\n', edit.end));
-  const textFollows = rest.trim() !== '';
+  const lineEnd = source.indexOf('\n', edit.end) === -1 ? source.length : source.indexOf('\n', edit.end);
+  const textFollows = source.slice(edit.end, lineEnd).trim() !== '';
+  const last = parts.length - 1;
+  const tail = last >= 1 && parts[last]!.trim() === '' && textFollows;
 
-  const first = parts.findIndex((p, k) => k >= 1 && p.trim() !== '' && (k < parts.length - 1 || !textFollows));
-  const lastBlank = parts.length - 1 >= 1 && parts[parts.length - 1]!.trim() === '' && textFollows;
-  let level: string | undefined;
-  if (parts[0]!.trim() !== '' && (insideBlanks || startsLine)) {
-    if (!startsLine && parts[0]!.length - parts[0]!.trimStart().length !== 0) return same;
-    level = startsLine ? blanks(parts[0]!) : base === undefined ? undefined : ' '.repeat(base);
-  } else if (first !== -1) level = blanks(parts[first]!);
-  else if (lastBlank) level = parts[parts.length - 1]!;
-  if (level === undefined || level.includes('\t') || level.length !== base) return same;
-  const shift = file - base;
+  // the anchor the mark stands by: its indentation in the patch (T) and in the file (F); the line
+  // of the file on the other side of the insertion (other)
+  let T: number | undefined;
+  let F: number | undefined;
+  let other: number | undefined;
+  if (at.side === 'right') {
+    F = spacesOnly(lineIndentAt(source, map.toOriginalPos(landed.pos, 'right')));
+    T = tail && insideBlanks && !startsLine ? spacesOnly(parts[last]!) : line.opens ? spacesOnly(line.indent.first) : undefined;
+    other = indentOfLineBefore(source, lineStart);
+  } else {
+    const end = map.toOriginalPos(landed.pos + landed.len, 'left');
+    F = spacesOnly(lineIndentAt(source, end - 1));
+    T = spacesOnly(leftTemplateIndent(hunk, marks, map, neighbor.step, source, end - 1));
+    other = indentOfLineAfter(source, textFollows ? lineStart : lineEnd + 1);
+  }
+  if (T === undefined || F === undefined || T === F) return same;
 
-  const out: string[] = [];
-  let nested = false;
+  // the lines the payload writes, with their indentation in the patch
+  const lead0 = blanks(parts[0]!).length;
+  const inBlanks = at.side === 'right' && insideBlanks && !startsLine && parts[0]!.trim() !== '';
+  const carried: { k: number; indent: number }[] = [];
   for (const [k, part] of parts.entries()) {
-    const isLast = k === parts.length - 1;
-    const carries = k >= 1 && (part.trim() !== '' || (isLast && textFollows));
-    if (!carries) {
-      out.push(part);
+    if (part.includes('\t') && part.trim() !== '') return same;
+    if (part.trim() === '') continue;
+    if (k === 0) {
+      if (inBlanks) carried.push({ k, indent: T + lead0 });
+      else if (startsLine) carried.push({ k, indent: lead0 });
       continue;
     }
-    if (part.trim() !== '' && blanks(part).length > level.length) nested = true;
-    if (shift > 0) out.push(' '.repeat(shift) + part);
-    else {
-      const gone = -shift;
-      if (!part.startsWith(' '.repeat(gone))) return same;
-      out.push(part.slice(gone));
-    }
+    carried.push({ k, indent: blanks(part).length });
   }
-  return { edit: { ...edit, text: out.join('\n') }, nested, shift };
+  if (carried.length === 0) return same;
+  const L = carried[0]!.indent;
+
+  // Two steps. The payload on the level of its anchor goes where the
+  // anchor stands in the file. Else: the lines of the file on both sides of the insertion on one
+  // level — it goes on that level; on two — the patch decides: the payload is on the side of the
+  // anchor its first line leans to, and takes the level of the file line on that side. The
+  // indentation of the patch is never compared with that of the file.
+  let target: number;
+  if (L === T) target = F;
+  else if (other === F) {
+    if (at.side === 'left' && L > T) return same;
+    target = F;
+  } else if (other !== undefined && Math.sign(L - T) === Math.sign(other - F)) target = other;
+  else return same;
+  const shift = target - L;
+  if (shift === 0) return same;
+
+  const out = [...parts];
+  let nested = false;
+  for (const c of carried) {
+    const extra = c.indent - L;
+    if (extra > 0) nested = true;
+    const indent = target + extra;
+    if (indent < 0) return same;
+    const text = parts[c.k]!.trimStart();
+    if (c.k === 0 && inBlanks) {
+      if (indent < before.length) return same;
+      out[0] = ' '.repeat(indent - before.length) + text;
+    } else out[c.k] = ' '.repeat(indent) + text;
+  }
+  if (tail) out[last] = inBlanks ? before : ' '.repeat(Math.max(0, parts[last]!.length + (F - T)));
+  const text = out.join('\n');
+  if (text === edit.text) return same;
+  return { edit: { ...edit, text }, nested, shift };
+}
+
+function indentOfLineBefore(source: string, lineStart: number): number | undefined {
+  let end = lineStart - 1;
+  while (end > 0) {
+    const start = source.lastIndexOf('\n', end - 1) + 1;
+    const text = source.slice(start, end);
+    if (text.trim() !== '') return spacesOnly(blanks(text));
+    end = start - 1;
+  }
+  return undefined;
+}
+
+function indentOfLineAfter(source: string, from: number): number | undefined {
+  let start = from;
+  while (start < source.length) {
+    const nl = source.indexOf('\n', start);
+    const text = source.slice(start, nl === -1 ? source.length : nl);
+    if (text.trim() !== '') return spacesOnly(blanks(text));
+    if (nl === -1) break;
+    start = nl + 1;
+  }
+  return undefined;
 }
 
 function markedStep(hunk: Hunk): { index: number; side: 'left' | 'right' } | undefined {

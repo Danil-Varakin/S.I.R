@@ -15,31 +15,45 @@ import { applyAll } from '../../../src/core/apply.ts';
 const GOLDEN = join(import.meta.dirname, '..', '..', 'golden');
 
 const SAMPLES = [
-  'objc/generate/test11.mm', 'objc/generate/test15.mm', 'objc/generate/test16.mm', 'objc/generate/test17.mm',
-  'objc/generate/test18.mm', 'objc/generate/test19.mm',
+  'objcpp/generate/test11.mm', 'objcpp/generate/test15.mm', 'objcpp/generate/test16.mm', 'objcpp/generate/test17.mm',
+  'objcpp/generate/test18.mm', 'objcpp/generate/test19.mm',
   'cpp/generate/test88.h', 'cpp/generate/test89.h', 'cpp/generate/test90.h', 'cpp/generate/test91.h',
 ];
 
 const EXPECTED: Record<string, Record<string, string>> = {
+  // the grammar `.mm` is read with (VERSIONING F3): no ERROR in a `.mm`, and the
+  // repeat of objcpp/15 lands where the ObjC grammar answered `AmbiguityError`
+  objcpp: {
+    'objcpp/11': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+    'objcpp/15': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+    'objcpp/16': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+    'objcpp/17': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+    'objcpp/18': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+    'objcpp/19': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+    'cpp/88': 'ERR 1 MISS 1 err% 6 | drift lands | repeat AmbiguityError',
+    'cpp/89': 'ERR 0 MISS 0 err% 0 | drift lands | repeat AmbiguityError',
+    'cpp/90': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+    'cpp/91': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+  },
   objc: {
-    'objc/11': 'ERR 3 MISS 1 err% 20 | drift lands | repeat lands',
-    'objc/15': 'ERR 20 MISS 3 err% 79 | drift lands | repeat AmbiguityError',
-    'objc/16': 'ERR 3 MISS 1 err% 5 | drift lands | repeat lands',
-    'objc/17': 'ERR 10 MISS 2 err% 14 | drift lands | repeat lands',
-    'objc/18': 'ERR 6 MISS 1 err% 6 | drift lands | repeat lands',
-    'objc/19': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
+    'objcpp/11': 'ERR 3 MISS 1 err% 20 | drift lands | repeat lands',
+    'objcpp/15': 'ERR 20 MISS 3 err% 79 | drift lands | repeat AmbiguityError',
+    'objcpp/16': 'ERR 3 MISS 1 err% 5 | drift lands | repeat lands',
+    'objcpp/17': 'ERR 10 MISS 2 err% 14 | drift lands | repeat lands',
+    'objcpp/18': 'ERR 6 MISS 1 err% 6 | drift lands | repeat lands',
+    'objcpp/19': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
     'cpp/88': 'ERR 1 MISS 1 err% 6 | drift lands | repeat AmbiguityError',
     'cpp/89': 'ERR 0 MISS 0 err% 0 | drift lands | repeat AmbiguityError',
     'cpp/90': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
     'cpp/91': 'ERR 0 MISS 0 err% 0 | drift lands | repeat lands',
   },
   cpp: {
-    'objc/11': 'ERR 5 MISS 1 err% 20 | drift lands | repeat lands',
-    'objc/15': 'ERR 7 MISS 1 err% 9 | drift lands | repeat lands',
-    'objc/16': 'ERR 6 MISS 4 err% 21 | drift lands | repeat lands',
-    'objc/17': 'ERR 9 MISS 1 err% 14 | drift lands | repeat lands',
-    'objc/18': 'ERR 14 MISS 0 err% 54 | drift lands | repeat lands',
-    'objc/19': 'ERR 4 MISS 3 err% 2 | drift lands | repeat AmbiguityError',
+    'objcpp/11': 'ERR 5 MISS 1 err% 20 | drift lands | repeat lands',
+    'objcpp/15': 'ERR 7 MISS 1 err% 9 | drift lands | repeat lands',
+    'objcpp/16': 'ERR 6 MISS 4 err% 21 | drift lands | repeat lands',
+    'objcpp/17': 'ERR 9 MISS 1 err% 14 | drift lands | repeat lands',
+    'objcpp/18': 'ERR 14 MISS 0 err% 54 | drift lands | repeat lands',
+    'objcpp/19': 'ERR 4 MISS 3 err% 2 | drift lands | repeat AmbiguityError',
     'cpp/88': 'ERR 11 MISS 1 err% 30 | drift lands | repeat AmbiguityError',
     'cpp/89': 'ERR 14 MISS 2 err% 41 | drift lands | repeat AmbiguityError',
     'cpp/90': 'ERR 4 MISS 0 err% 0 | drift lands | repeat lands',
@@ -71,7 +85,7 @@ const outcome = (run: () => string, expected: string): string => {
   }
 };
 
-for (const language of ['objc', 'cpp']) {
+for (const language of ['objcpp', 'objc', 'cpp']) {
   test(`Р4: ${language} grammar over mixed .mm and Objective-C headers`, async () => {
     const adapter = adapterForLanguage(language);
     await adapter.init();

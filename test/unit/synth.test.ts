@@ -2,12 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { anchorFailure, synthesize, synthesizeAsync } from '../../src/generate/synth.ts';
+import { generatePatch } from '../../src/generate/pipeline.ts';
 import { AmbiguityError, MatchError } from '../../src/core/errors.ts';
 import type { SynthEvent } from '../../src/generate/synth.ts';
 import { applyAll } from '../../src/core/apply.ts';
 import { cppAdapter } from '../../src/lang/cpp/index.ts';
 import { printPattern } from '../../src/core/sir-printer.ts';
 import type { SirFile } from '../../src/core/ast.ts';
+import { overloadEdit } from '../../bench/corpus.ts';
 
 function sirFile(hunks: ReturnType<typeof synthesize>): SirFile {
   return { hunks: hunks.map((h) => ({ ...h, mdSpan: [0, 0] as [number, number] })) };
@@ -339,6 +341,38 @@ test('synthesizeAsync: the same hunks; a signal stops it between two changes, wi
   };
   await assert.rejects(synthesizeAsync(old, neu, cppAdapter, { signal: control.signal, trace }), /stop here/);
   assert.equal(segments, 3, 'the change under way is finished, the next one is not started');
+});
+
+test('synthesizeAsync: a single long match can finish or be cancelled before it finds its hunk', async () => {
+  await cppAdapter.init();
+  const { oldText, newText } = overloadEdit(2500);
+  const expected = synthesize(oldText, newText, cppAdapter);
+  assert.equal(expected.length, 1);
+  assert.deepEqual(await synthesizeAsync(oldText, newText, cppAdapter, { signal: new AbortController().signal }), expected);
+
+  const control = new AbortController();
+  const reason = new Error('stop inside the match');
+  const events: SynthEvent['kind'][] = [];
+  const trace = (event: SynthEvent): void => {
+    events.push(event.kind);
+    if (event.kind === 'segment') setImmediate(() => control.abort(reason));
+  };
+  await assert.rejects(synthesizeAsync(oldText, newText, cppAdapter, { signal: control.signal, trace }), (e) => e === reason);
+  assert.deepEqual(events.filter((kind) => kind !== 'attempt'), ['segment']);
+});
+
+test('generatePatch: a signal can stop the final link table after synthesis', async () => {
+  const control = new AbortController();
+  const reason = new Error('stop while resolving links');
+  await assert.rejects(generatePatch({
+    ...overloadEdit(2500),
+    language: 'cpp',
+    provenance: true,
+    signal: control.signal,
+    trace: (event) => {
+      if (event.kind === 'hunk') setImmediate(() => setImmediate(() => control.abort(reason)));
+    },
+  }), (e) => e === reason);
 });
 
 test('synth: a change no candidate could be built around is no-match, not ambiguous — nothing fitted twice', () => {

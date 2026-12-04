@@ -54,8 +54,8 @@ export function file(...lines: (string | undefined)[]): string {
 
 export const opt = (slot: string): string | undefined => (slot === '' ? undefined : slot);
 
-const FINDING_N1 = '07-findings Н1: вставка после строки берёт всех родителей, переименованный тоже';
-const FINDING_N2 = '07-findings Н2: Python — патч на базе с более глубоким отступом ложится со старым отступом';
+const FINDING_N1 = 'docs/06-upstream.md U12: вставка после строки берёт всех родителей, переименованный тоже';
+const FINDING_N2 = 'docs/06-upstream.md U6: Python — патч на базе с более глубоким отступом ложится со старым отступом';
 
 const DEFAULTS: Omit<Slots, 'edit'> = {
   outer: 'Outer',

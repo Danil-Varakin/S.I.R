@@ -8,10 +8,9 @@ Grammar: tree-sitter-python@0.25.0
     ...
         tick()
     >>>
-    ...
         tick()
-    ...
     <<<
+    ...
         tick()
     ...
 # end
@@ -19,6 +18,4 @@ Grammar: tree-sitter-python@0.25.0
 
 
         tock()
-
-        
 # end

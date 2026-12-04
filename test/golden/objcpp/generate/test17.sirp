@@ -1,0 +1,18 @@
+Sir: 2
+Target: test/golden/objcpp/generate/test17.new.mm
+Grammar: tree-sitter-objcpp@0.1.0
+
+# match objcpp
+    ...
+      void Register(
+    ...
+    ) {
+    ...
+    >>>
+    }
+    ...
+# end
+# patch
+      history_[key].emplace_back(++version_, value);
+      
+# end

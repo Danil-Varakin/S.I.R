@@ -1,6 +1,7 @@
 import { simpleGit } from 'simple-git';
 
 import { alreadyThere, applyAll } from '../src/core/apply.ts';
+import { MatchError } from '../src/core/errors.ts';
 import { parseSirFile } from '../src/core/sir-parser.ts';
 import { printPattern } from '../src/core/sir-printer.ts';
 import { resolveHunks } from '../src/core/resolve.ts';
@@ -18,12 +19,20 @@ import type { LanguageAdapter } from '../src/lang/source-map.ts';
 import { adapterForLanguage } from '../src/lang/adapter.ts';
 import type { PartialLimits } from '../src/generate/limits.ts';
 import {
-  cppFile, cssEdit, cssFile, editFirstCall, htmlEdit, htmlFile, nested, patchFor, pyEditCheck, pyEditInit, pyFile, pyNested,
+  cppFile, cssEdit, cssFile, editFirstCall, flatCallsFile, flatCallsPatch, htmlEdit, htmlFile, nested, overloadEdit, patchFor, pyEditCheck, pyEditInit, pyFile, pyNested,
   pyNestedEdit, pyPatchFor, pyPatchParentless,
   TUNE_DRIFTS, TUNE_FLAT, TUNE_SYNTAX, tuneModel, tuneRender,
   idlEdit, idlFile, json5Edit, json5File, jsonEdit, jsonFile, siblingsEdit, siblingsFile, withEdits, xmlEdit, xmlFile,
 } from './corpus.ts';
 import type { TuneSyntax } from './corpus.ts';
+import { caseRebaseTuning, caseUpstreamChanged } from './rebase.ts';
+import { caseRebaseErrors, caseRebaseOwn, caseRebaseRv } from './rebase-rv.ts';
+import { caseGoldenChecks } from './golden-checks.ts';
+import { caseUnits } from './units.ts';
+import { caseOldPatches } from './old-patches.ts';
+import { caseLineEdges } from './line-edges.ts';
+import { caseNewByOld } from './new-by-old.ts';
+import { caseWalkCount } from './walk-count.ts';
 
 interface Options {
   readonly case: string | undefined;
@@ -178,6 +187,53 @@ async function caseGenerate(opts: Options): Promise<void> {
       if (median > opts.budgetMs * 2) { console.log('  (stopping this regime: past twice the budget)'); break; }
     }
   }
+}
+
+async function caseCancelMatch(opts: Options): Promise<void> {
+  const W = [28, 12, 18] as const;
+  const oldText = cppFile(100);
+  const { text: newText } = withEdits(oldText, 3);
+  const request = { oldText, newText, language: 'cpp', provenance: true } as const;
+  const repeated = flatCallsFile(200);
+  const patch = parseSirFile(flatCallsPatch(4));
+  console.log(row(['case', 'time', 'outcome'], W));
+  console.log(row(['apply, rejected pattern', await cell(opts, () => {
+    try {
+      applyAll(repeated, patch, cppAdapter);
+      throw new Error('expected the pattern to fail');
+    } catch (e) {
+      if (!(e instanceof MatchError)) throw e;
+    }
+  }), 'MatchError'], W));
+  console.log(row(['generate, no signal', await cell(opts, async () => {
+    await generatePatch(request);
+  }), 'ok'], W));
+  console.log(row(['generate, with signal', await cell(opts, async () => {
+    await generatePatch({ ...request, signal: new AbortController().signal });
+  }), 'ok'], W));
+  const one = overloadEdit(2500);
+  let outcome = '';
+  console.log(row(['cancel a single change', await cell(opts, async () => {
+    const control = new AbortController();
+    const reason = new Error('cancelled');
+    let timer: ReturnType<typeof setImmediate> | undefined;
+    let matched = false;
+    try {
+      await generatePatch({
+        ...request,
+        ...one,
+        signal: control.signal,
+        onProgress: () => { timer = setImmediate(() => control.abort(reason)); },
+        trace: (event) => { if (event.kind === 'hunk') matched = true; },
+      });
+      throw new Error('expected cancellation');
+    } catch (e) {
+      if (e !== reason) throw e;
+      outcome = matched ? 'after the match' : 'inside the match';
+    } finally {
+      if (timer !== undefined) clearImmediate(timer);
+    }
+  }), outcome], W));
 }
 
 async function caseProbes(opts: Options): Promise<void> {
@@ -421,6 +477,35 @@ async function caseTuning(opts: Options): Promise<void> {
   await tuneGrid(opts, TUNE_SYNTAX, TUNE_LANGS);
 }
 
+// One form of `tuning` / `tuning-flat` summed: depth 1–2, every regime,
+// the edit in the middle and at the end, the default profile; ok / refused / WRONG over the drifts.
+// `--lang html-script[,…]` — the forms (default: html-script).
+async function caseTuneSum(opts: Options): Promise<void> {
+  for (const form of (opts.lang ?? 'html-script').split(',')) {
+    const syntax = TUNE_SYNTAX[form] ?? TUNE_FLAT[form];
+    if (syntax === undefined) throw new Error(`tune-sum: no form ${form}`);
+    await adapterForLanguage(syntax.language).init();
+    const total = new Map<string, number>();
+    const wrongBy = new Map<string, number>();
+    let gens = 0;
+    let failed = 0;
+    let lines = 0;
+    for (const depth of [1, 2]) for (const regime of ['distinct', 'repeat', 'clone'] as const) for (const at of ['middle', 'end'] as const) {
+      const c = await tuneOne(form, { units: 8, depth, regime, at }, {}, opts.budgetMs);
+      if (c.gen !== 'ok') { failed++; continue; }
+      gens++;
+      lines += c.lines;
+      for (const [d, v] of c.drifts) {
+        if (v === null) continue;
+        total.set(v, (total.get(v) ?? 0) + 1);
+        if (v === 'WRONG') wrongBy.set(d, (wrongBy.get(d) ?? 0) + 1);
+      }
+    }
+    console.log(`  ${form}: generated ${gens}, synthesis refused ${failed}, # match lines ${(lines / Math.max(gens, 1)).toFixed(1)}`);
+    console.log(`    ok ${total.get('ok') ?? 0}, refused ${total.get('refused') ?? 0}, WRONG ${total.get('WRONG') ?? 0}${wrongBy.size > 0 ? ` (${[...wrongBy].map(([d, n]) => `${d} ${n}`).join(', ')})` : ''}`);
+  }
+}
+
 async function caseTuningFlat(opts: Options): Promise<void> {
   await tuneGrid(opts, TUNE_FLAT, Object.keys(TUNE_FLAT));
 }
@@ -487,6 +572,7 @@ const CASES = new Map<string, (opts: Options) => Promise<void>>([
   ['already', caseAlready],
   ['preproc', casePreproc],
   ['generate', caseGenerate],
+  ['cancel-match', caseCancelMatch],
   ['probes', caseProbes],
   ['depth', caseDepth],
   ['python', casePython],
@@ -495,10 +581,63 @@ const CASES = new Map<string, (opts: Options) => Promise<void>>([
   ['markup', caseMarkup],
   ['tuning', caseTuning],
   ['tuning-flat', caseTuningFlat],
+  ['units', (opts) => caseUnits(opts.lang, opts.detail)],
+  ['tune-sum', caseTuneSum],
 ]);
 
 export async function main(argv: readonly string[]): Promise<void> {
   const opts = parseOptions(argv);
+  // Needs data outside the repository, so it runs only when asked for by name.
+  if (opts.case === 'rebase-tuning') {
+    console.log(`\nsir bench — rebase-tuning, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseRebaseTuning(argv);
+    return;
+  }
+  if (opts.case === 'upstream-changed') {
+    console.log(`\nsir bench — upstream-changed, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseUpstreamChanged(argv);
+    return;
+  }
+  if (opts.case === 'rebase-rv') {
+    console.log(`\nsir bench — rebase-rv, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseRebaseRv(argv);
+    return;
+  }
+  if (opts.case === 'golden-checks') {
+    console.log(`\nsir bench — golden-checks, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseGoldenChecks(argv);
+    return;
+  }
+  if (opts.case === 'new-by-old') {
+    console.log(`\nsir bench — new-by-old, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseNewByOld(argv);
+    return;
+  }
+  if (opts.case === 'walk-count') {
+    console.log(`\nsir bench — walk-count, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseWalkCount(argv);
+    return;
+  }
+  if (opts.case === 'line-edges') {
+    console.log(`\nsir bench — line-edges, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseLineEdges(argv);
+    return;
+  }
+  if (opts.case === 'old-patches') {
+    console.log(`\nsir bench — old-patches, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseOldPatches(argv);
+    return;
+  }
+  if (opts.case === 'rebase-own') {
+    console.log(`\nsir bench — rebase-own, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseRebaseOwn(argv);
+    return;
+  }
+  if (opts.case === 'rebase-errors') {
+    console.log(`\nsir bench — rebase-errors, Node ${process.versions.node}, ${process.platform}-${process.arch}\n`);
+    await caseRebaseErrors(argv);
+    return;
+  }
   const chosen = opts.case === undefined ? [...CASES.keys()] : [opts.case];
   for (const name of chosen) {
     if (!CASES.has(name)) throw new Error(`unknown case '${name}' — one of ${[...CASES.keys()].join(', ')}`);

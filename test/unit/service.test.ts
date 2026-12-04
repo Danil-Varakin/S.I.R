@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, realpathSync, writeFileSync, rmSync } from 'nod
 import { CONFIG_MIN, CONFIG_VERSION } from '../../src/infra/config/index.ts';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { Readable, Writable } from 'node:stream';
+import { PassThrough, Readable, Writable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
 import { handle } from '../../src/service/handler.ts';
@@ -18,6 +18,7 @@ import type { HunkLink } from '../../src/core/resolve.ts';
 import { sirMd } from '../helpers.ts';
 import { buildRepo, version } from '../git-repo.ts';
 import type { Repo } from '../git-repo.ts';
+import { overloadEdit } from '../../bench/corpus.ts';
 
 const BASE = ['namespace f {', 'void a() {', '  one();', '}', '}', ''].join('\n');
 const NEW = ['namespace f {', 'void a() {', '  one();', '  two();', '}', '}', ''].join('\n');
@@ -498,6 +499,41 @@ test('serve: cancel stops a running generate, which answers Cancelled; an unknow
   const cancelled = failed(replies.get(1)!);
   assert.equal(cancelled.kind, 'Cancelled');
   assert.equal(cancelled.exitCode, 1);
+});
+
+test('serve: cancel sent during a single long match stops it and leaves the service available', async () => {
+  const input = new PassThrough();
+  const lines: string[] = [];
+  const progress: ProgressMessage[] = [];
+  const output = new Writable({
+    write(chunk: Buffer, _encoding, done) {
+      const line = chunk.toString();
+      lines.push(line);
+      const message = JSON.parse(line) as ProgressMessage | ResponseMessage;
+      if ('method' in message) {
+        progress.push(message);
+        setImmediate(() => setImmediate(() => {
+          input.end([
+            JSON.stringify({ id: 2, method: 'cancel', params: { id: 1 } }),
+            JSON.stringify({ id: 3, method: 'version' }),
+            '',
+          ].join('\n'));
+        }));
+      } else if (message.id === 1 && progress.length === 0) {
+        input.end();
+      }
+      done();
+    },
+  });
+  const { oldText, newText } = overloadEdit(2500);
+  input.write(JSON.stringify({ id: 1, method: 'generate', params: { baseText: oldText, newText, language: 'cpp' } }) + '\n');
+  await serve(input, output);
+
+  assert.deepEqual(progress.map((message) => message.params), [{ id: 1, done: 1, total: 1 }]);
+  const replies = repliesOf(lines);
+  assert.deepEqual(ok(replies.get(2)!), { cancelled: true });
+  assert.equal(failed(replies.get(1)!).kind, 'Cancelled');
+  assert.equal(ok(replies.get(3)!)['protocol'], PROTOCOL_VERSION);
 });
 
 test('cancel: params.id must be a number; handled alone, there is nothing to cancel', async () => {

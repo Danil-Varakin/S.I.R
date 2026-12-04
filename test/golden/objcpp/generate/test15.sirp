@@ -1,0 +1,16 @@
+Sir: 2
+Target: test/golden/objcpp/generate/test15.new.mm
+Grammar: tree-sitter-objcpp@0.1.0
+
+# match objcpp
+    ...
+        for (auto& counter : counters_) {
+    ...
+    >>>
+    }
+    ...
+# end
+# patch
+      counter->Record(url.host());
+        
+# end

@@ -2,10 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { cppAdapter, normalize } from '../../src/lang/cpp/index.ts';
-import { matchPattern } from '../../src/core/matcher.ts';
+import { matchPattern, matchSteps } from '../../src/core/matcher.ts';
 import type { MatchMarks } from '../../src/core/matcher.ts';
 import type { MatchPattern } from '../../src/core/ast.ts';
 import { MatchError, AmbiguityError } from '../../src/core/errors.ts';
+import { finish } from '../../src/core/steps.ts';
 import { firstMatch, wrapMatch } from '../helpers.ts';
 
 function pattern(...matchLines: string[]): MatchPattern {
@@ -31,6 +32,30 @@ function insAt(src: string, marks: MatchMarks): number {
   const map = cppAdapter.buildMap(src);
   return map.toOriginalPos(marks.insert.pos, marks.insert.side);
 }
+
+test('resuming a search preserves matches, derivations and failures', async () => {
+  await cppAdapter.init();
+  const map = cppAdapter.buildMap('void f(){ if (a) { one(); } two(); }\nvoid g(){ if (a) { one(); } two(); }');
+  const options = { derivations: 8 };
+  const read = (match: () => MatchMarks): MatchMarks | Error => {
+    try {
+      return match();
+    } catch (e) {
+      assert.ok(e instanceof MatchError || e instanceof AmbiguityError);
+      return e;
+    }
+  };
+  for (const pat of [
+    pattern('... void f() {', '... >>> two();', '... } ...'),
+    pattern('... one(); >>> ...'),
+    pattern('... if (', '... ) {', '... >>> missing();', '... } ...'),
+  ]) {
+    let checks = 0;
+    const steps = matchSteps(pat, map, normalize, () => ++checks % 2 === 0, options);
+    assert.equal(steps.next().done, false);
+    assert.deepEqual(read(() => finish(steps)), read(() => matchPattern(pat, map, normalize, options)));
+  }
+});
 
 test('... >>> inserts at the end of the file (EOF)', async () => {
   await cppAdapter.init();
@@ -226,18 +251,26 @@ test('... f() { ... >>> } ... takes the } of f, not the } of a block nested in f
   assert.equal(apply(src, marks, '@'), 'void f(){ if(x){ a(); } b(); @}');
 });
 
-test('when the rest does not follow the obligation, an inner closer is tried: a search after it', async () => {
+// a closer the pattern names together with its opener is the end of that
+// block, exactly. It was tried on an inner `}` when the rest did not follow the obligation; now
+// that is a refusal — the pattern meant another block, and says so by naming its opener.
+test('a } named with the { of f is the end of f: the rest does not follow — refused, no inner } is tried (a search after it)', async () => {
   await cppAdapter.init();
   const src = 'void f(){ if(x){ a(); } b(); }';
-  const marks = run(src, pattern('... f() { ... >>> } ... b(); ...'));
-  assert.equal(apply(src, marks, '@'), 'void f(){ if(x){ a(); @} b(); }');
+  assert.throws(() => run(src, pattern('... f() { ... >>> } ... b(); ...')), MatchError);
 });
 
-test('when the rest does not follow the obligation, an inner closer is tried: a tight step after it', async () => {
+test('a } named with the { of f is the end of f: the rest does not follow — refused, no inner } is tried (a tight step after it)', async () => {
   await cppAdapter.init();
   const src = 'void f(){ if(x){ a(); } b(); }';
-  const marks = run(src, pattern('... f() { ... } >>> b(); ...'));
-  assert.equal(apply(src, marks, '@'), 'void f(){ if(x){ a(); }@ b(); }');
+  assert.throws(() => run(src, pattern('... f() { ... } >>> b(); ...')), MatchError);
+});
+
+test('the inner } is reached by naming its opener: `if ( ... ) {` … `}` is the block of the if', async () => {
+  await cppAdapter.init();
+  const src = 'void f(){ if(x){ a(); } b(); }';
+  assert.equal(apply(src, run(src, pattern('... f() { ... if ( ... ) { ... >>> } ... b(); ...')), '@'), 'void f(){ if(x){ a(); @} b(); }');
+  assert.equal(apply(src, run(src, pattern('... f() { ... if ( ... ) { ... } >>> b(); ...')), '@'), 'void f(){ if(x){ a(); }@ b(); }');
 });
 
 test('} b(); } is one literal, not an obligation: it starts at the inner } and runs through the } of f', async () => {

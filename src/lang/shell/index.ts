@@ -1,18 +1,41 @@
 import { makeTextAdapter } from '../make-text-adapter.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
 import type { StringRule } from '../zones.ts';
-
-const ZONES: readonly StringRule[] = [
-  { open: /(?<![^\s])#/, close: '\n', opaque: false },
-  { open: '"', close: '"', escape: '\\' },
-  { open: "'", close: "'" },
-];
+import { literalZones } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
+import { wordSpans } from '../word-blocks.ts';
 
 const HEREDOC: StringRule = {
   open: /(?<!<)(?<!\(\([^\n]*)<<(?!<)(-?)[ \t]*(?:'([A-Za-z_]\w*)'|"([A-Za-z_]\w*)"|\\?([A-Za-z_]\w*))/,
   close: (m) => new RegExp(`\\n${m[1] === '-' ? '[ \\t]*' : ''}${m[2] ?? m[3] ?? m[4]}[ \\t]*(?=\\n|$)`),
   multiline: true,
+  canon: false,
 };
+
+const COMMAND = ';&|(){';
+
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs. The pairs of words
+// are its units too: `if` … `fi`, `case` … `esac`, `do` … `done` (`for`, `while`, `until`).
+export const syntax: Syntax = {
+  lineComments: [/(?<![^\s])#/],
+  blockComments: [],
+  strings: [
+    { open: '"', close: '"', escape: '\\' },
+    { open: "'", close: "'" },
+    HEREDOC,
+  ],
+  pairs: [
+    { kind: 'sign', open: '(', close: ')' },
+    { kind: 'sign', open: '[', close: ']' },
+    { kind: 'sign', open: '{', close: '}' },
+    // a word counts where a command starts: at the start of a line or after `;` `&` `|` `(` `)` `{`
+    { kind: 'word', open: 'if', close: 'fi', after: COMMAND },
+    { kind: 'word', open: 'case', close: 'esac', after: COMMAND },
+    { kind: 'word', open: 'do', close: 'done', after: COMMAND },
+  ],
+};
+
+const ZONES = literalZones(syntax, 'canon');
 
 // The indentation of a line stays as it is: a here-document keeps it. A run of whitespace
 // inside a line reads as one space, and a space is never dropped — in shell `a = 1` runs
@@ -31,13 +54,14 @@ export const shellAdapter = makeTextAdapter({
   extensions: ['.sh', '.bash'],
   fileNames: ['postinst', 'postrm', 'preinst', 'prerm'],
   normalize,
+  syntax,
+  canonKeepsLines: true,
   lines: {
-    comments: ['#'],
     closers: ';,)]}',
     continues: '([{,',
     resumes: ')]}',
     continuation: '\\',
   },
-  zones: ZONES,
-  noBrackets: [HEREDOC],
+  endsStatement: ';,{}',
+  units: (source) => wordSpans(source, syntax),
 });

@@ -9,7 +9,7 @@
 // raises PROTOCOL_VERSION (once per release); only a change an older client would trip
 // over raises PROTOCOL_MIN with it. Rules: VERSIONING.md.
 export const PROTOCOL_VERSION = 6;
-export const PROTOCOL_MIN = 5;
+export const PROTOCOL_MIN = 6;
 
 export interface RequestMessage {
   readonly id: number;

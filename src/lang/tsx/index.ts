@@ -1,17 +1,29 @@
 import { makeAdapter } from '../make-adapter.ts';
 import { isWordChar } from '../word.ts';
 import { replaceWhitespaceOutsideStrings } from '../zones.ts';
-import type { StringRule } from '../zones.ts';
+import { literalZones, signPairs } from '../syntax.ts';
+import type { Syntax } from '../syntax.ts';
 import type { Node } from '../treesitter.ts';
 import type { BlockOf, OrigSpan } from '../block-spans.ts';
 
-const STRINGS: readonly StringRule[] = [
-  { open: '//', close: '\n', opaque: false },
-  { open: '/*', close: '*/', multiline: true, opaque: false },
-  { open: '\`', close: '\`', escape: '\\', multiline: true },
-  { open: '"', close: '"', escape: '\\' },
-  { open: "'", close: "'", escape: '\\' },
-];
+// The record of the language (`lang/syntax.ts`): comments, strings, pairs.
+export const syntax: Syntax = {
+  lineComments: ['//'],
+  blockComments: [['/*', '*/']],
+  strings: [
+    { open: '\`', close: '\`', escape: '\\', multiline: true },
+    { open: '"', close: '"', escape: '\\' },
+    { open: "'", close: "'", escape: '\\' },
+  ],
+  pairs: [
+    { kind: 'sign', open: '{', close: '}' },
+    { kind: 'sign', open: '(', close: ')' },
+    { kind: 'sign', open: '[', close: ']' },
+    { kind: 'sign', open: '<', close: '>', inText: false },
+  ],
+};
+
+const STRINGS = literalZones(syntax, 'canon');
 
 export function normalize(raw: string): string {
   return replaceWhitespaceOutsideStrings(raw, STRINGS, (ws, off) =>
@@ -21,12 +33,7 @@ export function normalize(raw: string): string {
   );
 }
 
-const PAIR = new Map<string, string>([
-  ['{', '}'],
-  ['(', ')'],
-  ['[', ']'],
-  ['<', '>'],
-]);
+const PAIR = signPairs(syntax, 'tree');
 
 function bracketPair(node: Node): { first: Node; last: Node } | null {
   if (!node.isNamed) return null;
@@ -61,9 +68,8 @@ export const tsxAdapter = makeAdapter({
   },
   extensions: ['.tsx'],
   normalize,
+  syntax,
   lines: {
-    comments: ['//'],
-    blockComments: [['/*', '*/']],
     closers: ',;)]}',
     continues: '([{<,',
     resumes: ')]}>',

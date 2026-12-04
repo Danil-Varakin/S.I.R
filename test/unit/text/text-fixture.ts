@@ -6,7 +6,6 @@ export const fixture: Fixture = {
   targetName: 'target',
   indent: '    ',
   indentIsSyntax: true,
-  outerIsNoBlock: true,
   noStrings: true,
   stmt: (name, arg) => `${name} ${arg}`,
   decl: (name) => `  ${name} {\n    a\n  }`,

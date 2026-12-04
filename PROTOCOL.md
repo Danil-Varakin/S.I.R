@@ -36,12 +36,11 @@ downloaded.
 - **stdout carries the protocol and nothing else.** Diagnostics (grammar loading and
   the like) go to stderr.
 - Every request is answered **when it is done, not in the order it came** (protocol 4).
-  Match replies to requests by `id`. `generate`
-  hands the service back after each change, so a `pair` or a `config` sent while it
-  runs is answered first.
-- **To cancel**, send `cancel` with the request's `id` (protocol 4, below): `generate`
-  stops before its next change. Killing the process still works; the next start pays
-  one grammar load.
+  Match replies to requests by `id`. `generate` hands the service back between
+  changes and during a long search (protocol 6), so it can also answer a `pair`
+  or a `config` while generation is running.
+- **To cancel**, send `cancel` with the request's `id` (protocol 4, below).
+  In protocol 6, `generate` can stop inside a match.
 - Every reply carries `elapsedMs`: how long the request took, from its arrival to the
   reply, in whole milliseconds (protocol 4) — for a client's log and its "slow" hint.
 - A line that is not JSON gets an error reply with `id: 0`. Empty lines are skipped.
@@ -264,7 +263,8 @@ and sends the result back as `keep`, with the same base and `newText`:
    from `newText` stays: `reproducesNew` is `false`, and `warnings` says so.
 
 The header of `keep` is not kept: `patch` opens with the header `generate` writes now.
-`cancel` stops the run between two changes, as without `keep`.
+`cancel` can also interrupt a match while the saved hunks in `keep` are checked or
+laid again (protocol 6).
 
 **The header** (protocol 4; `Base-Blob`, `Sir-Version`: protocol 5). `patch` is a
 `.sirp`, and starts with
@@ -405,8 +405,8 @@ and those params applies: the same code reads both.
 | field | |
 |---|---|
 | `target` | the `Target` of the pair: what the patch of this file would name — or, for a `.sirp`, what it names; `null` when there is none (outside the upstream, no place) |
-| `language` | the language `generate` would name in `# match` for this file — its own name, picked as `generate` picks it: `overrides.language`, else the config's `generate.language`, else the extension (`cpp` for `.cc`, `objc` for `.mm`); for a `.sirp`, that of the file `pair` names for it. No grammar is loaded. `null` when none is picked — an extension no language has, a name no language answers to, a `.sirp` with no pair; `config` does not fail for it (protocol 5) |
-| `header` | the header `generate` would write for this file now, with the same `overrides` — the same code, its blank line after it, ready to open a patch written by hand: `Sir`, then `Target` (as `target`), `Base-Blob` (the git blob of the file in the base revision), `Sir-Version`, `Grammar` (the grammar of `language`). A field with no value is left out, not an error: no `Base-Blob` when the base is text, none, or `unavailable`; no `Grammar` when `language` is `null`; no `Target` when `target` is `null`. For a `.sirp`, the header of the file `pair` names for it; `null` when there is none. The blob is named by git, not read; no grammar is loaded. A client writes it as it comes and keeps no list of fields of its own (protocol 5) |
+| `language` | the language `generate` would name in `# match` for this file — its own name, picked as `generate` picks it: `overrides.language`, else the config's `generate.language`, else the extension (`cpp` for `.cc`, `objcpp` for `.mm` — `objc` before protocol 6); for a `.sirp`, that of the file `pair` names for it. No grammar is loaded. `null` when none is picked — an extension no language has, a name no language answers to, a `.sirp` with no pair; `config` does not fail for it (protocol 5) |
+| `header` | the header `generate` would write for this file now, with the same `overrides` — the same code, its blank line after it, ready to open a patch written by hand: `Sir`, then `Target` (as `target`), `Base-Blob` (the git blob of the file in the base revision), `Sir-Version`, `Grammar` (the grammar of `language`; a language read inside it — HTML's JavaScript and CSS — is not named). A field with no value is left out, not an error: no `Base-Blob` when the base is text, none, or `unavailable`; no `Grammar` when `language` is `null`; no `Target` when `target` is `null`. For a `.sirp`, the header of the file `pair` names for it; `null` when there is none. The blob is named by git, not read; no grammar is loaded. A client writes it as it comes and keeps no list of fields of its own (protocol 5) |
 | `base` | `{ "kind": "text" }` — the client sends it; `{ "kind": "git", spec, sha, eol }` — the revision resolved now: `spec` as `baseSpec`, `sha` the full hash of the commit; `{ "kind": "unavailable", error }` — a git base is named but cannot be read now (the file is not in that revision yet, no such branch): `error` is what `generate` would fail with, as an error object; `null` — `generate` would refuse for want of a base |
 | `watch` | absolute paths whose change may change this answer: every place from `path`'s directory up where a `sir.config.json` would be found — up to the one found, else to the repository root — and the config found by its claim, then, for a git base, `HEAD`, `packed-refs` and the ref the revision goes through, where git keeps them (a linked worktree has its own `HEAD` and shares the refs) |
 
@@ -477,12 +477,11 @@ Takes back a request still running (protocol 4).
 { "id": 3, "ok": false, "error": { "kind": "Cancelled", "message": "request 3 was cancelled", "exitCode": 1 } }
 ```
 
-`cancelled: true` — the request was running and is told to stop. `generate` stops
-before its next change — the change under way is finished first — and answers
-`Cancelled`; if it had no change left, or was past them, it answers as usual. The other
-methods do not stop: they answer as usual. `cancelled: false` — no request with that
-`id` is running, finished or never sent; that is no error. `cancel` itself cannot be
-cancelled.
+`cancelled: true` means the request was running and was told to stop. In protocol 6,
+`generate` answers `Cancelled` if it observes the signal between changes or during
+a long search, including while it checks `keep` and resolves the final hunks.
+The other methods answer as usual. `cancelled: false` means no request with that
+`id` is running. `cancel` itself cannot be cancelled.
 
 ## The link table: `hunks`
 
@@ -685,8 +684,34 @@ Everything below is additive within protocol 5.
 
 ### Protocol 6
 
-`protocolMin` stays 5: everything is additive (R4), a client of protocol 5 is served
-as before.
+`protocolMin` 6 — a client written for protocol 5 is refused (R5): `resolve` and `apply`
+read a pattern strictly, a `.mm` is another language, and `cancel` can interrupt the
+match under way in `generate`.
+
+- **Cancellation during a match.** When `generate` has a long search, it lets the service
+  handle other requests while holding its place in the search. A `cancel` can stop that
+  search and `generate` answers `Cancelled`, including for a one-hunk patch, a retained
+  hunk in `keep`, or a hunk checked for the final link table. This is breaking (R5):
+  the last change used to finish without giving the service a chance to cancel its match.
+
+- **A named closer is the end of its block.** In `resolve`, `apply` and `generate`, a block
+  whose opener and closer the pattern both names is locked: the literals between stay inside
+  it and the closer lands exactly on its end. Pairs are read by the language (`(` `)`,
+  `[` `]`, `{` `}` where it has them; the words `if` … `fi`, `case` … `esac`, `do` … `done` of
+  shell; an opening and a closing tag of one name in HTML and XML): a closer takes the nearest opener of its pair still open
+  in the literals before it; a closer with none, and a pair inside one literal, lock nothing;
+  an opener with no closer orders the pattern only. A block with no closing sign is not
+  locked; a bracket of another pair left open inside one the next literal ends is no escape.
+  A pattern that named the closer of a nested block without its header fails as
+  `MatchError` where protocol 5 laid it on that block. `generate` writes a closer only
+  together with its opener.
+
+- **A `.mm` is Objective-C++.** Its language is `objcpp`, read by `tree-sitter-objcpp`
+  0.1.0: `config` answers `language: "objcpp"` for a `.mm` (it answered `objc`),
+  `generate` writes `# match objcpp` and `Grammar: tree-sitter-objcpp@0.1.0`, and the
+  names `objcpp`, `objective-c++` and `mm` in `language`, `generate.language` and
+  `# match` name it — they named Objective-C. A `.m` is `objc`, as before; `languages` is
+  the same list.
 
 - **"Already there"** in `resolve` and `apply`. A hunk that inserts text standing at its
   place already is checked against the patch's own base — the blob its header names in
@@ -709,7 +734,22 @@ as before.
   which kept their depth — `indent`. The text is laid, and moved, in both. A hunk that
   inserts on the level of the line it stands by is written as deep as that line is in the
   file (a fix: it was written with the indentation of the base, outside the block or in
-  none). A patch on its own base says nothing.
+  none). Text on another level — a `return` at the end of an `if`, standing by the line after
+  it — takes the level of the file lines on both sides of the insertion when they agree, and
+  else that of the line on the side of the anchor its first line is nearer to in the patch, where
+  the file leans the same way; where neither decides it is written as before (a fix: it went in
+  between the two levels). Text that holds a string going on over a line end is laid as written — its lines are
+  the string's; a triple quote on one line moves like any text (a fix: `"""` or `'''`
+  anywhere kept it where the base had it). A patch on its own base says nothing.
+- **A tight gap over line ends** in `resolve`, `apply` and `generate`. Where the canon keeps
+  line ends (Python, YAML, shell, `text`), two lines of a pattern with nothing between them
+  fit two lines of the file one after the other; the second meets its line with its own
+  indentation. A match that fitted fits as before; a pattern refused before can land, and a
+  search path that stopped at such a gap goes on. `generate` writes a deletion next to the
+  line it keeps (a fix: it wrote `...` between, which replaced whatever stood there).
+- **`generate` names what a hunk replaces.** A hunk that deletes or replaces text is
+  written with a range that names all it replaces where such a form fits; a `...` between
+  `>>>` and `<<<` only where none does (a fix: it took in what upstream wrote there).
 - **Python: a pattern stays with the class it names.** The line a pattern names as the
   end of a block closes no block the pattern opened and left: `resolve` and `apply`
   refuse (`MatchError`) a patch that landed in another class; `generate` checks its
@@ -717,3 +757,19 @@ as before.
 - **Python: `generate` names the class of a change** when the next class's first line
   would be all that tells it apart; where even the names do not, `SynthesisError`
   `ambiguous`, as for blocks of `{ }`.
+- **YAML, `text`: units.** A line and the lines deeper than it — in YAML the items `- …` of a
+  sequence on the indentation of their key too — are a block with no closing sign, as a block of
+  Python. `generate` names the unit of a change, so its patch fails as `MatchError` or
+  `AmbiguityError` in `resolve` and `apply` where that unit moved, not laid in another; a
+  patch written before lays as it did.
+- **HTML: a language inside.** The text of `<script>` (no `type`, or a type of script) is read
+  as JavaScript and that of `<style>` as CSS: their blocks are blocks of the page in `generate`,
+  `resolve` and `apply`, their pairs are locked, and `line-edge` follows JavaScript's rules
+  there; the spacing of that text is matched as the page's. A patch written before lays as it
+  did, except a pattern that names an opener and its closer inside that text: that block is
+  locked, as above.
+- **Shell: blocks of words.** `if … fi`, `case … esac`, `do … done` are blocks closed by
+  their word, where a command starts and outside strings, comments and here-documents:
+  `generate` names the block and its closing word, and `resolve`, `apply` follow a moved
+  block; a patch written before lays as it did, except a pattern that names an opening word and its
+  closing word: that block is locked, as above.

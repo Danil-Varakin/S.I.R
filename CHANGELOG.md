@@ -7,10 +7,108 @@ then what changed, breaking changes first. The rules for all three are in
 
 ## Unreleased
 
-**Protocol 5–6 · config schema 3–3 · patch format 2–2**
+**Protocol 6–6 · config schema 3–3 · patch format 2–2**
+
+### Breaking
+
+- **A closer a pattern names with its opener is the end of that block, exactly.** A pattern
+  that names `{` and then `}` means the block that `{` opens: the literals between stay inside
+  it, and the `}` lands on its end. It did not: `}` landed on the first closer that ended no
+  block left open — the `}` of `{@link View}` in a Java comment, the `else:` of another Python
+  function — and the hunk landed with it, or was refused once upstream changed that comment
+  (`... ) { ... >>> new Manager( <<< ... } ...`). Pairs are read by the language — brackets,
+  and where a block has no bracket, its words or tags: `if` … `fi`, `case` … `esac`, `do` …
+  `done` in shell (an `if` names its block in a literal that holds its header line to the end),
+  an opening and a closing tag of one name in HTML and XML (`<div …>` … `</div>`), and the
+  brackets of JavaScript inside `<script>` and of CSS inside `<style>` of HTML. A closer
+  takes the nearest opener of its pair still open in the literals before it, one with none is
+  passed over, a pair inside one literal locks nothing, and an opener with no closer named
+  orders the pattern as before (an opener whose header or start tag the literal cuts off is
+  still the one its closer pairs with, and locks nothing). Words and tags, measured: every apply
+  golden lays as before; 60 HTML, 29 XML and 55 shell patches of the earlier `generate`, laid
+  2399 times on the stands, lay as before; of 1549 real patches two XML files — templates the
+  XML grammar misreads (`{% … %}` inside elements) — get no patch from `generate` now (exit 8,
+  with its draft), where one landed elsewhere and one was refused. Blocks with no closing sign (Python after `:`) are not locked;
+  a bracket of another pair left open inside one that the next line ends is no way out of it.
+  Every patch is read so — with a header or without, hand-written or generated; there is no
+  reading of the old rule. A pattern that named the closer of a nested block without its
+  header is refused now (exit 3), where it landed on that nested block: the apply goldens
+  `c/apply/11`, `cpp/apply/16`, `python/apply/24` were such patterns and are written with the
+  header of the block they mean; their old patterns are kept as refusals (`c/apply/13`,
+  `cpp/apply/19`, `python/apply/30`). Breaking for the package (F1, P3) and for the protocol:
+  `resolve` and `apply` refuse patches protocol 5 laid (R5, `protocolMin` 6).
+  → regenerate the patches where a closer of a nested block is named without its header;
+  a hand-written pattern names the opener of the block whose closer it writes
+  (`if ( ... ) { ... >>> }`).
+  In shell, HTML and XML — and in the scripts and styles of HTML — a hand-written pattern that
+  names an opener and its closer means that block: one that relied on the first `fi`, `done` or `</tag>` after a nested block of the same
+  kind gets the outer one now, or is refused — name the inner block's own opener.
+
+- **A `.mm` is Objective-C++.** It was read by the Objective-C grammar, which cannot read
+  C++: three in five lines of the `.mm` files of a Chromium-based tree fell in ERROR, and the
+  blocks of a function or a namespace there were guessed. A `.mm` is read by
+  `tree-sitter-objcpp` 0.1.0 now (Objective-C over `tree-sitter-cpp` 0.23.4; on no registry,
+  the build is kept in `vendor/tree-sitter-objcpp/`, pinned by its sha256) — one line in a
+  thousand in ERROR. A `.m` is Objective-C as before; `.cc`, `.h` are C++ as before. The
+  language of a `.mm` is `objcpp`: `generate` writes `# match objcpp` and
+  `Grammar: tree-sitter-objcpp@0.1.0`, the service's `config` answers `language: "objcpp"`,
+  and the names `objcpp`, `objective-c++` and `# match mm` (sir 0.2) mean it — they meant
+  Objective-C. Another grammar shapes the tree differently and moves where a hunk lands
+  (F3), so a patch for a `.mm` written by 0.5 can land otherwise or be refused: on 39 real
+  `.mm` patches, 2 that landed are refused now (a gap `generate` wrote between `(` and `{`)
+  and 2 that took longer than a minute land. Breaking for the package (P3, F3), and for the
+  protocol: a client of protocol 5 that asks `config` of a `.mm` reads `objcpp` where it
+  read `objc`, and `objcpp`, `objective-c++` mean another language — a meaning changed
+  (R5), so `protocolMin` rises to 6 with protocol 6; a client of protocol 5 is told to
+  update.
+  → regenerate the patches for `.mm` files; a `sir.config.json` or a client that names
+  `objective-c++` or `objcpp` for a `.mm` gets Objective-C++, one that names `objc` for it
+  keeps the old grammar; a client of the service declares protocol 6.
+
+- **`SourceMap.closesByOutdent` is gone** from the package's exports. It was one answer for a
+  whole language — "its blocks have no closing token" — and the matcher asked it of every
+  block. A map now answers of each block: `endsImplicitBlock(close)` is true for a block that
+  ends where the indentation goes back, and the new optional `hasImplicitBlocks` says
+  whether the map holds one at all; the new optional `canonKeepsLines` says that its canon
+  keeps line ends (a tight gap of a pattern then passes them). An export of `src/index.ts`
+  changed, so breaking (P3).
+  `LanguageAdapter` gains `canonKeepsLines`, `hasMultilineString(text)`, `literalPairs(raw,
+  norm)` and `closerKindAt(text, at)`, all optional: an adapter without them works as
+  before, except that inserted text with a string over a line end moves with its line
+  (Fixed, below).
+  → a `SourceMap` built outside the package drops `closesByOutdent` (and may set
+  `hasImplicitBlocks`); an adapter that declares `canonKeepsLines` sets it on the maps it
+  builds too — `generate` asks the adapter, `apply` the map, and the two must agree; code
+  that read `map.closesByOutdent` asks `map.endsImplicitBlock(span.close)` of the block it
+  holds.
+
+- **Cancel a long match in `generate`.** The service can handle `cancel` while searching
+  for the anchors of a single hunk, including a hunk in `keep` or in the final link
+  table. The request can answer `Cancelled` even during the last hunk (R5, protocol 6).
+  → handle `Cancelled` after sending `cancel`, even when progress has reached the last hunk.
 
 ### Fixed
 
+- **A hunk no longer replaces what it does not name.** A hunk that deleted or replaced a
+  line was often written `>>> drop(); ... <<< next();` — the `...` inside the range took in
+  everything between, and a line upstream wrote under the deleted one went with it, exit 0;
+  in every language. `generate` now climbs its ladder twice: first only the forms whose
+  range names all it replaces (`>>> drop(); <<< ...`), and the forms with a `...` between
+  `>>>` and `<<<` only where none of the first fits. A whole file replaced stays one form to
+  its end: what upstream appends to it goes with it. Patches already written lay as before.
+- **Python, YAML, shell, `text`: a deleted line is named next to the line it stands by.**
+  Where the canon keeps line ends, a tight gap of a pattern — `a()` `>>>` `drop()` with
+  nothing between — never fitted even on the base, so `generate` wrote `>>> ... drop() <<<`
+  and the `...` took in whatever stood between: deleting the last line of a Python function
+  rewrote the body above it, and upstream's edits there were lost, exit 0. A tight gap now
+  passes the line ends between two lines of the pattern, as it passes the whitespace a
+  canon of `{ }` drops, and the next literal meets the line with its own indentation; the
+  same rule in `apply` and in `generate`. A patch written so lays on its base byte for byte
+  and is refused where upstream changed the line the deletion stands by. A match that fitted
+  fits as before — the gap passes line ends only where its literal did not fit — but a path of
+  the search that stopped there can go on now, so a pattern could in principle find a second
+  place and be refused as ambiguous; measured, it does not: every apply golden lays as
+  before, and of 1549 real patches none lands otherwise or is refused. Not breaking (P3).
 - **A change upstream already took is no longer laid a second time.** The patch went
   upstream, the clean base out of git holds it, and `apply` wrote the insertion again
   with exit 0 — a second `import`, a second call, silently; a second `case` or method,
@@ -36,11 +134,31 @@ then what changed, breaking changes first. The rules for all three are in
   a Brave script). A hunk that inserts text on the level of the line it stands by — the one
   literal next to `>>>` — now writes it as deep as that line is in the file, by as many
   columns as the line moved. The lines it holds below its first keep their depth below it,
-  and the hunk says so (`indent`, below). A hunk that replaces lines, one whose text is not
-  on the level of the line it stands by, and one with nothing next to `>>>` (`... >>> ...`)
-  are written as before; so is a file in a language where the indentation is no structure
+  and the hunk says so (`indent`, below). Text on another level: the next entry. A hunk that
+  replaces lines and one with nothing next to `>>>` (`... >>> ...`) are written as before; so is a file in a language where the indentation is no structure
   (`{ }`, and shell). Every apply golden lays as before. Not breaking (P3): the old result
   was the bug.
+- **Python, YAML, `text`: text that is not on the level of the line it stands by follows the
+  file too.** A `return x` appended at the end of an `if` stands by the line after the `if`
+  (`b(x)`), one level out; after a 2 → 4 re-indent it went in on 6 columns, between the two
+  levels (`IndentationError`, exit 0). Now the lines of the file on both sides of the
+  insertion decide: on one level, the text goes on it; on two, the patch decides — the text
+  leans to the anchor its first line is nearer to in the patch, and takes the level of the
+  file line on that side (8 columns here). The indentation of the patch is never compared
+  with that of the file. Lines of the text below its first keep their depth below it, as
+  before, and the hunk says so (`indent`). Written as before where neither step decides: no
+  file line on the other side, the patch leaning the other way than the file, text deeper
+  than the anchor above it while the file lines agree, tabs, nothing next to `>>>`, or a
+  place left of the blanks already on the line. Every apply golden lays as before. Not breaking (P3): the old result
+  was the bug.
+- **Python, YAML, `text`: a triple quote on one line no longer keeps an inserted line where
+  it was.** A hunk whose text held `"""` or `'''` anywhere was written with the
+  indentation of the base even when the file was indented deeper: `log("""x""")` after a
+  2 → 4 re-indent went in on 2 columns (`IndentationError`, exit 0), the YAML item
+  `- msg: '''x'''` on a level of its own. Only a string that goes on over a line end keeps
+  the text as written now — its lines are the string's text, not code; every other text
+  moves with the line it stands by, as above. Which text is a string is the language's own
+  reading. Every apply golden lays as before. Not breaking (P3): the old result was the bug.
 - **A function the reading could not close no longer lets a patch walk into the next
   one.** A block of the map is a pair of brackets the reading found; it is what keeps a
   pattern inside the unit it named. When a bracket had no pair the reading gave the unit
@@ -89,8 +207,103 @@ then what changed, breaking changes first. The rules for all three are in
   the defect. A `.sirp` written by 0.5 lays as it did; regenerate a Python patch to get
   the new form.
 
+- **YAML, `text`: a patch that names its unit no longer lands in another one.** A YAML
+  or text file has no closing signs, and its map held no blocks but brackets: `deploy:` and the steps under
+  it were no unit. `generate` made a pattern unique by what stood next — the first line of
+  the next unit (`... >>> lint: ...`) — and when upstream moved the units, the patch landed in
+  whichever one now stood before `lint:`, exit 0. A line and the lines deeper than it (with
+  the items `- …` of a sequence written on the indentation of their key) are a block of the
+  map now, one with no closing sign, as a block of Python is (the same in `text`, with no
+  sequences); the rules of Python's blocks
+  hold for it, and `generate` names the unit of a change (`deploy: ... >>> lint:`), so where
+  that unit moved its patch is refused (exit 3, or 4 where it fits twice), not laid in
+  another. Measured on three alike units with a change at the end of one:
+  moved to the top, moved to the end, or a new unit after it — the generated patch landed in
+  another unit all three times, and is refused all three now; on the synthetic stand
+  (`tuning`, `tuning-flat`, 18 shapes) the wrong landings fall 30 → 9 in YAML and in `text` alike (the 9 left are a literal that
+  matches the start of a longer line, Н8). The price is the new form's, as in Python: a patch
+  `generate` writes now is refused where its unit moved or upstream renamed the key it is
+  under, where the old form landed (survival on the stand 62 % → 50 %); the pattern is a line
+  or two longer; and with `generate.parents` 1 the unit cannot be named — `generate` answers
+  `ambiguous` for 12 shapes of 18. A `.sirp` written before lays as it did: 23 YAML and 24
+  text patches of the earlier `generate`, laid 372 and 373 times on the stands (`old-patches`), land, are refused
+  or go wrong exactly as before, and every apply golden lays as before. Not breaking (P3):
+  regenerate a YAML or text patch to get the new form.
+
+- **Shell: `if … fi`, `case … esac`, `do … done` are blocks.** A block of shell was a pair of
+  `{ }` alone, so a change inside an `if` named what stood next to it — the first line of the
+  next `if` (`... >>> fi if [ "$job" = "lint" ]; then ...`) — and when upstream moved the
+  `if`s, the patch landed in whichever one now stood before that line, exit 0. The words are
+  blocks of the map now, closed by their word as a block of `{ }` is by `}`, and a pattern
+  that names both is locked by the strict reading (Breaking, above). A word counts
+  where a command starts (the start of a line, after `;` `&` `|` `(` `)` `{`), outside strings,
+  comments and here-documents; `echo done` closes nothing. `generate` names the block and its
+  closer (`if [ "$job" = "deploy" ]; then ... >>> fi`), and a moved block takes the patch with
+  it. Measured: three alike `if`s with a change at the end of one, moved to the top, to the end,
+  or with a new one after it — landed in another three times, lands right three times now; on
+  the synthetic stand (`tuning-flat`, the form whose units are `if`s, 18 shapes) the wrong
+  landings fall 18 → 3, survival 62 % → 81 %. A `.sirp` written before lays as it did —
+  except a pattern that names an `if`, `case` or `do` together with its closing word, which the
+  strict reading locks (Breaking, above): 55 shell patches of the earlier `generate`, laid 979 times on the
+  stands (`old-patches`), land, are refused or go wrong exactly as before; so does every apply
+  golden, and the new one `shell/apply/6` — a hand-written pattern that names `done` without
+  its `for` and goes on past a `fi`. Not breaking (P3): regenerate a shell patch to get the new
+  form.
+
+- **HTML: the text of `<script>` is JavaScript, of `<style>` CSS.** It was text to the page:
+  a function inside `<script>` was no block, and a change in one of three alike functions was
+  made unique by the next one's first line — upstream moved the functions, and the patch landed
+  in another, exit 0. The text of `<script>` (with no `type`, or a type of script) is read by the
+  JavaScript grammar and that of `<style>` by the CSS one, and their blocks join the map of the
+  page: `generate` names the function or the rule a change is in, a moved one takes the patch
+  with it or is refused, the strict reading locks their `{ }` (Breaking, above: a hand-written
+  pattern that named a closer there without its opener is read strictly), and the edges of a
+  line are told by JavaScript's rules there. The text keeps the spacing rules of the page. Measured on the
+  synthetic stand (`tune-sum`, the form `html-script`, 12 shapes × the drifts): right 162 → 214,
+  refused 84 → 35, landed elsewhere 6 → 3 (the 3 left are a body wrapped in a new block, the
+  same as in every language of brackets). The price: a page is read by two more grammars —
+  building its map and applying to it take a third longer on a page with scripts (5 000 lines:
+  45 → 62 ms), `generate` a seventh. A `.sirp` written before lays as it did: 60 HTML
+  patches of the earlier `generate`, laid 1028 times on the stands (`old-patches`), and every
+  apply golden — with two new ones that write into a function of `<script>` and a rule of
+  `<style>` (`html/apply/12`, `11`), so that a new pin of the JavaScript or CSS grammar is
+  checked on HTML too (F3). Not breaking (P3): regenerate an HTML patch to get the new form.
+
 ### Changed
 
+- **`generate` writes a closer only with its opener.** A neighbour range that starts inside
+  a block it leaves takes that block whole, from its header, its body folded
+  (`void Keep1() { ... } >>>`); one that ends inside a block it entered takes it to the end of
+  its closer's line. Every pattern `generate` writes lays on its base under the strict reading
+  (Breaking, above). The goldens of `cpp/generate/21`, `26`, `58` and `idl/generate/1` record
+  it.
+- **The form `generate` prints where a hunk deletes or replaces text**: the range names what
+  it replaces, with no `...` inside, wherever such a form fits (Fixed, above). The goldens of
+  `cpp/generate/17`, `26`, `41`, `42`, `43`, `46`, `47`, `54`, `55`, `56`, `68`, `79`, `80`,
+  `86`, `json5/generate/7`, `11`, `python/generate/14`, `29` and `xml/generate/2` record it.
+- **The form `generate` prints for Python and YAML** where a hunk replaces lines next to the
+  line it keeps: `>>>` follows that line, with no `...` before the text replaced (Fixed,
+  above). The goldens of `python/generate/13`, `14`, `15`, `16`, `29` and `yaml/generate/1`
+  record it.
+- **The form `generate` prints for YAML and `text`**: a pattern names the unit of its change —
+  the key it is under (`features:`), the item of a sequence (`- caption: …`), the line a text
+  block is indented under (`BEGIN`) — and the line after the unit, as for a block of Python
+  (Fixed, above). The goldens of `yaml/generate/1`, `2` and `text/generate/4` record it.
+- **The form `generate` prints for HTML** where tags pair now: a pattern that names an element's
+  start tag and its end tag holds less of the context around them, and an end tag whose start tag
+  it does not name is not written (`generate` writes a closer only with its opener, above). The
+  goldens of `html/generate/1` and `6` record it. And where the text of `<style>` is CSS now
+  (Fixed, above): a change in a rule names that rule (`.panel { ... >>> }`) — `html/generate/8`.
+- **The form `generate` prints for shell**: a pattern names the `if`, `case` or loop a change is
+  in and its closing word (`case "$1" in ... >>> esac`, `if [ ... ]; then ... >>> fi`), where it
+  named lines next to the change (Fixed, above). The goldens of `shell/generate/2` and `5`
+  record it.
+- **The form `generate` prints for `.mm`.** The goldens of `.mm` moved from
+  `test/golden/objc/generate/` to `test/golden/objcpp/generate/` (`11`, `15`–`19`) and are
+  generated with Objective-C++: every header names `tree-sitter-objcpp@0.1.0` and every
+  heading `objcpp`; `15` names the loop the change follows (`for (auto& counter : counters_) {
+  ... } >>>`) and `17` the C++ function it ends (`void Register( ... ) { ... >>> } ...`),
+  where they held on to single lines of the class around them.
 - **The form `generate` prints for Python** where the classes are alike: it names the
   class of the change (Fixed, above). The goldens of `python/generate/2` record it.
 - **`generate` is faster on large files.** The matcher asked the file's map for the blocks
@@ -111,15 +324,15 @@ then what changed, breaking changes first. The rules for all three are in
   A comment after the literal and the closers `,` `;` `)` `]` `}` are no edge; neither is
   a literal written with `...` beside it in its line. `--strict` (also of `sir-apply`)
   makes the warning a refusal: exit 3, nothing written. Known for C, C++, Objective-C,
-  Java, JavaScript, TypeScript, TSX, Go, Kotlin, Rust, Python, CSS, IDL, Mojom, Proto,
+  Objective-C++, Java, JavaScript, TypeScript, TSX, Go, Kotlin, Rust, Python, CSS, IDL, Mojom, Proto,
   YAML, TOML and shell; a language that gives no such rule is not checked. A patch laid on
   its own base says nothing: the 370 generated and 219 hand-written goldens are quiet.
   Any format: the warning changes no result.
-- Protocol 6 (`protocolMin` stays 5): the same in `resolve` and `apply` — the hunk fails
+- Protocol 6: the same in `resolve` and `apply` — the hunk fails
   as `MatchError` with `failure.reason: "already-there"` and `mdLine` its `# match`
   line, and `apply`'s `text` is laid without it; with no witness the hunk lands and
   `warningsAt` names it. `MatchError` answers `detail.reason`.
-- Protocol 6 (`protocolMin` stays 5): `warningsAt` of `resolve` and `apply` also carries
+- Protocol 6: `warningsAt` of `resolve` and `apply` also carries
   the notes above — `line-edge` and `indent` — as messages of the hunk; the `MatchError`
   `reason` is also `line-edge` or `indent` (a refusal of `--strict`, in the CLI). The
   warning of the indentation, `indent`: the text moved with the line it stands by, and its
