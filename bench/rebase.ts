@@ -23,7 +23,7 @@ import { REASONS, upstreamChanged } from './upstream-changed.ts';
 import type { Changed, Reason } from './upstream-changed.ts';
 
 // the stand of Brave rebases kept in the repository (test/upstream/stand/README.md)
-const STAND = new URL('../test/upstream/stand', import.meta.url).pathname;
+const STAND = fileURLToPath(new URL('../test/upstream/stand', import.meta.url));
 
 export interface RebaseProfile { readonly label: string; readonly limits: PartialLimits; readonly bridgeGap?: number }
 

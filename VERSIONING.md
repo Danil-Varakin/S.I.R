@@ -201,6 +201,7 @@ the release ran the tests a fourth time.)*
 | 0.4.0 | — | — | — | — | tagged, and that is all: the check of the release failed, nothing was published. The number stays burned (P7) |
 | 0.4.1 | 2026-10-06 | 4–4 | 2–2 | 1–1 | the 0.4 line as it went out: a patch is a `.hatch` with a header; a project over its upstream; `hatch-apply`; the grammars inside |
 | 0.5.0 | 2026-10-22 | 5–5 | 3–3 | 2–2 | renamed from hatch to sir: a patch is a `.sirp` headed `Sir: 2`, the config `sir.config.json`, the commands `sir` and `sir-apply`; nothing of hatch is read. HTML, XML, CSS, JSON and the text formats; `keep` and the draft of a failed synthesis |
+| 0.6.0 | — | 6–6 | 3–3 | 2–2 | prepared on `dev`, publication pending |
 
 ### Protocol
 

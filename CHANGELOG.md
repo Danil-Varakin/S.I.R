@@ -5,7 +5,9 @@ from 0.4, patch format range —
 then what changed, breaking changes first. The rules for all three are in
 [VERSIONING.md](./VERSIONING.md); an entry is written before its tag (P6).
 
-## Unreleased
+## 0.6.0 — 2026-12-04
+
+Prepared on `dev`. Publication pending.
 
 **Protocol 6–6 · config schema 3–3 · patch format 2–2**
 
